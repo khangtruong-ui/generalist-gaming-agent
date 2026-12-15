@@ -1,0 +1,140 @@
+# AGENTS.md — Generalist Gaming Agent (GGA) Guidelines
+
+## 1. Mission & Competition Overview
+
+### Competition Problem
+This repository targets Kaggle's **[Generalist Gaming Agent](https://www.kaggle.com/competitions/generalist-gaming-agent/overview)** competition (`competition_id: 165501`), organized by the Generalist Agent Research Collective (GARC):
+- **Task:** Build a single offline generalist AI agent (`Agent.step(obs, tools) -> gga.protocol.Action`) capable of playing **32 unfamiliar real-time browser games across 10 genres** from raw pixels and a short runtime text brief.
+- **Real-Time Continuous Environment:** Unlike turn-based benchmarks that pause while a model computes, games run continuously at **20 FPS** lockstep (decision point every 4 frames / **200 ms**; the game keeps running while `Agent.step` executes).
+- **Dataset Splits:**
+  - **4 public sample games** (`asteroid_capitalist`, `blarglike`, `cavebots`, `off_line`) provided in competition assets (`kit/` + `gga`) for local development and testing.
+  - **28 hidden games** kept secret until evaluation rerun time to test true zero-shot generalization.
+  - Each game runs for up to **10 minutes** of game time.
+- **Evaluation Metric:**
+  - Each game is scored in `[0, 1]` (`0` = no progress beyond doing nothing; `1` = human baseline or better, capped at `1`).
+  - Every submission plays all 32 games. **Public LB** averages **16 games** (including the 4 public sample games); **Private LB** averages the remaining **16 hidden games**.
+- **Observation & Action Interface:**
+  - `obs.image`: JPEG bytes of the current viewport frame.
+  - `obs.frames`: Frames captured since the previous decision point as `(elapsed_s, jpeg)`.
+  - `obs.history`: Up to 8 earlier full-size frames spaced since the last observation.
+  - `obs.info`: Dict with `description`, `controls`, `remaining_s`, `width`, `height`, plus `obs.elapsed_s` and `obs.frame`.
+  - Supported `Action` tools: `click`, `move`, `drag`, `scroll`, `press_key`, `hold_keys`, `key_down`, `key_up`, `wait`, `sequence` (timed micro-action timeline), and `skip`.
+- **Submission & Runtime Constraints:**
+  - Offline Kaggle Code Competition (**internet disabled**).
+  - Default competition accelerator: **NVIDIA RTX Pro 6000** (`metadata.kaggle.accelerator = "nvidiaRtxPro6000"`, `dockerImageVersionId = 31499`).
+  - Submission notebook writes `/kaggle/working/agent.py` (exposing `Agent`) and invokes `GGAInferenceServer().run()`.
+  - **Startup limit:** Everything before `GGAInferenceServer` begins listening (Chromium/Xvfb setup, model loading, `Agent.__init__`) must finish within **15 minutes**. Guard any local demo/play cells with `if not os.getenv('KAGGLE_IS_COMPETITION_RERUN'):` so they never run during evaluation.
+  - **Per-step limit:** Each `Agent.step` call must return within **90 seconds**.
+  - Unlike CASMI26, open-weights VLMs/models are permitted via Kaggle `modelInstanceVersion` inputs (e.g., Gemma 4, Qwen3/3.8, etc.), subject to competition rules.
+
+### Primary Objective
+Systematically maximize zero-shot generalization and average human-normalized score across unseen games by balancing:
+1. **Inference Latency vs. Decision Quality:** Minimizing vision-action round-trip time (frame throughput, action cadence, `sequence` buffering, fast actor / slower thinking coach architectures) without sacrificing spatial/rule comprehension.
+2. **Generalist Visual & Control Grounding:** Accurate pixel/grid coordinate mapping, `obs.info['controls']` parsing, menu/game-over recovery, temporal delta awareness across `obs.frames` / `obs.history`, and stuck-state detection.
+3. **Runtime & Startup Reliability:** Fast parallel weight pre-reading, clean local inference server startup (Transformers / vLLM / SGLang / llama.cpp), deterministic fallback to `Action('skip')` on parse errors, and zero timeout/OOM failures across 32 × 10-minute games.
+
+---
+
+## 2. Validation Integrity & Non-Negotiable Rules
+
+1. **Zero-Shot Generalization Integrity:** Never hardcode game-specific rules, coordinates, cheat heuristics, or `obs.info['description']` branches tailored to the 4 public sample games (`asteroid_capitalist`, `blarglike`, `cavebots`, `off_line`). Any prompt rule, tool helper, or policy must generalize to arbitrary unseen browser games.
+2. **Full Multi-Game Diagnostics Before Claiming Gains:** Evaluate every serious candidate across all 4 sample games and report per-game and aggregate diagnostics: game progress/score, turn count, median / p95 / max `thought_s` latency, refused-action count, stuck/no-op fraction, startup wall-clock time, and peak VRAM.
+3. **Study Public Shared Notebooks (Read-Only):** Inspect high-scoring public GGA kernels read-only using `.agents/skills/kaggle-notebook-audit` to learn serving tricks, `modelInstanceVersion` IDs, prompt patterns, and runtime pitfalls without copying blind spots.
+4. **Kaggle Indefinite-Queue Outage Guard:** Assume Kaggle's indefinite-queuing bug is active unless the user states otherwise. **Do not run `kaggle kernels push` or `kaggle competitions submit`** and do not wait on Kaggle queues while a GPU instance sits idle. Verify locally and hand off ready-to-submit notebooks (`submissions/sub_00i.ipynb`) in the PR. See `.agents/skills/kaggle-queue-outage`.
+5. **Notebook-Only Hand-Off & Pinned Inputs:** The user submits notebooks directly and reads public LB scores. Therefore:
+   - Pin every required competition, dataset, model, and kernel input inside the `.ipynb` `metadata.kaggle.dataSources` (do not depend on attaching extra unpinned inputs manually).
+   - Start every submission notebook with a **strict pre-flight cell** (`id: "gga-preflight"`) that raises `RuntimeError` immediately if any required `/kaggle/input` resource is missing.
+6. **Check the Submission Ledger Before Designing Variants:** Always read `submissions/README.md`, `results/submissions_ledger.json`, and (when available) read-only `kaggle competitions submissions generalist-gaming-agent` before designing a new batch of candidates so variants build cumulatively on observed evidence.
+
+---
+
+## 3. Repository Layout & Revision Discipline (NO `phaseN/` Folders)
+
+- **Never create `phase1/`, `phase6/`, `phase7/`, `phase8/`, etc. directories.**
+- Keep all reusable Python code, agent policies, serving helpers, evaluation harnesses, and submission builders inside **`src/`**. Use git branches and commit history for revisions instead of duplicating code into phase folders.
+
+```text
+├── AGENTS.md                 # Core non-negotiable agent rules & competition reference
+├── METHODOLOGY.md            # Living technical log: hypotheses, experiments, errors, telemetry
+├── README.md                 # Project overview, layout, and quick commands
+├── pyproject.toml            # Lightweight package metadata (src/)
+├── requirements.txt          # Core lightweight tooling dependencies
+├── .agents/skills/           # Modular operational skills & helper scripts
+├── src/                      # All agent modules, evaluators, monitors, and submission builders
+├── submissions/              # Candidate Kaggle notebooks: sub_001.ipynb, sub_002.ipynb, ...
+└── results/                  # Structured trial logs, eval summaries, telemetry, submissions_ledger.json
+```
+
+---
+
+## 4. Experimental Methodology: Small Pilots Before Full Runs
+
+Follow a strict **hypothesis -> fast small pilot -> verify -> scale** loop:
+1. **Formulate Hypothesis First:** State *what* is changing, *why* it should improve real-time game score/latency/generalization across unseen genres, and *what metrics* define success.
+2. **Run Fast Pilots First:** Test startup time, browser/Xvfb stability, `thought_s` latency distribution, refused action rate, and VRAM headroom on short (e.g., 30–60 s) runs across the 4 sample games before running full 10-minute evaluations.
+3. **Gate Scaling on Evidence:** Scale only when pilots verify clean execution, healthy latency/VRAM, and clear directional gains.
+4. **Log Both Kept & Discarded Trials:** Record every experiment (kept and discarded) with configuration, hypothesis, per-game metrics, wall-clock duration, and GPU telemetry in `results/` and `METHODOLOGY.md`.
+
+---
+
+## 5. Kaggle Instance Environment & GPU Telemetry Monitoring
+
+### Mandatory Kaggle Instance `PATH` / `LD_LIBRARY_PATH` Fix
+On Kaggle GPU/SSH instances, `nvidia-smi` and NVIDIA driver shared libraries are frequently absent from the default shell environment. Whenever `nvidia-smi` is missing or CUDA tools fail to locate driver libraries, run:
+```bash
+export PATH=/opt/bin:$PATH
+export LD_LIBRARY_PATH=/usr/local/nvidia/lib64:$LD_LIBRARY_PATH
+```
+Use `.agents/skills/kaggle-instance-env/scripts/check_kaggle_env.sh` to verify GPU visibility, CPU/RAM cgroup quotas, and disk space at session start. (`src/gpu_monitor.py` also injects these paths automatically into `nvidia-smi` subprocesses.)
+
+### GPU Telemetry & Latency Protocol
+- Wrap every GPU-bound pilot, serving benchmark, or local evaluation with `GPUMonitor` from `src/gpu_monitor.py`.
+- Summarize and inspect logs immediately after pilots using `.agents/skills/gpu-telemetry-guard/scripts/check_gpu_health.py` and save summaries to `results/gpu_telemetry_summary.json`.
+- For GGA VLM/agent workloads, monitor both **VRAM headroom** (preventing OOM across long 10-minute sessions / KV-cache growth) and **GPU stalls / CPU bottlenecks** (e.g., unremoved `compressed-tensors` dispatch wrappers, CPU image resizing/encoding overhead, synchronous blocking between frame capture and model generation).
+
+---
+
+## 6. Multi-Candidate Kaggle Submissions (`submissions/sub_{00i}.ipynb`)
+
+Every coding/experiment run that produces submissions **must generate more than one candidate submission** (typically **3–8+ distinct candidates**) with meaningful architectural, algorithmic, prompting, or serving variations aimed at real improvements — never trivial near-duplicates.
+
+1. **Directory & Naming Convention:**
+   - Save every candidate notebook in `submissions/` named strictly **`sub_{00i}.ipynb`** using 3-digit zero-padding: `sub_001.ipynb`, `sub_002.ipynb`, `sub_003.ipynb`, ...
+   - Never overwrite previously numbered `sub_XXX.ipynb` files; use `src/submission_utils.py` (`next_submission_paths`) to allocate the next sequential indices.
+2. **Mandatory Kaggle Metadata & Pre-Flight:**
+   - Every `sub_XXX.ipynb` must contain complete `metadata.kaggle` (`accelerator: "nvidiaRtxPro6000"`, `isInternetEnabled: false`, `dockerImageVersionId`, and full pinned `dataSources` including `{"sourceType": "competition", "sourceId": 165501}` plus all `datasetVersion`, `modelInstanceVersion`, and `kernelVersion` entries).
+   - Every `sub_XXX.ipynb` must include a strict pre-flight cell (`id: "gga-preflight"`) verifying required `/kaggle/input` paths and raising `RuntimeError` if anything is missing.
+   - Guard any local demo/play cell with `if not os.getenv('KAGGLE_IS_COMPETITION_RERUN'):`.
+   - Ensure the final cell writes `/kaggle/working/agent.py` (with `Agent`) and calls `GGAInferenceServer().run()`.
+3. **Validation & Ledger Updates:**
+   - Validate every generated batch with:
+     ```bash
+     python3 .agents/skills/kaggle-offline-packaging/scripts/validate_submissions.py submissions/sub_*.ipynb
+     ```
+   - Update `submissions/README.md` and `results/submissions_ledger.json` with each candidate's variation, hypothesis, pinned inputs, and local eval metrics.
+
+---
+
+## 7. Post-Session Agentic Retro (Skills & Markdown Evolution)
+
+Continuously improving `AGENTS.md` and `.agents/skills/` is strongly encouraged so future sessions inherit hard-won lessons (environment quirks, VLM serving flags, action-parsing traps, evaluation workflows, helper scripts).
+
+- **Strict Timing Rule — AFTER Coding, BEFORE PR:**
+  - **Do NOT** edit `AGENTS.md` or `.agents/skills/` incrementally during active coding/debugging loops. Mid-session edits invalidate prompt context/caches and cause accidental agent token overcharges.
+  - Perform a single consolidated retro pass **only after** all coding, experiments, evaluation, and `submissions/sub_XXX.ipynb` generation/validation are complete, and **immediately before** committing and opening the PR.
+- Follow `.agents/skills/post-session-skill-retro/SKILL.md`: keep `AGENTS.md` concise and high-signal, move detailed procedures/scripts into `.agents/skills/`, and briefly summarize skill/doc updates in the PR body.
+
+---
+
+## 8. Branching, Pull Request & Instance Teardown
+
+1. **Work on a Dedicated Feature Branch:** Branch off `main` (e.g., `exp/fast-actor-coach-v1`) for all development, experiments, `results/`, `submissions/`, and post-session skill updates.
+2. **Open a Pull Request When Done:** Push the branch and open a PR into `main` containing:
+   - **Summary & Headline Progress:** Local 4-game sample metrics and latency improvements vs. baseline.
+   - **Complete Trial Log (Kept & Discarded):** Hypothesis, configuration, per-game metrics, latency (`median`/`p95`/`max`), refused actions, wall-clock duration, and keep/discard decision.
+   - **Candidate Submissions Manifest (`submissions/sub_XXX.ipynb`):** Table of all generated notebooks, their distinct hypotheses/variations, validation status, manual steps (if any, at the top of the PR), and decision rules for adopting each candidate.
+   - **GPU Telemetry Summary:** Peak VRAM, GPU utilization stats, and bottleneck fixes.
+   - **Post-Session Agentic/Skill Updates:** Concise summary of updates made to `AGENTS.md` or `.agents/skills/`.
+3. **Destroy/Stop the Running Instance After Opening the PR:**
+   - **Vast.ai instances:** Push branch and open PR first, then run `bash .agents/skills/vast-instance-teardown/scripts/destroy_instance.sh 60 60 30` (see `.agents/skills/vast-instance-teardown`).
+   - **Kaggle instances:** Push branch and open PR first, sleep 1 minute to let agent output finish settling, then stop the shutdown-blocking binary via `kaggle-ssh-blocker --stop` (see `.agents/skills/kaggle-instance-env`).

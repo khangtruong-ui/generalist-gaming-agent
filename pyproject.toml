@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "generalist-gaming-agent"
+version = "0.1.0"
+description = "Generalist Gaming Agent (GGA) — Offline real-time browser game agent for Kaggle"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26,<3",
+    "pillow>=10.0",
+    "nbformat>=5.10",
+    "nbclient>=0.10",
+    "ipykernel>=6.29",
+    "kaggle>=1.6",
+    "requests>=2.31",
+    "psutil>=5.9",
+    "tqdm>=4.66",
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["src*"]

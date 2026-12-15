@@ -1,0 +1,10 @@
+numpy>=1.26,<3
+pillow>=10.0
+nbformat>=5.10
+nbclient>=0.10
+ipykernel>=6.29
+kaggle>=1.6
+requests>=2.31
+psutil>=5.9
+tqdm>=4.66
+pytest>=8.0
