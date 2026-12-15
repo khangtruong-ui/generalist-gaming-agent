@@ -1,0 +1,352 @@
+{
+  "primary": {
+    "slug": "goodpjw2008/gga-digit-key-fix-lb-noise-study-lb-0-388",
+    "title": "GGA | Digit-Key Fix + LB Noise Study | LB 0.388",
+    "accelerator": "NvidiaRtxPro6000",
+    "docker_image_version_id": null,
+    "pinned_data_sources": [],
+    "dataset_sources": [
+      "dfranzen/pennyroyal-v253",
+      "carsonrodrigues/py312-portable"
+    ],
+    "kernel_sources": [
+      "ozertuu/gga-sglang-cache-builder"
+    ],
+    "model_sources": [
+      "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+      "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+    ],
+    "n_cells": 34,
+    "static_flags": {
+      "has_gga_server": true,
+      "writes_agent_py": true,
+      "has_rerun_guard": true,
+      "calls_remove_dispatch": false,
+      "uses_vllm_or_sglang": true,
+      "unguarded_sample_game_refs": [
+        {
+          "code_cell": 8,
+          "games": [
+            "cavebots"
+          ]
+        },
+        {
+          "code_cell": 13,
+          "games": [
+            "asteroid_capitalist",
+            "blarglike",
+            "cavebots",
+            "off_line"
+          ]
+        },
+        {
+          "code_cell": 15,
+          "games": [
+            "asteroid_capitalist"
+          ]
+        },
+        {
+          "code_cell": 16,
+          "games": [
+            "blarglike"
+          ]
+        },
+        {
+          "code_cell": 17,
+          "games": [
+            "cavebots"
+          ]
+        },
+        {
+          "code_cell": 19,
+          "games": [
+            "off_line"
+          ]
+        },
+        {
+          "code_cell": 23,
+          "games": [
+            "asteroid_capitalist"
+          ]
+        }
+      ]
+    },
+    "cells": [
+      {
+        "idx": 0,
+        "id": null,
+        "type": "markdown",
+        "hash12": "e4bece2e1412",
+        "chars": 146292,
+        "head": "![fig_hero](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABgMAAAIdCAMAAAAnAP0MAAABgFBMVEX+/v7o6OgZGR"
+      },
+      {
+        "idx": 1,
+        "id": null,
+        "type": "markdown",
+        "hash12": "d4ad5caef0fb",
+        "chars": 9990,
+        "head": "# GGA | Digit-Key Fix + LB Noise Study | LB 0.388"
+      },
+      {
+        "idx": 2,
+        "id": null,
+        "type": "markdown",
+        "hash12": "53f3654abd77",
+        "chars": 764,
+        "head": "## 1. Repairing a controller in play"
+      },
+      {
+        "idx": 3,
+        "id": null,
+        "type": "markdown",
+        "hash12": "1ce57c34840f",
+        "chars": 521,
+        "head": "## 2. One model, two jobs"
+      },
+      {
+        "idx": 4,
+        "id": null,
+        "type": "code",
+        "hash12": "673f129dc705",
+        "chars": 3557,
+        "head": "# From GGA: QwenFN agent by nihilisticneuralnet (Version 4): https://www.kaggle.com/code/nihilisticn"
+      },
+      {
+        "idx": 5,
+        "id": null,
+        "type": "code",
+        "hash12": "1cb6d5229f7a",
+        "chars": 26157,
+        "head": "# From GGA: QwenFN agent by nihilisticneuralnet (Version 4): https://www.kaggle.com/code/nihilisticn"
+      },
+      {
+        "idx": 6,
+        "id": null,
+        "type": "code",
+        "hash12": "d7875850462c",
+        "chars": 12648,
+        "head": "# From GGA: QwenFN agent by nihilisticneuralnet (Version 4): https://www.kaggle.com/code/nihilisticn"
+      },
+      {
+        "idx": 7,
+        "id": null,
+        "type": "markdown",
+        "hash12": "66a7e6c97868",
+        "chars": 556,
+        "head": "## 3. From pixels to commands"
+      },
+      {
+        "idx": 8,
+        "id": null,
+        "type": "code",
+        "hash12": "12eec4b945d3",
+        "chars": 123838,
+        "head": "# From GGA: QwenFN agent by nihilisticneuralnet (Version 4): https://www.kaggle.com/code/nihilisticn"
+      },
+      {
+        "idx": 9,
+        "id": null,
+        "type": "markdown",
+        "hash12": "c9a799bada6f",
+        "chars": 723,
+        "head": "## 4. What actually ran"
+      },
+      {
+        "idx": 10,
+        "id": null,
+        "type": "code",
+        "hash12": "b48e8c59022d",
+        "chars": 20391,
+        "head": "\"\"\"Keep a learned movement rule while the actor handles a round boundary.\"\"\""
+      },
+      {
+        "idx": 11,
+        "id": null,
+        "type": "markdown",
+        "hash12": "82bfe9534390",
+        "chars": 547,
+        "head": "## 5. One short review"
+      },
+      {
+        "idx": 12,
+        "id": null,
+        "type": "code",
+        "hash12": "f47057bce223",
+        "chars": 4131,
+        "head": "RevisionParent = DiscoveryAgent"
+      },
+      {
+        "idx": 13,
+        "id": null,
+        "type": "markdown",
+        "hash12": "d7fb675a5840",
+        "chars": 630,
+        "head": "## 6. Starting a game"
+      },
+      {
+        "idx": 14,
+        "id": null,
+        "type": "code",
+        "hash12": "61247e8d090e",
+        "chars": 161,
+        "head": "Path('/kaggle/working/o1').mkdir(parents=True, exist_ok=True)   # the agent's modules are written he"
+      },
+      {
+        "idx": 15,
+        "id": null,
+        "type": "code",
+        "hash12": "9019d9f393c0",
+        "chars": 8152,
+        "head": "%%writefile /kaggle/working/o1/o1_perception.py"
+      },
+      {
+        "idx": 16,
+        "id": null,
+        "type": "code",
+        "hash12": "98ed765edda1",
+        "chars": 15349,
+        "head": "%%writefile /kaggle/working/o1/o1_actions.py"
+      },
+      {
+        "idx": 17,
+        "id": null,
+        "type": "code",
+        "hash12": "71b550b95e3d",
+        "chars": 7275,
+        "head": "%%writefile /kaggle/working/o1/o1_pickers.py"
+      },
+      {
+        "idx": 18,
+        "id": null,
+        "type": "code",
+        "hash12": "d14911331840",
+        "chars": 14906,
+        "head": "%%writefile /kaggle/working/o1/o1_agent.py"
+      },
+      {
+        "idx": 19,
+        "id": null,
+        "type": "code",
+        "hash12": "761d9c1f4e88",
+        "chars": 2908,
+        "head": "MODEL_AGENT = RevisionAgent   # any agent with step(obs, tools), last_action, thought_s"
+      },
+      {
+        "idx": 20,
+        "id": null,
+        "type": "code",
+        "hash12": "adcfe2e341fc",
+        "chars": 91,
+        "head": "os.makedirs('/kaggle/working/solvers', exist_ok=True)"
+      },
+      {
+        "idx": 21,
+        "id": null,
+        "type": "code",
+        "hash12": "5bcc363beac5",
+        "chars": 2769,
+        "head": "%%writefile /kaggle/working/solvers/dispatch.py"
+      },
+      {
+        "idx": 22,
+        "id": null,
+        "type": "code",
+        "hash12": "ac6c2cf04a4d",
+        "chars": 131,
+        "head": "%%writefile /kaggle/working/solvers/__init__.py"
+      },
+      {
+        "idx": 23,
+        "id": null,
+        "type": "code",
+        "hash12": "7829c92aa867",
+        "chars": 18149,
+        "head": "%%writefile /kaggle/working/solvers/asteroid_capitalist.py"
+      },
+      {
+        "idx": 24,
+        "id": null,
+        "type": "code",
+        "hash12": "ffbbfe91b62d",
+        "chars": 16084,
+        "head": "%%writefile /kaggle/working/solvers/blarglike.py"
+      },
+      {
+        "idx": 25,
+        "id": null,
+        "type": "code",
+        "hash12": "e33e61114c9d",
+        "chars": 19332,
+        "head": "%%writefile /kaggle/working/solvers/cavebots.py"
+      },
+      {
+        "idx": 26,
+        "id": null,
+        "type": "code",
+        "hash12": "d62783a7854f",
+        "chars": 679,
+        "head": "%%writefile /kaggle/working/solvers/generic.py"
+      },
+      {
+        "idx": 27,
+        "id": null,
+        "type": "code",
+        "hash12": "597e0180614d",
+        "chars": 18359,
+        "head": "%%writefile /kaggle/working/solvers/off_line.py"
+      },
+      {
+        "idx": 28,
+        "id": null,
+        "type": "code",
+        "hash12": "c8a1b3cdc346",
+        "chars": 290,
+        "head": "%%writefile /kaggle/working/scripted_agent.py"
+      },
+      {
+        "idx": 29,
+        "id": null,
+        "type": "code",
+        "hash12": "983414deaac6",
+        "chars": 374,
+        "head": "from solvers.dispatch import Agent as Dispatch"
+      },
+      {
+        "idx": 30,
+        "id": null,
+        "type": "markdown",
+        "hash12": "994d02318fa0",
+        "chars": 431,
+        "head": "## 7. Reading a run"
+      },
+      {
+        "idx": 31,
+        "id": null,
+        "type": "code",
+        "hash12": "4f6b613f5e82",
+        "chars": 737,
+        "head": "# From GGA: QwenFN agent by nihilisticneuralnet (Version 4): https://www.kaggle.com/code/nihilisticn"
+      },
+      {
+        "idx": 32,
+        "id": null,
+        "type": "code",
+        "hash12": "3fb5cf9b6e7e",
+        "chars": 2591,
+        "head": "if not RERUN and FULL_COMMIT:   # [ours] fast commit: no model, so no check game"
+      },
+      {
+        "idx": 33,
+        "id": null,
+        "type": "markdown",
+        "hash12": "6beacb19de54",
+        "chars": 1177,
+        "head": "## 8. Sources"
+      }
+    ],
+    "log_warnings": [
+      "coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}"
+    ]
+  }
+}

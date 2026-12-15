@@ -2,5 +2,498 @@
   "competition": "generalist-gaming-agent",
   "competition_id": 165501,
   "accelerator": "nvidiaRtxPro6000",
-  "submissions": []
+  "submissions": [
+    {
+      "file": "sub_001.ipynb",
+      "variant": "clean-control",
+      "parent": "base-minus-solvers",
+      "features": [],
+      "base": "kaggle:goodpjw2008/gga-digit-key-fix-lb-noise-study-lb-0-388 (v20)",
+      "hypothesis": "Removing the scripted sample-game solvers (forbidden by AGENTS.md rule 1) leaves the general start-step + Qwen3.8-Flash-Next coach/actor agent untouched. This is the honest reference: its public LB is expected to read far below the base's 0.36 because 4 of the 16 public games stop being scripted.",
+      "decision_rule": "Reference only. Every other candidate is judged against this notebook's reads, not against 0.388.",
+      "risks": "None beyond the base's own noise (single reads move by up to ~0.05).",
+      "pinned_inputs": [
+        {
+          "sourceType": "competition",
+          "sourceId": 165501
+        },
+        {
+          "sourceType": "datasetVersion",
+          "sourceId": 20134793,
+          "datasetId": 12273106
+        },
+        {
+          "sourceType": "datasetVersion",
+          "sourceId": 20607874,
+          "datasetId": 12523104
+        },
+        {
+          "sourceType": "kernelVersion",
+          "sourceId": 374134198
+        },
+        {
+          "sourceType": "modelInstanceVersion",
+          "sourceId": 1007009
+        },
+        {
+          "sourceType": "modelInstanceVersion",
+          "sourceId": 1007514
+        }
+      ],
+      "local_eval": {
+        "kind": "MOCK model, plumbing only (no decision-quality information)",
+        "games": 4,
+        "minutes_per_game": 0.5,
+        "all_games_ok": true,
+        "agent_log_errors": 0,
+        "refused_actions": 4,
+        "agent_step_median_s_by_game": {
+          "asteroid_capitalist": 0.3984,
+          "blarglike": 0.4566,
+          "cavebots": 0.3879,
+          "off_line": 0.2306
+        },
+        "agent_step_p95_s_by_game": {
+          "asteroid_capitalist": 0.4465,
+          "blarglike": 0.77,
+          "cavebots": 0.497,
+          "off_line": 0.2586
+        },
+        "mock_stats": {
+          "requests": 196,
+          "actor": 179,
+          "plan": 16,
+          "revise": 1,
+          "actor_images": {
+            "1": 179
+          },
+          "actor_pair_prompts": 0,
+          "genre_tactics_in_system": 0,
+          "stagnant_notes": 0,
+          "score_values_sent": 12,
+          "errors": 1
+        }
+      },
+      "public_lb": null,
+      "status": "ready-to-submit, unsubmitted (Kaggle queue outage guard)",
+      "local_eval_vlm_standin": {
+        "kind": "REAL Qwen3-VL-4B-Instruct fp16 on 2x Tesla T4 (no thinking mode, trimmed history); behaviour/format only, NO score available locally, does not transfer to the 125B model",
+        "games": 4,
+        "minutes_per_game": 3,
+        "repetitions": 2,
+        "runs_ok": "8/8",
+        "agent_log_errors": 0,
+        "decision_timeouts": 0,
+        "totals_over_both_reps": {
+          "actor": 169,
+          "actor_valid_format": 169,
+          "plan": 57,
+          "plan_fields_ok": 57,
+          "plan_has_code_block": 0,
+          "errors": 0,
+          "genre_tactics_in_system": 0,
+          "actor_pair_prompts": 0,
+          "stagnant_notes": 0
+        },
+        "report": "results/vlm_standin/report.md",
+        "raw": "results/vlm_standin/rep{1,2}.summary.json"
+      }
+    },
+    {
+      "file": "sub_002.ipynb",
+      "variant": "genre-tactics",
+      "parent": "base-minus-solvers",
+      "features": [
+        "genre"
+      ],
+      "base": "kaggle:goodpjw2008/gga-digit-key-fix-lb-noise-study-lb-0-388 (v20)",
+      "hypothesis": "The coach prompt lists ~12 genre archetypes; the 28 hidden games span 10 genres. Adding falling-blocks, snake/maze, paddle, match-3, logic grids, typing/quiz, fighting, strategy/building, aim-and-launch, point-and-click, one-button and horde-survival tactics gives the coach a better first plan on games whose genre the list did not cover. Prompt-only, cached in the stateful conversation prefix.",
+      "decision_rule": "Higher mean public LB than clean-control over >=3 reads, with no rise in refused actions.",
+      "risks": "Longer coach prompt (+~450 tokens, prefilled once per game); a tactic could mislead on an atypical game.",
+      "pinned_inputs": [
+        {
+          "sourceType": "competition",
+          "sourceId": 165501
+        },
+        {
+          "sourceType": "datasetVersion",
+          "sourceId": 20134793,
+          "datasetId": 12273106
+        },
+        {
+          "sourceType": "datasetVersion",
+          "sourceId": 20607874,
+          "datasetId": 12523104
+        },
+        {
+          "sourceType": "kernelVersion",
+          "sourceId": 374134198
+        },
+        {
+          "sourceType": "modelInstanceVersion",
+          "sourceId": 1007009
+        },
+        {
+          "sourceType": "modelInstanceVersion",
+          "sourceId": 1007514
+        }
+      ],
+      "local_eval": {
+        "kind": "MOCK model, plumbing only (no decision-quality information)",
+        "games": 4,
+        "minutes_per_game": 0.5,
+        "all_games_ok": true,
+        "agent_log_errors": 0,
+        "refused_actions": 3,
+        "agent_step_median_s_by_game": {
+          "asteroid_capitalist": 0.3922,
+          "blarglike": 0.4626,
+          "cavebots": 0.3963,
+          "off_line": 0.2291
+        },
+        "agent_step_p95_s_by_game": {
+          "asteroid_capitalist": 0.4461,
+          "blarglike": 0.7604,
+          "cavebots": 0.6611,
+          "off_line": 0.2578
+        },
+        "mock_stats": {
+          "requests": 195,
+          "actor": 179,
+          "plan": 15,
+          "revise": 1,
+          "actor_images": {
+            "1": 179
+          },
+          "actor_pair_prompts": 0,
+          "genre_tactics_in_system": 15,
+          "stagnant_notes": 0,
+          "score_values_sent": 11,
+          "errors": 0
+        }
+      },
+      "public_lb": null,
+      "status": "ready-to-submit, unsubmitted (Kaggle queue outage guard)",
+      "local_eval_vlm_standin": {
+        "kind": "REAL Qwen3-VL-4B-Instruct fp16 on 2x Tesla T4 (no thinking mode, trimmed history); behaviour/format only, NO score available locally, does not transfer to the 125B model",
+        "games": 4,
+        "minutes_per_game": 3,
+        "repetitions": 2,
+        "runs_ok": "8/8",
+        "agent_log_errors": 0,
+        "decision_timeouts": 0,
+        "totals_over_both_reps": {
+          "actor": 201,
+          "actor_valid_format": 201,
+          "plan": 61,
+          "plan_fields_ok": 61,
+          "plan_has_code_block": 0,
+          "errors": 0,
+          "genre_tactics_in_system": 61,
+          "actor_pair_prompts": 0,
+          "stagnant_notes": 0
+        },
+        "report": "results/vlm_standin/report.md",
+        "raw": "results/vlm_standin/rep{1,2}.summary.json"
+      }
+    },
+    {
+      "file": "sub_003.ipynb",
+      "variant": "stagnation-pivot",
+      "parent": "base-minus-solvers",
+      "features": [
+        "stagnation"
+      ],
+      "base": "kaggle:goodpjw2008/gga-digit-key-fix-lb-noise-study-lb-0-388 (v20)",
+      "hypothesis": "The agent already collects the coach's SCORE readings but never acts on them. When no reading beats the current attempt's best for 3 replies and 45 s, the next coach request says so and demands a changed tactic (or dropping a useless controller). Targets the 'busy but not scoring' failure on hidden games.",
+      "decision_rule": "Higher mean public LB than clean-control over >=3 reads; log lines show 'SCORE STAGNANT' fired.",
+      "risks": "Can fire in games whose score legitimately moves slowly (turn-based puzzles) and nudge away from a good plan.",
+      "pinned_inputs": [
+        {
+          "sourceType": "competition",
+          "sourceId": 165501
+        },
+        {
+          "sourceType": "datasetVersion",
+          "sourceId": 20134793,
+          "datasetId": 12273106
+        },
+        {
+          "sourceType": "datasetVersion",
+          "sourceId": 20607874,
+          "datasetId": 12523104
+        },
+        {
+          "sourceType": "kernelVersion",
+          "sourceId": 374134198
+        },
+        {
+          "sourceType": "modelInstanceVersion",
+          "sourceId": 1007009
+        },
+        {
+          "sourceType": "modelInstanceVersion",
+          "sourceId": 1007514
+        }
+      ],
+      "local_eval": {
+        "kind": "MOCK model, plumbing only (no decision-quality information)",
+        "games": 4,
+        "minutes_per_game": 0.5,
+        "all_games_ok": true,
+        "agent_log_errors": 0,
+        "refused_actions": 1,
+        "agent_step_median_s_by_game": {
+          "asteroid_capitalist": 0.3861,
+          "blarglike": 0.4523,
+          "cavebots": 0.3887,
+          "off_line": 0.2306
+        },
+        "agent_step_p95_s_by_game": {
+          "asteroid_capitalist": 0.4265,
+          "blarglike": 0.567,
+          "cavebots": 0.4981,
+          "off_line": 0.2624
+        },
+        "mock_stats": {
+          "requests": 195,
+          "actor": 178,
+          "plan": 16,
+          "revise": 1,
+          "actor_images": {
+            "1": 178
+          },
+          "actor_pair_prompts": 0,
+          "genre_tactics_in_system": 0,
+          "stagnant_notes": 0,
+          "score_values_sent": 12,
+          "errors": 0
+        }
+      },
+      "public_lb": null,
+      "status": "ready-to-submit, unsubmitted (Kaggle queue outage guard)",
+      "local_eval_vlm_standin": {
+        "kind": "REAL Qwen3-VL-4B-Instruct fp16 on 2x Tesla T4 (no thinking mode, trimmed history); behaviour/format only, NO score available locally, does not transfer to the 125B model",
+        "games": 4,
+        "minutes_per_game": 3,
+        "repetitions": 2,
+        "runs_ok": "8/8",
+        "agent_log_errors": 0,
+        "decision_timeouts": 0,
+        "totals_over_both_reps": {
+          "actor": 187,
+          "actor_valid_format": 187,
+          "plan": 60,
+          "plan_fields_ok": 60,
+          "plan_has_code_block": 0,
+          "errors": 0,
+          "genre_tactics_in_system": 0,
+          "actor_pair_prompts": 0,
+          "stagnant_notes": 7
+        },
+        "report": "results/vlm_standin/report.md",
+        "raw": "results/vlm_standin/rep{1,2}.summary.json"
+      }
+    },
+    {
+      "file": "sub_004.ipynb",
+      "variant": "two-frame-actor",
+      "parent": "base-minus-solvers",
+      "features": [
+        "two_frame"
+      ],
+      "base": "kaggle:goodpjw2008/gga-digit-key-fix-lb-noise-study-lb-0-388 (v20)",
+      "hypothesis": "The actor decides every ~0.25-0.5 s from ONE image, so it cannot see direction or speed of moving objects; only the slow coach sees earlier frames. A second image ~0.6 s older (same crop and grid) lets it aim ahead of, and dodge, moving things in action, racing and sports games.",
+      "decision_rule": "Higher mean public LB than clean-control over >=3 reads AND actor thought_s p95 still well under the 0.5 s reply slot (compare the serve log's per-step latency with clean-control).",
+      "risks": "Doubles actor image tokens (prefill latency); slower actor replies can cost more than the motion cue gains.",
+      "pinned_inputs": [
+        {
+          "sourceType": "competition",
+          "sourceId": 165501
+        },
+        {
+          "sourceType": "datasetVersion",
+          "sourceId": 20134793,
+          "datasetId": 12273106
+        },
+        {
+          "sourceType": "datasetVersion",
+          "sourceId": 20607874,
+          "datasetId": 12523104
+        },
+        {
+          "sourceType": "kernelVersion",
+          "sourceId": 374134198
+        },
+        {
+          "sourceType": "modelInstanceVersion",
+          "sourceId": 1007009
+        },
+        {
+          "sourceType": "modelInstanceVersion",
+          "sourceId": 1007514
+        }
+      ],
+      "local_eval": {
+        "kind": "MOCK model, plumbing only (no decision-quality information)",
+        "games": 4,
+        "minutes_per_game": 0.5,
+        "all_games_ok": true,
+        "agent_log_errors": 0,
+        "refused_actions": 4,
+        "agent_step_median_s_by_game": {
+          "asteroid_capitalist": 0.4779,
+          "blarglike": 0.5483,
+          "cavebots": 0.4604,
+          "off_line": 0.2395
+        },
+        "agent_step_p95_s_by_game": {
+          "asteroid_capitalist": 0.5439,
+          "blarglike": 0.8041,
+          "cavebots": 0.5327,
+          "off_line": 0.2669
+        },
+        "mock_stats": {
+          "requests": 191,
+          "actor": 175,
+          "plan": 15,
+          "revise": 1,
+          "actor_images": {
+            "1": 7,
+            "2": 168
+          },
+          "actor_pair_prompts": 166,
+          "genre_tactics_in_system": 0,
+          "stagnant_notes": 0,
+          "score_values_sent": 11,
+          "errors": 0
+        }
+      },
+      "public_lb": null,
+      "status": "ready-to-submit, unsubmitted (Kaggle queue outage guard)",
+      "local_eval_vlm_standin": {
+        "kind": "REAL Qwen3-VL-4B-Instruct fp16 on 2x Tesla T4 (no thinking mode, trimmed history); behaviour/format only, NO score available locally, does not transfer to the 125B model",
+        "games": 4,
+        "minutes_per_game": 3,
+        "repetitions": 2,
+        "runs_ok": "8/8",
+        "agent_log_errors": 0,
+        "decision_timeouts": 0,
+        "totals_over_both_reps": {
+          "actor": 196,
+          "actor_valid_format": 196,
+          "plan": 61,
+          "plan_fields_ok": 60,
+          "plan_has_code_block": 0,
+          "errors": 0,
+          "genre_tactics_in_system": 0,
+          "actor_pair_prompts": 4,
+          "stagnant_notes": 0
+        },
+        "report": "results/vlm_standin/report.md",
+        "raw": "results/vlm_standin/rep{1,2}.summary.json"
+      }
+    },
+    {
+      "file": "sub_005.ipynb",
+      "variant": "combined",
+      "parent": "base-minus-solvers",
+      "features": [
+        "genre",
+        "stagnation",
+        "two_frame"
+      ],
+      "base": "kaggle:goodpjw2008/gga-digit-key-fix-lb-noise-study-lb-0-388 (v20)",
+      "hypothesis": "The three levers act on different parts of the agent (coach knowledge, coach feedback, actor perception) so their effects might add. This tests whether stacking them beats the best single lever.",
+      "decision_rule": "Mean public LB above every single-lever candidate over >=3 reads.",
+      "risks": "Masks a lever that hurts; if it does not beat the best single lever, ship that single lever instead.",
+      "pinned_inputs": [
+        {
+          "sourceType": "competition",
+          "sourceId": 165501
+        },
+        {
+          "sourceType": "datasetVersion",
+          "sourceId": 20134793,
+          "datasetId": 12273106
+        },
+        {
+          "sourceType": "datasetVersion",
+          "sourceId": 20607874,
+          "datasetId": 12523104
+        },
+        {
+          "sourceType": "kernelVersion",
+          "sourceId": 374134198
+        },
+        {
+          "sourceType": "modelInstanceVersion",
+          "sourceId": 1007009
+        },
+        {
+          "sourceType": "modelInstanceVersion",
+          "sourceId": 1007514
+        }
+      ],
+      "local_eval": {
+        "kind": "MOCK model, plumbing only (no decision-quality information)",
+        "games": 4,
+        "minutes_per_game": 0.5,
+        "all_games_ok": true,
+        "agent_log_errors": 0,
+        "refused_actions": 3,
+        "agent_step_median_s_by_game": {
+          "asteroid_capitalist": 0.4646,
+          "blarglike": 0.5355,
+          "cavebots": 0.4492,
+          "off_line": 0.2335
+        },
+        "agent_step_p95_s_by_game": {
+          "asteroid_capitalist": 0.5606,
+          "blarglike": 0.6586,
+          "cavebots": 0.5254,
+          "off_line": 0.2577
+        },
+        "mock_stats": {
+          "requests": 194,
+          "actor": 178,
+          "plan": 15,
+          "revise": 1,
+          "actor_images": {
+            "1": 7,
+            "2": 171
+          },
+          "actor_pair_prompts": 169,
+          "genre_tactics_in_system": 15,
+          "stagnant_notes": 0,
+          "score_values_sent": 11,
+          "errors": 0
+        }
+      },
+      "public_lb": null,
+      "status": "ready-to-submit, unsubmitted (Kaggle queue outage guard)",
+      "local_eval_vlm_standin": {
+        "kind": "REAL Qwen3-VL-4B-Instruct fp16 on 2x Tesla T4 (no thinking mode, trimmed history); behaviour/format only, NO score available locally, does not transfer to the 125B model",
+        "games": 4,
+        "minutes_per_game": 3,
+        "repetitions": 2,
+        "runs_ok": "8/8",
+        "agent_log_errors": 0,
+        "decision_timeouts": 0,
+        "totals_over_both_reps": {
+          "actor": 200,
+          "actor_valid_format": 200,
+          "plan": 62,
+          "plan_fields_ok": 63,
+          "plan_has_code_block": 0,
+          "errors": 0,
+          "genre_tactics_in_system": 62,
+          "actor_pair_prompts": 11,
+          "stagnant_notes": 2
+        },
+        "report": "results/vlm_standin/report.md",
+        "raw": "results/vlm_standin/rep{1,2}.summary.json"
+      }
+    }
+  ]
 }

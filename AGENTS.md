@@ -44,7 +44,8 @@ Systematically maximize zero-shot generalization and average human-normalized sc
 5. **Notebook-Only Hand-Off & Pinned Inputs:** The user submits notebooks directly and reads public LB scores. Therefore:
    - Pin every required competition, dataset, model, and kernel input inside the `.ipynb` `metadata.kaggle.dataSources` (do not depend on attaching extra unpinned inputs manually).
    - Start every submission notebook with a **strict pre-flight cell** (`id: "gga-preflight"`) that raises `RuntimeError` immediately if any required `/kaggle/input` resource is missing.
-6. **Check the Submission Ledger Before Designing Variants:** Always read `submissions/README.md`, `results/submissions_ledger.json`, and (when available) read-only `kaggle competitions submissions generalist-gaming-agent` before designing a new batch of candidates so variants build cumulatively on observed evidence.
+6. **Public LB != generalization:** most public GGA notebooks route the 4 sample games to scripted solvers (inflating the public board ~+0.2 and worth 0 on the private board) and single reads are noisy (+-0.02..0.05). Never compare a solver-free notebook with a title number; use >=3 reads per candidate and compare against a solver-free control.
+7. **Check the Submission Ledger Before Designing Variants:** Always read `submissions/README.md`, `results/submissions_ledger.json`, and (when available) read-only `kaggle competitions submissions generalist-gaming-agent` before designing a new batch of candidates so variants build cumulatively on observed evidence.
 
 ---
 
@@ -86,6 +87,9 @@ export PATH=/opt/bin:$PATH
 export LD_LIBRARY_PATH=/usr/local/nvidia/lib64:$LD_LIBRARY_PATH
 ```
 Use `.agents/skills/kaggle-instance-env/scripts/check_kaggle_env.sh` to verify GPU visibility, CPU/RAM cgroup quotas, and disk space at session start. (`src/gpu_monitor.py` also injects these paths automatically into `nvidia-smi` subprocesses.)
+
+### Test Instance vs. Target Hardware
+Test instances may be far weaker than the target (e.g. 2x Tesla T4 cannot load the 125B Qwen3.8-Flash-Next). Submission notebooks **always target the RTX PRO 6000 and the large model**; never downsize them to fit a test box. On weak boxes verify plumbing with the canned-text mock (`src/mock_model_server.py`, NOT a smaller LLM) and say "unmeasured" for quality/latency/VRAM. To test parsing/format on real model text use the small VLM stand-in (`src/vlm_standin_server.py`, `METHODOLOGY.md` section 9); the public kit has no score readers, so local runs never yield game scores. Limits and the public-LB reads table: `METHODOLOGY.md` section 8.
 
 ### GPU Telemetry & Latency Protocol
 - Wrap every GPU-bound pilot, serving benchmark, or local evaluation with `GPUMonitor` from `src/gpu_monitor.py`.
