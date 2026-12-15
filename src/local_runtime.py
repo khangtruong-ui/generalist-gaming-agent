@@ -74,14 +74,38 @@ def load_namespace(nb_path: str, mock_url: str, workdir: str) -> dict:
 
 
 def write_agent_file(nb_path: str, out_path: str, mock_url: str, workdir: str) -> Path:
-    """An agent.py for `python -m gga.runner --agent` that builds the notebook's Agent in-process."""
+    """An agent.py for `python -m gga.runner --agent` that builds the notebook's Agent in-process.
+
+    The wrapper only *observes*: after every step it appends the model agent's internal mode (act / repeat / ctl /
+    turn / commit / unstick / no-model ...) and any new controller events to <workdir>/trace.jsonl.
+    """
     src_dir = str(Path(__file__).parent.resolve())
+    trace = str(Path(workdir) / "trace.jsonl")
     text = (
-        "import sys\n"
+        "import json, sys\n"
         f"sys.path.insert(0, {src_dir!r})\n"
         "from local_runtime import load_namespace\n"
         f"_ns = load_namespace({str(Path(nb_path).resolve())!r}, {mock_url!r}, {workdir!r})\n"
-        "Agent = _ns['Agent']\n"
+        "_Base = _ns['Agent']\n"
+        f"_TRACE = {trace!r}\n"
+        "class Agent(_Base):\n"
+        "    _seen_events = 0\n"
+        "    def step(self, obs, tools):\n"
+        "        act = super().step(obs, tools)\n"
+        "        try:\n"
+        "            p = getattr(self, 'player', None)\n"
+        "            ev = list(getattr(p, 'ctl_events', []) or [])\n"
+        "            if len(ev) < self._seen_events:\n"
+        "                self._seen_events = 0\n"
+        "            new, self._seen_events = ev[self._seen_events:], len(ev)\n"
+        "            rec = {'t': obs.elapsed_s, 'mode': getattr(p, 'mode', None), 'tool': act.tool, 'cmd': str(getattr(self, 'last_action', ''))[:90],\n"
+        "                   'ctl_on': bool(getattr(p, 'ctl', None) is not None and p.ctl.on), 'turn_hold': bool(getattr(p, 'turn_hold', False)),\n"
+        "                   'ctl_events': [str(e)[:160] for e in new]}\n"
+        "            with open(_TRACE, 'a') as f:\n"
+        "                f.write(json.dumps(rec) + '\\n')\n"
+        "        except Exception:\n"
+        "            pass\n"
+        "        return act\n"
     )
     p = Path(out_path)
     p.parent.mkdir(parents=True, exist_ok=True)

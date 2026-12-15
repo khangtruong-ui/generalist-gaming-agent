@@ -89,7 +89,7 @@ export LD_LIBRARY_PATH=/usr/local/nvidia/lib64:$LD_LIBRARY_PATH
 Use `.agents/skills/kaggle-instance-env/scripts/check_kaggle_env.sh` to verify GPU visibility, CPU/RAM cgroup quotas, and disk space at session start. (`src/gpu_monitor.py` also injects these paths automatically into `nvidia-smi` subprocesses.)
 
 ### Test Instance vs. Target Hardware
-Test instances may be far weaker than the target (e.g. 2x Tesla T4 cannot load the 125B Qwen3.8-Flash-Next). Submission notebooks **always target the RTX PRO 6000 and the large model**; never downsize them to fit a test box. On weak boxes verify plumbing with the canned-text mock (`src/mock_model_server.py`, NOT a smaller LLM) and say "unmeasured" for quality/latency/VRAM. Limits and the public-LB reads table: `METHODOLOGY.md` section 8.
+Test instances may be far weaker than the target (e.g. 2x Tesla T4 cannot load the 125B Qwen3.8-Flash-Next). Submission notebooks **always target the RTX PRO 6000 and the large model**; never downsize them to fit a test box. On weak boxes verify plumbing with the canned-text mock (`src/mock_model_server.py`, NOT a smaller LLM) and say "unmeasured" for quality/latency/VRAM. To test parsing/format on real model text use the small VLM stand-in (`src/vlm_standin_server.py`, `METHODOLOGY.md` section 9); the public kit has no score readers, so local runs never yield game scores. Limits and the public-LB reads table: `METHODOLOGY.md` section 8.
 
 ### GPU Telemetry & Latency Protocol
 - Wrap every GPU-bound pilot, serving benchmark, or local evaluation with `GPUMonitor` from `src/gpu_monitor.py`.

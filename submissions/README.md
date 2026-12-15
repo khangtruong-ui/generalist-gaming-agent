@@ -43,4 +43,6 @@ real if the mean gap is >~0.03.
 3. `sub_004` additionally needs its actor latency to stay acceptable: compare the `agent step latency so far:` lines in its log with `sub_001`'s (p95 should not grow by more than ~0.15 s).
 4. `sub_005` is the stacking test: keep it only if it beats the best single lever; otherwise ship the best single lever.
 
+Real small-VLM stand-in (Qwen3-VL-4B on the 2x T4, 5 notebooks x 4 games x 3 min x 2 reps, `results/vlm_standin/`): 40/40 runs ok, 0 errors, 0 decision timeouts, 100% valid actor commands and coach format, all levers reach the real model's requests; no controller code was ever produced by the 4B model; no ground-truth score exists locally and repetition noise exceeds between-notebook differences, so it does not rank the candidates.
+
 What was NOT measured: any score or latency of the real Qwen3.8-Flash-Next server (no RTX PRO 6000 in the build session; the test box is 2x Tesla T4, which cannot load the model; the local "mock model" is canned text, not a smaller LLM). Details and the reads table: `METHODOLOGY.md` section 8.

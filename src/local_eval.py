@@ -83,17 +83,45 @@ def game_metrics(game_dir: Path, agent_log: str) -> dict:
     }
 
 
-def run_notebook(nb: Path, games, minutes: float, out: Path, port: int, score_mode: str, actor_ms: int, coach_ms: int) -> dict:
+def agent_trace_summary(trace_path: Path) -> dict:
+    """Per game (split where the game clock resets): histogram of the agent's internal modes and controller events."""
+    games, cur, last_t = [], None, 1e9
+    if trace_path.exists():
+        for line in trace_path.read_text().splitlines():
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            if cur is None or r["t"] < last_t - 0.5:
+                cur = {"modes": {}, "ctl_start": 0, "ctl_reject": 0, "ctl_other": 0, "ctl_steps": 0, "turn_steps": 0, "steps": 0}
+                games.append(cur)
+            last_t = r["t"]
+            cur["steps"] += 1
+            cur["modes"][str(r.get("mode"))] = cur["modes"].get(str(r.get("mode")), 0) + 1
+            cur["ctl_steps"] += int(bool(r.get("ctl_on")))
+            cur["turn_steps"] += int(bool(r.get("turn_hold")))
+            for e in r.get("ctl_events", []):
+                key = "ctl_start" if e.startswith("start") else "ctl_reject" if e.startswith("reject") else "ctl_other"
+                cur[key] += 1
+    return games
+
+
+def run_notebook(nb: Path, games, minutes: float, out: Path, port: int, score_mode: str, actor_ms: int, coach_ms: int,
+                 backend_url: str | None = None) -> dict:
     run_dir = out / nb.stem
     run_dir.mkdir(parents=True, exist_ok=True)
-    url = f"http://127.0.0.1:{port}"
-    mock = subprocess.Popen(
-        [sys.executable, str(Path(__file__).parent / "mock_model_server.py"), "--port", str(port), "--score-mode", score_mode,
-         "--actor-ms", str(actor_ms), "--coach-ms", str(coach_ms)],
-        stdout=(run_dir / "mock.log").open("w"), stderr=subprocess.STDOUT)
+    url = backend_url or f"http://127.0.0.1:{port}"
+    mock = None
+    if backend_url is None:
+        mock = subprocess.Popen(
+            [sys.executable, str(Path(__file__).parent / "mock_model_server.py"), "--port", str(port), "--score-mode", score_mode,
+             "--actor-ms", str(actor_ms), "--coach-ms", str(coach_ms)],
+            stdout=(run_dir / "mock.log").open("w"), stderr=subprocess.STDOUT)
     try:
-        if not wait_health(url):
-            raise RuntimeError("mock model server did not start")
+        if not wait_health(url, 20 if mock else 5):
+            raise RuntimeError("model backend did not answer /health")
+        if backend_url:
+            urllib.request.urlopen(f"{url}/reset?trace={run_dir / 'vlm_trace.jsonl'}", timeout=5).read()
         workdir = str(run_dir / "kaggle_working")
         agent_py = write_agent_file(str(nb), str(run_dir / "agent.py"), url, workdir)
         env = dict(os.environ)
@@ -108,15 +136,19 @@ def run_notebook(nb: Path, games, minutes: float, out: Path, port: int, score_mo
         (run_dir / "runner.out").write_text(proc.stdout + "\n--- stderr ---\n" + proc.stderr)
         stats = json.loads(urllib.request.urlopen(f"{url}/stats", timeout=5).read())
     finally:
-        mock.terminate()
-        try:
-            mock.wait(timeout=5)
-        except Exception:
-            mock.kill()
+        if mock is not None:
+            mock.terminate()
+            try:
+                mock.wait(timeout=5)
+            except Exception:
+                mock.kill()
     agent_log = (run_dir / "run" / "agent.log").read_text(errors="replace") if (run_dir / "run" / "agent.log").exists() else ""
     per_game = {g: game_metrics(run_dir / "run" / g, agent_log) for g in games}
+    traces = agent_trace_summary(Path(workdir) / "trace.jsonl")
+    for g, t in zip(games, traces):
+        per_game[g]["agent_modes"] = t
     return {"notebook": nb.name, "runner_exit": proc.returncode, "wall_s": round(wall, 1), "per_game": per_game,
-            "mock_stats": stats, "agent_log_error_lines": [l for l in agent_log.splitlines() if ERROR_PATTERNS.search(l)][:12]}
+            "backend": "vlm-standin" if backend_url else "mock", "backend_stats": stats, "mock_stats": stats, "agent_log_error_lines": [l for l in agent_log.splitlines() if ERROR_PATTERNS.search(l)][:12]}
 
 
 def main() -> None:
@@ -129,6 +161,7 @@ def main() -> None:
     ap.add_argument("--score-mode", default="mixed", choices=["stagnant", "rising", "mixed"])
     ap.add_argument("--actor-ms", type=int, default=150)
     ap.add_argument("--coach-ms", type=int, default=2000)
+    ap.add_argument("--backend-url", default=None, help="use an already running server (e.g. src/vlm_standin_server.py) instead of the mock")
     a = ap.parse_args()
     if "GGA_ROOT" not in os.environ:
         sys.exit("set GGA_ROOT (plus DISPLAY and PLAYWRIGHT_BROWSERS_PATH) as in .agents/skills/gga-local-eval-and-mirror")
@@ -137,13 +170,13 @@ def main() -> None:
     results = []
     for nb in a.notebooks:
         print(f"== {nb.name}", flush=True)
-        r = run_notebook(nb, games, a.minutes, a.out, a.port, a.score_mode, a.actor_ms, a.coach_ms)
+        r = run_notebook(nb, games, a.minutes, a.out, a.port, a.score_mode, a.actor_ms, a.coach_ms, a.backend_url)
         results.append(r)
         (a.out / "summary.json").write_text(json.dumps(results, indent=2))
         for g, m in r["per_game"].items():
             print(f"  {g:20s} {m['status']} steps={m['steps']} thought med/p95/max={m['thought_s_median']}/{m['thought_s_p95']}/"
                   f"{m['thought_s_max']} refused={m['refused_actions']} stuck={m['stuck_frame_fraction']} errs={m['agent_log_errors']}", flush=True)
-        print("  mock:", {k: v for k, v in r["mock_stats"].items()}, flush=True)
+        print("  backend:", json.dumps(r["backend_stats"])[:900], flush=True)
 
 
 if __name__ == "__main__":

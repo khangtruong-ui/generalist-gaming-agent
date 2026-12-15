@@ -44,10 +44,12 @@ Every pilot and full run (kept and discarded) should be logged here and in `resu
 | T2 | 1 game x 2.5 min, MOCK flat score | does the stagnation warning fire? (003, 005) | `SCORE STAGNANT` in 3 coach prompts each; 0 agent errors | 0.23 / 0.26 / 0.9 s | n/a | keep |
 | T3 | 5 final files x 4 games x 0.5 min, MOCK | final-file verification | 20/20 ok, 0 agent errors, 0 decision timeouts | two-frame +0.01-0.09 s median vs control | n/a | keep (this is the evidence in the ledger) |
 | T4 | combined x 4 games x 3 min, MOCK, rising score | soak: late-episode stability, no false stagnation alarms | 4/4 ok, 0 errors, 0 stagnant notes | 0.24-0.53 s median, max 1.25 s | n/a | keep |
+| T5 | 5 final files x 4 games x 3 min x 2 repetitions (40 runs, ~3.8 h), REAL 4B VLM stand-in (Qwen3-VL-4B-Instruct fp16, 1 replica per T4) | Does the real free-form model text parse, do all levers reach the real model, does anything crash/time out over 3-min episodes? | 40/40 ok, 0 agent-log errors, 0 decision timeouts. Actor commands valid 953/953 (100%), coach replies in the required field format 301/301 calls (100%, 0 cut off), 0 coach code blocks (see section 9). refused 0-1 per run. **No ground-truth score exists locally** (public kit withholds score readers) | agent `thought_s` per game: 0.19-0.28 s median on the turn-based games (no model call), 2.2-4.0 s median / 3.2-8.3 s p95 / max 16 s where the actor is called; server request time actor 2.9-3.0 / 4.4-6.5 / <=8.2 s, coach 31-35 / 41-58 / <=78.5 s (~10k-token prompts) | GPU0 (actor) 9.5 GB, GPU1 (coach) 14.0 GB of 15 GB | keep as evidence of plumbing/format robustness; **not** a ranking (section 9) |
+| T5a | 1 game x 1.5 min, REAL 4B VLM | first smoke run | 7 coach OOMs (CUDA out of memory, prompt >4.5k tokens), actor fine | actor 3.7 s | GPU1 14.5 GB (full) | discarded; fixed in the server (section 9) |
 | - | not run | scripted-solver variant of the base | - | - | - | discarded by policy (AGENTS rule 1) |
 | - | not run | real Qwen3.8-Flash-Next quality/latency | - | - | - | impossible here: 2x Tesla T4 (2x15 GB) cannot load the 125B MoE and SGLang/Pennyroyal targets SM120 (RTX PRO 6000); needs that GPU |
 
-All T-rows use `src/mock_model_server.py`: they validate plumbing and lever wiring, not decision quality. Run them with
+T0-T4 use `src/mock_model_server.py` (canned text), T5/T5a use the real small VLM stand-in `src/vlm_standin_server.py`. Both validate plumbing and lever wiring, not decision quality. Run them with
 `src/local_eval.py` (summaries in `results/local_eval/`), unit tests with `src/test_variants.py`.
 
 ---
@@ -105,12 +107,43 @@ broken controller). It looks at nothing in the screenshot. So it can prove: the 
 a lever's text/images actually reach the request, fallbacks work. It cannot say anything about whether the model plays well, how a real model would react to
 a change, or real latency. Scores/"stuck" fractions from it are meaningless.
 
-**Possible upgrade (not built):** serve a small real vision-language model on the T4s behind the same OpenAI-style endpoint. That would additionally catch
-parsing/format problems on genuine free-form model text (which canned replies cannot), but its play quality would still not transfer to the 125B model.
+**Upgrade (built, section 9):** `src/vlm_standin_server.py` serves a small real vision-language model (Qwen3-VL-4B-Instruct) on the two T4s behind the same endpoint, so the agent sees genuine free-form model text. Its play quality still does not transfer to the 125B model.
 
 **Workflow from now on:** (1) build notebooks for the large model with `src/build_submissions.py`; (2) smoke-test plumbing on any available instance with
 `src/local_eval.py` + the mock; (3) the user submits on the RTX PRO 6000 and reports public-LB reads (and, if readable, the notebook run log lines
 `agent step latency so far:` / `coach thinking so far:`); (4) the next session uses those reads to rank candidates and design the next batch.
+
+---
+
+## 9. Real small-VLM stand-in on the T4s (what it proves, what it cannot)
+
+**Setup.** `src/vlm_standin_server.py`: Qwen3-VL-4B-Instruct, fp16 (T4 has no bf16), one replica per GPU: actor requests -> GPU0, coach/revise -> GPU1, same
+OpenAI-style endpoint and message format as the SGLang server. `src/local_eval.py --backend-url` points the harness at it (`/reset` before and `/stats` after every notebook;
+`local_runtime.py` additionally traces the agent's internal mode per step). Loading both replicas took 27 s / 6 s (cached). Run: `python3 src/vlm_standin_server.py ... &`,
+then `python3 src/local_eval.py submissions/sub_00*.ipynb --minutes 3 --backend-url http://127.0.0.1:8101 --out DIR`, then `src/summarize_vlm_eval.py DIR...`.
+
+**Declared deviations from the real stack** (all reported in `/stats`): no thinking mode (`reasoning_content` empty; the real coach thinks up to 2000 tokens); coach history cut to
+the last 3 exchanges (HF `generate` has no prefix cache; prefill is slow on T4); images down-scaled to <=360k pixels; coach reply capped at 450 tokens; actor and coach on separate GPUs
+(the real server shares one GPU); greedy actor / T=0.6 coach as the agent requests.
+
+**Difficulties found and fixed (useful for any future T4 work):**
+1. *OOM at ~4.5k tokens.* On sm75 there is no flash-attention kernel and HF requests native GQA in SDPA, which only the flash/math kernels support -> fallback to the O(L^2)-memory math kernel.
+   Fix: `transformers.integrations.sdpa_attention.use_gqa_in_sdpa = lambda *a, **k: False` (expand KV heads ourselves) so the memory-efficient kernel is eligible. Result: a 10.5k-token prompt peaks at 10.5 GB (was OOM at 4.5k) and prefill is ~3x faster.
+   Forcing `enable_math_sdp(False)` alone just raises `RuntimeError: Invalid backend`.
+2. *The public kit has no score readers* (`gga/readers/__init__.py`: `READERS = {}`, "withheld from the participant dataset"). `episode.json` therefore has `score: null, raw_best: null` on every run. The model's own `SCORE:` line is a noisy on-screen reading (often `?` or a stale number), not a score. **Local game progress cannot be measured at all**; only behaviour/format/latency can.
+3. *Three of the four games cannot be rendered in real time on 4 CPUs*: `asteroid_capitalist` ran at 0.31-0.33x, `blarglike` 0.22-0.24x, `cavebots` 0.24-0.29x game speed (software WebGL, the runner prints "wall-capped"), only `off_line` ran at 1.0x. The agent saw fewer game-seconds there; per-game decision counts are not comparable across games.
+
+**Results (details: `results/vlm_standin/report.md`, raw per-run JSON `rep1/rep2.summary.json`, every request/reply in `traces/`):**
+- Robustness: 40/40 runs ok, 0 agent-log errors, 0 decision timeouts, 0 OOM after fix 1. Worst agent-side step 16 s (limit 90 s) - but that is a 4B model on a T4; the real model's latency is unmeasured.
+- Format: the actor's output was a valid command in 953/953 calls (the agent's parser accepted all; refusals 0-1 per run come from the first menu clicks, not parsing). The coach filled the `SCREEN/SCORE/LEARNED/PROBE/PLAN/MODE/ACT/CODE` template every time; `CODE: none` every time, so **no coach-written controller was ever produced by the 4B model** - the controller path (`ctl`) was exercised only by the mock (T0-T4), never with real model text.
+- Lever wiring on real requests: genre tactics present in 61/61 and 62/62 coach system prompts of 002/005 (0 in the others); 'Two screenshots' pair prompts reached the actor 4x (004) and 11x (005) - few, because the pair is only used on steps that call the actor (turn-based games mostly do not); `SCORE STAGNANT` notes were sent 7x (003) and 2x (005), 0x in 001/002/004. They fired on the 4B model's noisy/unchanging `SCORE:` readings, so on a model that misreads scores the note can fire spuriously (it stays quiet on menu screens).
+- Behaviour of the 4B model (qualitative, from `traces/`): on a start screen it repeats `click 500 500` for ~3 requests per coach cycle, then discovers `tap Space` after the coach (reading "press space to start") says so - i.e. the coach/actor split does what it should even with a weak model. It never wrote a controller.
+- Noise: repeating the identical configuration changes the number of decisions per game by up to 3x (005 blarglike 106 vs 32; 004 blarglike 25 vs 89) and the stuck-frame fraction between 0.10 and 0.64 on the same game. **Between-notebook differences are within this repetition noise, so nothing here ranks 001-005.** The ranking must come from LB reads of the real stack.
+- Anomaly not explained: 004 `asteroid_capitalist` agent-step median 0.04 s (vs 3.6-4.0 s in the other notebooks, same game); likely the actor reply arriving as the previous step's async result, not investigated further.
+- GPU telemetry (`results/vlm_standin/gpu_vlm_batch.csv`, `results/gpu_telemetry_summary.json` key `vlm_standin_batch`): GPU0 (actor) mean util 8.8% (idle 85% of samples), peak 9.5 GB; GPU1 (coach) mean 62% (91% when active), peak 14.0 GB of 15 GB - the coach GPU runs close to its memory limit with ~12k-token prompts. Startup: both replicas up in <1 min; real-stack startup (15-min limit) is unmeasured.
+- Counter quirk: `plan_fields_ok` can exceed `plan` by 1 at notebook boundaries (a coach request in flight across `/reset`).
+
+**What this does NOT show:** any score, any prediction of how the 125B Qwen3.8-Flash-Next plays, its latency/VRAM/startup on the RTX PRO 6000, or whether a lever helps. Treat as a regression test for plumbing and prompt format on real model text.
 
 ### Public LB reads (fill in after submitting; one row per read)
 | Notebook | Variant | Read # | Public LB | Date | Run-log notes (step latency p95, coach stats, startup time) |

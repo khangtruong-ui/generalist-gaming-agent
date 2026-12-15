@@ -75,7 +75,29 @@
         }
       },
       "public_lb": null,
-      "status": "ready-to-submit, unsubmitted (Kaggle queue outage guard)"
+      "status": "ready-to-submit, unsubmitted (Kaggle queue outage guard)",
+      "local_eval_vlm_standin": {
+        "kind": "REAL Qwen3-VL-4B-Instruct fp16 on 2x Tesla T4 (no thinking mode, trimmed history); behaviour/format only, NO score available locally, does not transfer to the 125B model",
+        "games": 4,
+        "minutes_per_game": 3,
+        "repetitions": 2,
+        "runs_ok": "8/8",
+        "agent_log_errors": 0,
+        "decision_timeouts": 0,
+        "totals_over_both_reps": {
+          "actor": 169,
+          "actor_valid_format": 169,
+          "plan": 57,
+          "plan_fields_ok": 57,
+          "plan_has_code_block": 0,
+          "errors": 0,
+          "genre_tactics_in_system": 0,
+          "actor_pair_prompts": 0,
+          "stagnant_notes": 0
+        },
+        "report": "results/vlm_standin/report.md",
+        "raw": "results/vlm_standin/rep{1,2}.summary.json"
+      }
     },
     {
       "file": "sub_002.ipynb",
@@ -151,7 +173,29 @@
         }
       },
       "public_lb": null,
-      "status": "ready-to-submit, unsubmitted (Kaggle queue outage guard)"
+      "status": "ready-to-submit, unsubmitted (Kaggle queue outage guard)",
+      "local_eval_vlm_standin": {
+        "kind": "REAL Qwen3-VL-4B-Instruct fp16 on 2x Tesla T4 (no thinking mode, trimmed history); behaviour/format only, NO score available locally, does not transfer to the 125B model",
+        "games": 4,
+        "minutes_per_game": 3,
+        "repetitions": 2,
+        "runs_ok": "8/8",
+        "agent_log_errors": 0,
+        "decision_timeouts": 0,
+        "totals_over_both_reps": {
+          "actor": 201,
+          "actor_valid_format": 201,
+          "plan": 61,
+          "plan_fields_ok": 61,
+          "plan_has_code_block": 0,
+          "errors": 0,
+          "genre_tactics_in_system": 61,
+          "actor_pair_prompts": 0,
+          "stagnant_notes": 0
+        },
+        "report": "results/vlm_standin/report.md",
+        "raw": "results/vlm_standin/rep{1,2}.summary.json"
+      }
     },
     {
       "file": "sub_003.ipynb",
@@ -227,7 +271,29 @@
         }
       },
       "public_lb": null,
-      "status": "ready-to-submit, unsubmitted (Kaggle queue outage guard)"
+      "status": "ready-to-submit, unsubmitted (Kaggle queue outage guard)",
+      "local_eval_vlm_standin": {
+        "kind": "REAL Qwen3-VL-4B-Instruct fp16 on 2x Tesla T4 (no thinking mode, trimmed history); behaviour/format only, NO score available locally, does not transfer to the 125B model",
+        "games": 4,
+        "minutes_per_game": 3,
+        "repetitions": 2,
+        "runs_ok": "8/8",
+        "agent_log_errors": 0,
+        "decision_timeouts": 0,
+        "totals_over_both_reps": {
+          "actor": 187,
+          "actor_valid_format": 187,
+          "plan": 60,
+          "plan_fields_ok": 60,
+          "plan_has_code_block": 0,
+          "errors": 0,
+          "genre_tactics_in_system": 0,
+          "actor_pair_prompts": 0,
+          "stagnant_notes": 7
+        },
+        "report": "results/vlm_standin/report.md",
+        "raw": "results/vlm_standin/rep{1,2}.summary.json"
+      }
     },
     {
       "file": "sub_004.ipynb",
@@ -304,7 +370,29 @@
         }
       },
       "public_lb": null,
-      "status": "ready-to-submit, unsubmitted (Kaggle queue outage guard)"
+      "status": "ready-to-submit, unsubmitted (Kaggle queue outage guard)",
+      "local_eval_vlm_standin": {
+        "kind": "REAL Qwen3-VL-4B-Instruct fp16 on 2x Tesla T4 (no thinking mode, trimmed history); behaviour/format only, NO score available locally, does not transfer to the 125B model",
+        "games": 4,
+        "minutes_per_game": 3,
+        "repetitions": 2,
+        "runs_ok": "8/8",
+        "agent_log_errors": 0,
+        "decision_timeouts": 0,
+        "totals_over_both_reps": {
+          "actor": 196,
+          "actor_valid_format": 196,
+          "plan": 61,
+          "plan_fields_ok": 60,
+          "plan_has_code_block": 0,
+          "errors": 0,
+          "genre_tactics_in_system": 0,
+          "actor_pair_prompts": 4,
+          "stagnant_notes": 0
+        },
+        "report": "results/vlm_standin/report.md",
+        "raw": "results/vlm_standin/rep{1,2}.summary.json"
+      }
     },
     {
       "file": "sub_005.ipynb",
@@ -383,7 +471,29 @@
         }
       },
       "public_lb": null,
-      "status": "ready-to-submit, unsubmitted (Kaggle queue outage guard)"
+      "status": "ready-to-submit, unsubmitted (Kaggle queue outage guard)",
+      "local_eval_vlm_standin": {
+        "kind": "REAL Qwen3-VL-4B-Instruct fp16 on 2x Tesla T4 (no thinking mode, trimmed history); behaviour/format only, NO score available locally, does not transfer to the 125B model",
+        "games": 4,
+        "minutes_per_game": 3,
+        "repetitions": 2,
+        "runs_ok": "8/8",
+        "agent_log_errors": 0,
+        "decision_timeouts": 0,
+        "totals_over_both_reps": {
+          "actor": 200,
+          "actor_valid_format": 200,
+          "plan": 62,
+          "plan_fields_ok": 63,
+          "plan_has_code_block": 0,
+          "errors": 0,
+          "genre_tactics_in_system": 62,
+          "actor_pair_prompts": 11,
+          "stagnant_notes": 2
+        },
+        "report": "results/vlm_standin/report.md",
+        "raw": "results/vlm_standin/rep{1,2}.summary.json"
+      }
     }
   ]
 }
