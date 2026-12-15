@@ -40,3 +40,20 @@ Test all **4 public sample games**:
 
 - **Zero-shot integrity:** Never inspect sample game internals to hardcode coordinates, timing tricks, or game-name branches inside `Agent`.
 - **Safe process cleanup:** Never run `pkill -f <pattern>` when `<pattern>` appears in your own command string (it kills your own shell). Kill specific PIDs instead.
+
+## 4. CPU-only plumbing harness with a mock model (no 125B model needed)
+
+When the GPU cannot load the real model (e.g. a Tesla T4), still prove a notebook's agent code runs on real games:
+
+```bash
+mkdir -p $M && cd $M && kaggle competitions download generalist-gaming-agent && unzip -q *.zip -d kit_root   # 356 MB; /kaggle/input may be read-only
+cp -r kit_root/kit/browsers /tmp/ && chmod -R +x /tmp/browsers && dpkg -i kit_root/kit/debs/*.deb
+pip install --no-index --find-links kit_root/kit/wheels playwright; (Xvfb :99 -screen 0 1920x1080x24 &)
+export GGA_ROOT=$M/kit_root DISPLAY=:99 PLAYWRIGHT_BROWSERS_PATH=/tmp/browsers GGA_SEED=0
+python3 src/local_eval.py submissions/sub_001.ipynb --minutes 0.5 --out /tmp/eval     # 4 sample games, one agent
+python3 src/test_variants.py                                                          # unit tests
+```
+`src/local_runtime.py` executes the notebook's agent cells (skipping preflight/config/launch/serve/demo) in a registered module;
+`src/mock_model_server.py` answers actor/coach/revise requests with format-correct junk and exposes `/stats` to prove a lever reaches the prompts.
+Scores from it carry NO decision-quality information. The runner has no built-in `random` agent in the public kit: write an `agent.py`.
+Run only ONE browser set at a time on 4 CPUs (game `speed` must stay ~1.0). Use `Monitor`/background `until` loops, never foreground sleeps.

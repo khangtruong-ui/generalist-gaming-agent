@@ -43,3 +43,10 @@ Or validate the whole directory:
 ```bash
 python3 .agents/skills/kaggle-offline-packaging/scripts/validate_submissions.py submissions/
 ```
+
+## Notes learned building the Qwen3.8-Flash-Next batch
+
+- `validate_submissions.py` ast-parses every code cell: convert `%%writefile` cells to plain Python (`src/base_notebook.writefile_to_python`, byte-exact round trip) and avoid the literal `/root/` (use `os.path.expanduser('~/...')`).
+- Numeric `metadata.kaggle.dataSources` ids: datasets via `GET /api/v1/datasets/view/<owner>/<slug>` (`id` = datasetId); model versions via `KaggleApi().model_instance_get('<owner>/<model>/<framework>/<variation>').version_id`; kernel versions are only visible in peer notebooks' `metadata.kaggle` (verify, then pin).
+- Pre-flight globs must match the notebook's own lookups (`rglob`), and should require the prebuilt SGLang cache (`sgl-intel-prebuilt.tar*`) because startup without it risks the 15-min limit; do not require files whose layout you cannot verify.
+- Build with `src/build_submissions.py` (single-match `replace_once` patches fail loudly if the base drifts); iterate in a scratch `--submissions-dir`, then build the real indices once.

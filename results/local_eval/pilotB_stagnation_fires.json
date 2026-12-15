@@ -1,0 +1,89 @@
+[
+  {
+    "notebook": "sub_003.ipynb",
+    "runner_exit": 0,
+    "wall_s": 168.0,
+    "per_game": {
+      "off_line": {
+        "status": "ok",
+        "steps": 432,
+        "raw_best": null,
+        "score": null,
+        "thought_s_median": 0.2266,
+        "thought_s_p95": 0.2611,
+        "thought_s_max": 0.5908,
+        "refused_actions": 1,
+        "stuck_frame_fraction": 0.16,
+        "skip_fraction": 0.204,
+        "tools": {
+          "skip": 88,
+          "sequence": 228,
+          "press_key": 81,
+          "click": 35
+        },
+        "agent_log_errors": 0,
+        "decision_timeouts": null,
+        "speed": 1.0
+      }
+    },
+    "mock_stats": {
+      "requests": 334,
+      "actor": 313,
+      "plan": 20,
+      "revise": 1,
+      "actor_images": {
+        "1": 313
+      },
+      "actor_pair_prompts": 0,
+      "genre_tactics_in_system": 0,
+      "stagnant_notes": 3,
+      "score_values_sent": 19,
+      "errors": 0
+    },
+    "agent_log_error_lines": []
+  },
+  {
+    "notebook": "sub_005.ipynb",
+    "runner_exit": 0,
+    "wall_s": 168.0,
+    "per_game": {
+      "off_line": {
+        "status": "ok",
+        "steps": 420,
+        "raw_best": null,
+        "score": null,
+        "thought_s_median": 0.2423,
+        "thought_s_p95": 0.2833,
+        "thought_s_max": 0.8958,
+        "refused_actions": 0,
+        "stuck_frame_fraction": 0.134,
+        "skip_fraction": 0.179,
+        "tools": {
+          "skip": 75,
+          "sequence": 231,
+          "press_key": 79,
+          "click": 35
+        },
+        "agent_log_errors": 0,
+        "decision_timeouts": null,
+        "speed": 0.999
+      }
+    },
+    "mock_stats": {
+      "requests": 333,
+      "actor": 312,
+      "plan": 20,
+      "revise": 1,
+      "actor_images": {
+        "1": 3,
+        "2": 309
+      },
+      "actor_pair_prompts": 307,
+      "genre_tactics_in_system": 20,
+      "stagnant_notes": 3,
+      "score_values_sent": 19,
+      "errors": 0
+    },
+    "agent_log_error_lines": []
+  }
+]

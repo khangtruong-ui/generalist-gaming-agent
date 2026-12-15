@@ -44,7 +44,8 @@ Systematically maximize zero-shot generalization and average human-normalized sc
 5. **Notebook-Only Hand-Off & Pinned Inputs:** The user submits notebooks directly and reads public LB scores. Therefore:
    - Pin every required competition, dataset, model, and kernel input inside the `.ipynb` `metadata.kaggle.dataSources` (do not depend on attaching extra unpinned inputs manually).
    - Start every submission notebook with a **strict pre-flight cell** (`id: "gga-preflight"`) that raises `RuntimeError` immediately if any required `/kaggle/input` resource is missing.
-6. **Check the Submission Ledger Before Designing Variants:** Always read `submissions/README.md`, `results/submissions_ledger.json`, and (when available) read-only `kaggle competitions submissions generalist-gaming-agent` before designing a new batch of candidates so variants build cumulatively on observed evidence.
+6. **Public LB != generalization:** most public GGA notebooks route the 4 sample games to scripted solvers (inflating the public board ~+0.2 and worth 0 on the private board) and single reads are noisy (+-0.02..0.05). Never compare a solver-free notebook with a title number; use >=3 reads per candidate and compare against a solver-free control.
+7. **Check the Submission Ledger Before Designing Variants:** Always read `submissions/README.md`, `results/submissions_ledger.json`, and (when available) read-only `kaggle competitions submissions generalist-gaming-agent` before designing a new batch of candidates so variants build cumulatively on observed evidence.
 
 ---
 

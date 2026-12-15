@@ -19,10 +19,16 @@
 
 ## 2. Baseline Reference & Public Landscape
 
-*To be populated during initial baseline inspection (`audit_kaggle_notebook.py`) and local 4-game benchmarking (`asteroid_capitalist`, `blarglike`, `cavebots`, `off_line`).*
+Public LB reads are single, noisy (+-0.02, up to 0.05). The public board averages 16 games INCLUDING the 4 sample games; the private board (final rank) has none of them.
 
 | Reference | Architecture / Serving | Key Idea | Reported Public LB | Notes |
 | :--- | :--- | :--- | :---: | :--- |
+| Starter (`martynaplomecka/gga-starter-gemma-4-31b-on-transformers`) | Gemma 4 31B QAT W4A16 (Transformers) | Single-frame VLM -> 0-999 grid JSON action | - | Baseline reference |
+| **`goodpjw2008/...digit-key-fix-lb-noise-study` (our base)** | Qwen3.8-Flash-Next 125B MoE W4A16 on Pennyroyal SGLang + MTP drafter; stateful thinking coach + fast actor + coach-written Python controllers | digit-key fix on lightningv08's agent | title 0.388 (best read); own mean 0.358 (n=6) | **Routes the 4 sample games to scripted solvers.** Solvers "score near the cap" (lopure's notebook), so ~4 of the ~5.7 summed points behind 0.358 are solver points: the 12 other public games average roughly 0.14. Forbidden here (AGENTS rule 1) and zero value for the private board. |
+| lightningv08 / ozertuu / kindasomethin / alexchilton / dosjannazirbayev families | same stack, variants of coach cadence, think budget, stall recovery, failure notes | - | 0.34-0.43 titles, means ~0.36-0.38 | Same plateau; all differences are inside the read-to-read noise (alexchilton: 0.410 then 0.358 for identical code). |
+| Daniel Franzen (LB #1, 0.588) | unknown (no public GGA notebook) | - | 0.588 | Author of the Pennyroyal runtime and ARC-AGI-3 harness the whole field reuses. The plateau is therefore not the ceiling. |
+
+--- | :--- | :--- | :---: | :--- |
 | Starter (`martynaplomecka/gga-starter-gemma-4-31b-on-transformers`) | Gemma 4 31B QAT W4A16 (Transformers) | Single-frame VLM -> 0-999 grid JSON action + prompt lookup | — | Baseline reference |
 
 ---
@@ -33,7 +39,16 @@ Every pilot and full run (kept and discarded) should be logged here and in `resu
 
 | Trial ID | Scale | Hypothesis & Change | 4-Game Metrics (Progress / Turns / Refused) | Latency (`med` / `p95` / `max`) | Peak VRAM | Decision |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
-| *None yet* | — | — | — | — | — | — |
+| T0 | 4 games x 0.5 min, MOCK model | clean-control (sub_001, draft build): does the solver-free base load and play? | 4/4 ok, 0 agent errors, refused 0-1 (mock garbage replies) | agent step 0.23-0.47 / 0.26-0.76 / 1.03 s (CPU-bound on a 4-core T4 box, mock answers in 0.15 s) | n/a (no GPU model) | keep |
+| T1 | 4 games x 0.5 min, MOCK | drafts of 002-005 | 16/16 ok, 0 agent errors; genre text in 15-16/16 coach prompts (002, 005 only); 2 images on 172/179 actor calls (004, 005 only) | as T0 (+0.04-0.09 s for two-frame) | n/a | superseded by T3 (notebooks were rebuilt with the latency print) |
+| T2 | 1 game x 2.5 min, MOCK flat score | does the stagnation warning fire? (003, 005) | `SCORE STAGNANT` in 3 coach prompts each; 0 agent errors | 0.23 / 0.26 / 0.9 s | n/a | keep |
+| T3 | 5 final files x 4 games x 0.5 min, MOCK | final-file verification | 20/20 ok, 0 agent errors, 0 decision timeouts | two-frame +0.01-0.09 s median vs control | n/a | keep (this is the evidence in the ledger) |
+| T4 | combined x 4 games x 3 min, MOCK, rising score | soak: late-episode stability, no false stagnation alarms | 4/4 ok, 0 errors, 0 stagnant notes | 0.24-0.53 s median, max 1.25 s | n/a | keep |
+| - | not run | scripted-solver variant of the base | - | - | - | discarded by policy (AGENTS rule 1) |
+| - | not run | real Qwen3.8-Flash-Next quality/latency | - | - | - | impossible here: Tesla T4 15 GB cannot load the 125B MoE; needs the RTX PRO 6000 |
+
+All T-rows use `src/mock_model_server.py`: they validate plumbing and lever wiring, not decision quality. Run them with
+`src/local_eval.py` (summaries in `results/local_eval/`), unit tests with `src/test_variants.py`.
 
 ---
 
@@ -56,4 +71,15 @@ Track multi-candidate batches generated per run in [`submissions/README.md`](./s
 
 ## 6. GPU & Inference Telemetry Log
 
-Summarize `GPUMonitor` logs (`results/gpu_telemetry_summary.json`) here after GPU pilots and full local runs.
+No GPU-bound workload ran in this session: the only GPU present was a Tesla T4 (15 GB), the Qwen3.8-Flash-Next server was never started, and the
+mock model server is CPU-only. `GPUMonitor` was therefore not applicable and there is no peak-VRAM or `gpu_telemetry_summary.json` to report.
+Startup wall-clock is likewise unmeasured (the base reports ~6.5 min with the prebuilt SGLang cache; the pre-flight now requires that cache).
+Measured instead: the agent's own per-step CPU time (above) which matters because it adds to every model call.
+
+## 7. Session lessons (2026-12-15)
+
+- Public leaderboard numbers of the whole Qwen3.8-Flash-Next family are inflated by scripted sample-game solvers; judge by relative reads of solver-free notebooks.
+- `kaggle competitions download generalist-gaming-agent` works (356 MB) and `python -m gga.runner --game G --agent path/agent.py` runs real games on CPU at speed 0.999.
+- `/kaggle/input` can be read-only on a Kaggle SSH box: mirror the kit elsewhere and set `GGA_ROOT`.
+- The repo validator `ast.parse`s cells, so `%%writefile` magics must be turned into plain Python.
+- Never `pkill -f <pattern in your own command>`: it killed the shell once this session.

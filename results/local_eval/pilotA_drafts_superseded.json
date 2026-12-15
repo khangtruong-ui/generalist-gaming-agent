@@ -1,0 +1,428 @@
+[
+  {
+    "notebook": "sub_002.ipynb",
+    "runner_exit": 0,
+    "wall_s": 442.0,
+    "per_game": {
+      "asteroid_capitalist": {
+        "status": "ok",
+        "steps": 60,
+        "raw_best": null,
+        "score": null,
+        "thought_s_median": 0.3918,
+        "thought_s_p95": 0.4702,
+        "thought_s_max": 0.9042,
+        "refused_actions": 1,
+        "stuck_frame_fraction": 0.0,
+        "skip_fraction": 0.15,
+        "tools": {
+          "skip": 9,
+          "sequence": 38,
+          "press_key": 10,
+          "click": 3
+        },
+        "agent_log_errors": 0,
+        "decision_timeouts": null,
+        "speed": 0.351
+      },
+      "blarglike": {
+        "status": "ok",
+        "steps": 42,
+        "raw_best": null,
+        "score": null,
+        "thought_s_median": 0.4537,
+        "thought_s_p95": 0.6186,
+        "thought_s_max": 0.7883,
+        "refused_actions": 1,
+        "stuck_frame_fraction": 0.049,
+        "skip_fraction": 0.286,
+        "tools": {
+          "skip": 12,
+          "sequence": 18,
+          "press_key": 7,
+          "click": 5
+        },
+        "agent_log_errors": 0,
+        "decision_timeouts": null,
+        "speed": 0.276
+      },
+      "cavebots": {
+        "status": "ok",
+        "steps": 58,
+        "raw_best": null,
+        "score": null,
+        "thought_s_median": 0.3832,
+        "thought_s_p95": 0.6342,
+        "thought_s_max": 0.6775,
+        "refused_actions": 1,
+        "stuck_frame_fraction": 0.123,
+        "skip_fraction": 0.19,
+        "tools": {
+          "skip": 11,
+          "sequence": 27,
+          "press_key": 12,
+          "click": 8
+        },
+        "agent_log_errors": 0,
+        "decision_timeouts": null,
+        "speed": 0.308
+      },
+      "off_line": {
+        "status": "ok",
+        "steps": 85,
+        "raw_best": null,
+        "score": null,
+        "thought_s_median": 0.229,
+        "thought_s_p95": 0.2567,
+        "thought_s_max": 0.3229,
+        "refused_actions": 1,
+        "stuck_frame_fraction": 0.024,
+        "skip_fraction": 0.165,
+        "tools": {
+          "skip": 14,
+          "sequence": 49,
+          "click": 9,
+          "press_key": 13
+        },
+        "agent_log_errors": 0,
+        "decision_timeouts": null,
+        "speed": 0.999
+      }
+    },
+    "mock_stats": {
+      "requests": 196,
+      "actor": 179,
+      "plan": 16,
+      "revise": 1,
+      "actor_images": {
+        "1": 179
+      },
+      "actor_pair_prompts": 0,
+      "genre_tactics_in_system": 16,
+      "stagnant_notes": 0,
+      "score_values_sent": 12,
+      "errors": 0
+    },
+    "agent_log_error_lines": []
+  },
+  {
+    "notebook": "sub_003.ipynb",
+    "runner_exit": 0,
+    "wall_s": 435.4,
+    "per_game": {
+      "asteroid_capitalist": {
+        "status": "ok",
+        "steps": 60,
+        "raw_best": null,
+        "score": null,
+        "thought_s_median": 0.3859,
+        "thought_s_p95": 0.4301,
+        "thought_s_max": 0.8913,
+        "refused_actions": 1,
+        "stuck_frame_fraction": 0.0,
+        "skip_fraction": 0.15,
+        "tools": {
+          "skip": 9,
+          "sequence": 38,
+          "press_key": 10,
+          "click": 3
+        },
+        "agent_log_errors": 0,
+        "decision_timeouts": null,
+        "speed": 0.374
+      },
+      "blarglike": {
+        "status": "ok",
+        "steps": 42,
+        "raw_best": null,
+        "score": null,
+        "thought_s_median": 0.4468,
+        "thought_s_p95": 0.5897,
+        "thought_s_max": 0.7912,
+        "refused_actions": 1,
+        "stuck_frame_fraction": 0.049,
+        "skip_fraction": 0.286,
+        "tools": {
+          "skip": 12,
+          "sequence": 18,
+          "press_key": 7,
+          "click": 5
+        },
+        "agent_log_errors": 0,
+        "decision_timeouts": null,
+        "speed": 0.275
+      },
+      "cavebots": {
+        "status": "ok",
+        "steps": 57,
+        "raw_best": null,
+        "score": null,
+        "thought_s_median": 0.3828,
+        "thought_s_p95": 0.6078,
+        "thought_s_max": 0.7075,
+        "refused_actions": 0,
+        "stuck_frame_fraction": 0.125,
+        "skip_fraction": 0.193,
+        "tools": {
+          "skip": 11,
+          "sequence": 27,
+          "press_key": 12,
+          "click": 7
+        },
+        "agent_log_errors": 0,
+        "decision_timeouts": null,
+        "speed": 0.311
+      },
+      "off_line": {
+        "status": "ok",
+        "steps": 84,
+        "raw_best": null,
+        "score": null,
+        "thought_s_median": 0.2274,
+        "thought_s_p95": 0.2774,
+        "thought_s_max": 0.3146,
+        "refused_actions": 0,
+        "stuck_frame_fraction": 0.024,
+        "skip_fraction": 0.167,
+        "tools": {
+          "skip": 14,
+          "sequence": 49,
+          "click": 8,
+          "press_key": 13
+        },
+        "agent_log_errors": 0,
+        "decision_timeouts": null,
+        "speed": 1.0
+      }
+    },
+    "mock_stats": {
+      "requests": 195,
+      "actor": 178,
+      "plan": 16,
+      "revise": 1,
+      "actor_images": {
+        "1": 178
+      },
+      "actor_pair_prompts": 0,
+      "genre_tactics_in_system": 0,
+      "stagnant_notes": 0,
+      "score_values_sent": 12,
+      "errors": 0
+    },
+    "agent_log_error_lines": []
+  },
+  {
+    "notebook": "sub_004.ipynb",
+    "runner_exit": 0,
+    "wall_s": 434.2,
+    "per_game": {
+      "asteroid_capitalist": {
+        "status": "ok",
+        "steps": 59,
+        "raw_best": null,
+        "score": null,
+        "thought_s_median": 0.451,
+        "thought_s_p95": 0.5518,
+        "thought_s_max": 1.2237,
+        "refused_actions": 1,
+        "stuck_frame_fraction": 0.0,
+        "skip_fraction": 0.153,
+        "tools": {
+          "skip": 9,
+          "sequence": 39,
+          "press_key": 9,
+          "click": 2
+        },
+        "agent_log_errors": 0,
+        "decision_timeouts": null,
+        "speed": 0.373
+      },
+      "blarglike": {
+        "status": "ok",
+        "steps": 38,
+        "raw_best": null,
+        "score": null,
+        "thought_s_median": 0.534,
+        "thought_s_p95": 0.6983,
+        "thought_s_max": 0.9009,
+        "refused_actions": 0,
+        "stuck_frame_fraction": 0.189,
+        "skip_fraction": 0.289,
+        "tools": {
+          "skip": 11,
+          "sequence": 15,
+          "press_key": 7,
+          "click": 5
+        },
+        "agent_log_errors": 0,
+        "decision_timeouts": null,
+        "speed": 0.276
+      },
+      "cavebots": {
+        "status": "ok",
+        "steps": 55,
+        "raw_best": null,
+        "score": null,
+        "thought_s_median": 0.4405,
+        "thought_s_p95": 0.6803,
+        "thought_s_max": 0.7676,
+        "refused_actions": 1,
+        "stuck_frame_fraction": 0.13,
+        "skip_fraction": 0.2,
+        "tools": {
+          "skip": 11,
+          "sequence": 27,
+          "press_key": 11,
+          "click": 6
+        },
+        "agent_log_errors": 0,
+        "decision_timeouts": null,
+        "speed": 0.308
+      },
+      "off_line": {
+        "status": "ok",
+        "steps": 82,
+        "raw_best": null,
+        "score": null,
+        "thought_s_median": 0.236,
+        "thought_s_p95": 0.2646,
+        "thought_s_max": 0.3174,
+        "refused_actions": 1,
+        "stuck_frame_fraction": 0.025,
+        "skip_fraction": 0.146,
+        "tools": {
+          "skip": 12,
+          "sequence": 53,
+          "press_key": 10,
+          "click": 7
+        },
+        "agent_log_errors": 0,
+        "decision_timeouts": null,
+        "speed": 0.999
+      }
+    },
+    "mock_stats": {
+      "requests": 195,
+      "actor": 179,
+      "plan": 15,
+      "revise": 1,
+      "actor_images": {
+        "1": 7,
+        "2": 172
+      },
+      "actor_pair_prompts": 170,
+      "genre_tactics_in_system": 0,
+      "stagnant_notes": 0,
+      "score_values_sent": 11,
+      "errors": 0
+    },
+    "agent_log_error_lines": []
+  },
+  {
+    "notebook": "sub_005.ipynb",
+    "runner_exit": 0,
+    "wall_s": 434.8,
+    "per_game": {
+      "asteroid_capitalist": {
+        "status": "ok",
+        "steps": 58,
+        "raw_best": null,
+        "score": null,
+        "thought_s_median": 0.4443,
+        "thought_s_p95": 0.5633,
+        "thought_s_max": 1.2348,
+        "refused_actions": 0,
+        "stuck_frame_fraction": 0.0,
+        "skip_fraction": 0.155,
+        "tools": {
+          "skip": 9,
+          "sequence": 38,
+          "press_key": 9,
+          "click": 2
+        },
+        "agent_log_errors": 0,
+        "decision_timeouts": null,
+        "speed": 0.374
+      },
+      "blarglike": {
+        "status": "ok",
+        "steps": 40,
+        "raw_best": null,
+        "score": null,
+        "thought_s_median": 0.5297,
+        "thought_s_p95": 0.8257,
+        "thought_s_max": 0.9126,
+        "refused_actions": 1,
+        "stuck_frame_fraction": 0.205,
+        "skip_fraction": 0.25,
+        "tools": {
+          "skip": 10,
+          "sequence": 18,
+          "press_key": 7,
+          "click": 5
+        },
+        "agent_log_errors": 0,
+        "decision_timeouts": null,
+        "speed": 0.274
+      },
+      "cavebots": {
+        "status": "ok",
+        "steps": 56,
+        "raw_best": null,
+        "score": null,
+        "thought_s_median": 0.4406,
+        "thought_s_p95": 0.5479,
+        "thought_s_max": 0.8185,
+        "refused_actions": 1,
+        "stuck_frame_fraction": 0.145,
+        "skip_fraction": 0.196,
+        "tools": {
+          "skip": 11,
+          "sequence": 27,
+          "press_key": 11,
+          "click": 7
+        },
+        "agent_log_errors": 0,
+        "decision_timeouts": null,
+        "speed": 0.308
+      },
+      "off_line": {
+        "status": "ok",
+        "steps": 82,
+        "raw_best": null,
+        "score": null,
+        "thought_s_median": 0.236,
+        "thought_s_p95": 0.2657,
+        "thought_s_max": 0.3194,
+        "refused_actions": 1,
+        "stuck_frame_fraction": 0.025,
+        "skip_fraction": 0.146,
+        "tools": {
+          "skip": 12,
+          "sequence": 53,
+          "press_key": 10,
+          "click": 7
+        },
+        "agent_log_errors": 0,
+        "decision_timeouts": null,
+        "speed": 0.999
+      }
+    },
+    "mock_stats": {
+      "requests": 195,
+      "actor": 179,
+      "plan": 15,
+      "revise": 1,
+      "actor_images": {
+        "1": 7,
+        "2": 172
+      },
+      "actor_pair_prompts": 170,
+      "genre_tactics_in_system": 15,
+      "stagnant_notes": 0,
+      "score_values_sent": 11,
+      "errors": 0
+    },
+    "agent_log_error_lines": []
+  }
+]
