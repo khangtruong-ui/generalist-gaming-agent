@@ -43,4 +43,4 @@ real if the mean gap is >~0.03.
 3. `sub_004` additionally needs its actor latency to stay acceptable: compare the `agent step latency so far:` lines in its log with `sub_001`'s (p95 should not grow by more than ~0.15 s).
 4. `sub_005` is the stacking test: keep it only if it beats the best single lever; otherwise ship the best single lever.
 
-What was NOT measured: any score or latency of the real Qwen3.8-Flash-Next server (no RTX PRO 6000 in the build session; the local box is a Tesla T4).
+What was NOT measured: any score or latency of the real Qwen3.8-Flash-Next server (no RTX PRO 6000 in the build session; the test box is 2x Tesla T4, which cannot load the model; the local "mock model" is canned text, not a smaller LLM). Details and the reads table: `METHODOLOGY.md` section 8.

@@ -43,7 +43,7 @@ Test all **4 public sample games**:
 
 ## 4. CPU-only plumbing harness with a mock model (no 125B model needed)
 
-When the GPU cannot load the real model (e.g. a Tesla T4), still prove a notebook's agent code runs on real games:
+When the GPU cannot load the real model (e.g. 2x Tesla T4: ~30 GB VRAM vs the ~181 GB checkpoint, and SM75 vs the SM120 SGLang build), still prove a notebook's agent code runs on real games:
 
 ```bash
 mkdir -p $M && cd $M && kaggle competitions download generalist-gaming-agent && unzip -q *.zip -d kit_root   # 356 MB; /kaggle/input may be read-only
@@ -57,3 +57,7 @@ python3 src/test_variants.py                                                    
 `src/mock_model_server.py` answers actor/coach/revise requests with format-correct junk and exposes `/stats` to prove a lever reaches the prompts.
 Scores from it carry NO decision-quality information. The runner has no built-in `random` agent in the public kit: write an `agent.py`.
 Run only ONE browser set at a time on 4 CPUs (game `speed` must stay ~1.0). Use `Monitor`/background `until` loops, never foreground sleeps.
+
+**The mock is canned text, not a smaller LLM.** It ignores the screenshot and returns format-correct pseudo-random replies, so it validates wiring only.
+Notebooks must still target the RTX PRO 6000 + the large model; test instances never change that. After the user submits, record their public-LB reads in
+`METHODOLOGY.md` section 8 and the ledger, and design the next batch from those reads. Full discussion of limits: `METHODOLOGY.md` section 8.
