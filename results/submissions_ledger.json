@@ -1309,6 +1309,128 @@
         "slug": "khangtruong1108/gga-sub-009",
         "version": 1,
         "commit_run": "COMPLETE, submission.parquet written"
+      },
+      "kernel_eval": {
+        "kind": "REAL Qwen3.8-Flash-Next W4A16 + MTP drafter on SGLang, RTX PRO 6000 Blackwell kernel session (no game scores: the public kit has no score readers)",
+        "run_dir": "results/kernel_eval/sub_009",
+        "minutes_per_game": 10.0,
+        "games": [
+          "asteroid_capitalist",
+          "blarglike",
+          "cavebots",
+          "off_line"
+        ],
+        "startup_s": 537.2,
+        "vram_peak_mib": 93343.0,
+        "gpu_util_mean_pct": 62.2,
+        "gpu_util_p95_pct": 99.0,
+        "games_ok": 4,
+        "per_game": {
+          "asteroid_capitalist": {
+            "turns": 2494,
+            "thought_s": {
+              "median": 0.0534,
+              "p95": 0.3487,
+              "max": 6.1631
+            },
+            "wall_latency_s": {
+              "median": 0.053,
+              "p95": 0.349,
+              "max": 6.163
+            },
+            "refused": 0,
+            "stuck_frac": 0.0,
+            "skip_wait_frac": 0.208,
+            "modes": {
+              "opening": 17,
+              "act": 200,
+              "ctl": 2242,
+              "commit": 35
+            },
+            "coach_replies": 78,
+            "speed": 1.0
+          },
+          "blarglike": {
+            "turns": 2033,
+            "thought_s": {
+              "median": 0.072,
+              "p95": 0.4894,
+              "max": 3.9685
+            },
+            "wall_latency_s": {
+              "median": 0.072,
+              "p95": 0.489,
+              "max": 3.969
+            },
+            "refused": 0,
+            "stuck_frac": 0.461,
+            "skip_wait_frac": 0.306,
+            "modes": {
+              "opening": 5,
+              "act": 370,
+              "commit": 161,
+              "repeat": 9,
+              "turn": 3,
+              "turn-wait": 429,
+              "ctl": 1056
+            },
+            "coach_replies": 28,
+            "speed": 0.801
+          },
+          "cavebots": {
+            "turns": 1054,
+            "thought_s": {
+              "median": 0.3788,
+              "p95": 0.5836,
+              "max": 4.7791
+            },
+            "wall_latency_s": {
+              "median": 0.379,
+              "p95": 0.584,
+              "max": 4.779
+            },
+            "refused": 0,
+            "stuck_frac": 0.104,
+            "skip_wait_frac": 0.122,
+            "modes": {
+              "opening": 12,
+              "act": 882,
+              "unstick": 40,
+              "commit": 14,
+              "repeat": 2,
+              "turn": 3,
+              "turn-wait": 101
+            },
+            "coach_replies": 41,
+            "speed": 1.0
+          },
+          "off_line": {
+            "turns": 1979,
+            "thought_s": {
+              "median": 0.0393,
+              "p95": 0.3309,
+              "max": 4.02
+            },
+            "wall_latency_s": {
+              "median": 0.039,
+              "p95": 0.331,
+              "max": 4.02
+            },
+            "refused": 0,
+            "stuck_frac": 0.033,
+            "skip_wait_frac": 0.454,
+            "modes": {
+              "opening": 43,
+              "act": 810,
+              "commit": 94,
+              "repeat": 1,
+              "ctl": 995,
+              "unstick": 36
+            },
+            "coach_replies": 45,
+            "speed": 1.0
+          }
+        }
       }
     },
     {

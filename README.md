@@ -71,6 +71,15 @@ python3 .agents/skills/kaggle-offline-packaging/scripts/validate_submissions.py 
 
 See [`submissions/README.md`](./submissions/README.md) and [`results/submissions_ledger.json`](./results/submissions_ledger.json) for generated candidates, and [`METHODOLOGY.md`](./METHODOLOGY.md) for detailed technical notes and trial logs.
 
-| Candidate | Variation / Hypothesis | Local 4-Game Avg | Median Step Latency | Public LB | Status |
-| :--- | :--- | :---: | :---: | :---: | :--- |
-| *Pending initial baseline* | — | — | — | — | — |
+| Candidate | Variation / hypothesis | Real-model 4-game run (RTX PRO 6000 kernel) | Public LB | Status |
+| :--- | :--- | :--- | :---: | :--- |
+| sub_001 (control) | base minus sample-game solvers | 4/4 ok, startup 447 s, 9436 turns, 0 refused | 0.201 / 0.197 (user's kernel v1/v2, mapping unverified) | read |
+| sub_003 | stagnation pivot | not run | 0.129 (v3, mapping unverified) | read |
+| sub_004 | two-frame actor | startup 782 s, actor p95 +0.14..0.46 s | - | fails its own latency rule |
+| sub_006 | think-phase | startup 511 s, 174 coach calls / 41 capped | - | committed, not submitted |
+| sub_007 | think-lite | not run on the real model | - | committed, not submitted |
+| sub_008 | scene-guard | startup 733 s, guard never fired | pending | submitted 2026-12-16 |
+| sub_009 | turn-batch | startup 537 s, blarglike still 46% stuck | - | committed, not submitted |
+| sub_010 | bundle (006+008+009+stagnation) | startup 430 s | pending | submitted 2026-12-16 |
+
+See `METHODOLOGY.md` section 10 for the measurements and what they do not show.

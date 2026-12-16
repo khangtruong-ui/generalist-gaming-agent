@@ -1,0 +1,94 @@
+{
+ "game": "asteroid_capitalist",
+ "minutes": 10.0,
+ "wall_s": 620.3,
+ "error": null,
+ "agent_errors": [],
+ "turns": 2494,
+ "thought_s": {
+  "median": 0.0534,
+  "p95": 0.3487,
+  "max": 6.1631
+ },
+ "wall_latency_s": {
+  "median": 0.053,
+  "p95": 0.349,
+  "max": 6.163
+ },
+ "refused": 0,
+ "first_refusals": [],
+ "stuck_frac": 0.0,
+ "skip_wait_frac": 0.208,
+ "modes": {
+  "opening": 17,
+  "act": 200,
+  "ctl": 2242,
+  "commit": 35
+ },
+ "tools": {
+  "skip": 519,
+  "sequence": 1862,
+  "click": 107,
+  "move": 6
+ },
+ "coach_replies": 78,
+ "render": {
+  "load_s": 20.0,
+  "episode_wall_s": 600.0,
+  "game_s": 600.0,
+  "speed": 1.0,
+  "wall_s": 840.0,
+  "wall_capped_s": null,
+  "input_timeouts": 0,
+  "state_s": {},
+  "observer_failures": null,
+  "reader_lost": null,
+  "hangs": 0,
+  "relaunch_reasons": [],
+  "best_by_minute": [],
+  "headless": false,
+  "browser": "148.0.7778.96",
+  "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4)",
+  "webgl": "enabled",
+  "cpus": 46,
+  "load_1m": 10.9,
+  "cpu_max": "4600000 100000"
+ },
+ "cadence": {
+  "replies": 2494,
+  "refused": 0,
+  "skipped": 519,
+  "replaced": 1812,
+  "dropped": 0,
+  "relaunches": 0,
+  "reloads": 0,
+  "behind": 0,
+  "lag": {
+   "1": 2277,
+   "32": 1,
+   "3": 140,
+   "2": 63,
+   "4": 4,
+   "5": 1,
+   "6": 2,
+   "25": 1,
+   "12": 1,
+   "21": 1,
+   "20": 1,
+   "19": 1,
+   "14": 1
+  }
+ },
+ "coach_stats": {
+  "calls": 75,
+  "fallbacks": 2,
+  "think_chars": 53857,
+  "seconds": 337.4011652469635,
+  "prompt_tokens": 2476773,
+  "cached_tokens": 1737344,
+  "trims": 12,
+  "errors": 0,
+  "think_in_content": 0
+ },
+ "score": null
+}

@@ -89,5 +89,14 @@
     "gpu_util_mean_pct_model_loaded": 65.7,
     "gpu_util_p95_pct": 99.0,
     "source": "results/kernel_eval/sub_006/eval/gpu.csv (nvidia-smi every 3 s inside the kernel)"
+  },
+  "kernel_eval_sub_009": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "startup_s": 537.2,
+    "vram_peak_mib": 93343.0,
+    "vram_total_mib": 97887,
+    "gpu_util_mean_pct_model_loaded": 62.2,
+    "gpu_util_p95_pct": 99.0,
+    "source": "results/kernel_eval/sub_009/eval/gpu.csv (nvidia-smi every 3 s inside the kernel)"
   }
 }
