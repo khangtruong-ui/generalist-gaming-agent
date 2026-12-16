@@ -19,6 +19,8 @@ CLI:
     python3 src/kaggle_ops.py submit SLUG --version N -m MSG   # competition submission of a finished commit run
     python3 src/kaggle_ops.py subs                              # our competition submissions + scores
     python3 src/kaggle_ops.py commit-submit submissions/sub_006.ipynb -m MSG   # push as gga-sub-006, wait, submit to the competition
+    python3 src/kaggle_ops.py submit-queue Q.json              # priority-ordered competition submissions, fired whenever < 2 are pending
+    python3 src/kaggle_ops.py pipeline ITEMS.json               # many commit+submit items, <= 2 GPU sessions alive, retries on the session limit
     python3 src/kaggle_ops.py run JOBS.json [--parallel 2]      # push + wait + fetch, <= 2 at a time
 """
 
@@ -160,7 +162,32 @@ def fetch(slug: str, out_dir: str | Path) -> Path:
 def submit(slug: str, version: int | str, message: str, file_name: str = "submission.parquet") -> str:
     ref = slug if "/" in slug else f"{kaggle_username()}/{slug}"
     r = _kaggle("competitions", "submit", COMPETITION, "-k", ref, "-f", file_name, "-v", str(version), "-m", message)
-    return (r.stdout + r.stderr).strip()
+    text = (r.stdout + r.stderr).strip()
+    if r.returncode != 0 or "Error" in text or "error" in text.split("\n")[-1]:
+        raise SubmitRefused(_refusal_reason(ref, version, message) or text[-300:])
+    return text
+
+
+class SubmitRefused(RuntimeError):
+    """The competition refused the submission (most often: the team already has 2 pending submissions)."""
+
+
+def _refusal_reason(ref: str, version, message: str) -> str:
+    """The CLI hides the server's reason behind '400 Bad Request'; ask the API directly for the JSON body."""
+    try:
+        from kaggle.api.kaggle_api_extended import KaggleApi
+        api = KaggleApi()
+        api.authenticate()
+        api.competition_submit_code("submission.parquet", message, COMPETITION, ref, int(version))
+    except Exception as e:  # the exception carries the response
+        resp = getattr(e, "response", None)
+        if resp is not None:
+            try:
+                return json.loads(resp.text)["error"]["message"]
+            except Exception:
+                return resp.text[:300]
+        return str(e)[:300]
+    return ""   # it went through on the second try: should not happen; the caller then re-checks the submissions list
 
 
 def list_submissions() -> List[Dict[str, str]]:
@@ -169,26 +196,115 @@ def list_submissions() -> List[Dict[str, str]]:
     return list(csv.DictReader(io.StringIO(text)))
 
 
+def push_with_retry(pkg: Path, tag: str, *, poll_s: int = 60, max_s: int = 6 * 3600, log=print) -> str:
+    """kaggle kernels push, waiting while Kaggle says the 2-GPU-session limit is reached (queued sessions count)."""
+    t0 = time.time()
+    while True:
+        try:
+            return push(pkg)
+        except RuntimeError as e:
+            if "session count" not in str(e) or time.time() - t0 > max_s:
+                raise
+            log(f"[{tag}] GPU session limit reached, retrying in {poll_s}s")
+            time.sleep(poll_s)
+
+
 def commit_and_submit(nb_path: str | Path, message: str, *, slug: Optional[str] = None, do_submit: bool = True,
-                      log=print) -> Dict[str, Any]:
-    """Push a submission notebook as its own kernel `gga-sub-NNN`, wait for the (~1 min, GPU-less in effect) commit run,
-    check it wrote submission.parquet, then enter that kernel version in the competition (which starts the scored rerun)."""
+                      resume_version: Optional[str] = None, log=print) -> Dict[str, Any]:
+    """Push a submission notebook as its own kernel `gga-sub-NNN`, wait for the (~1 min) commit run, check it wrote
+    submission.parquet, then enter that kernel version in the competition (which starts the scored rerun).
+
+    resume_version: the kernel version is already pushed (e.g. an earlier session): skip the push and only wait + submit.
+    The commit run needs a GPU session slot (machine_shape RTX PRO 6000), so it counts against MAX_PARALLEL_GPU while queued.
+    """
     stem = Path(nb_path).stem
     title = f"gga {stem.replace('_', ' ')}"
     slug = slug or slugify(title)
-    pkg = package_kernel(nb_path, slug, title, REPO / "results" / "kaggle_runs" / slug / "pkg")
-    version = push(pkg)
-    log(f"[{stem}] pushed {slug} v{version}")
-    final = wait(slug, poll_s=20, max_s=1800, log=lambda m: log(f"[{stem}] {m}"))
-    res: Dict[str, Any] = dict(notebook=str(nb_path), slug=slug, version=version, commit_status=final)
+    if resume_version:
+        version = str(resume_version)
+    else:
+        pkg = package_kernel(nb_path, slug, title, REPO / "results" / "kaggle_runs" / slug / "pkg")
+        version = push_with_retry(pkg, stem, log=log)
+    log(f"[{stem}] {slug} v{version}")
+    final = wait(slug, poll_s=20, max_s=12 * 3600, log=lambda m: log(f"[{stem}] {m}"))
+    res: Dict[str, Any] = dict(notebook=str(nb_path), slug=slug, version=version, commit_status=final, message=message)
     if final != "COMPLETE":
         return res
     out = fetch(slug, REPO / "results" / "kaggle_runs" / slug / "commit_out")
     res["has_parquet"] = (out / "submission.parquet").exists()
     if do_submit and res["has_parquet"]:
-        res["submit_reply"] = submit(slug, version, message)
-        log(f"[{stem}] {res['submit_reply'][-160:]}")
+        try:
+            res["submit_reply"] = submit(slug, version, message)
+            res["submitted_at"] = time.strftime("%Y-%m-%d %H:%M:%S")
+        except SubmitRefused as e:
+            res["submit_refused"] = str(e)
+        log(f"[{stem}] {res.get('submit_reply') or res.get('submit_refused')}"[:220])
     return res
+
+
+def submit_pipeline(items: List[Dict[str, str]], parallel: int = MAX_PARALLEL_GPU, log=print) -> List[Dict[str, Any]]:
+    """items: [{notebook, message, [resume_version]}]. Commit runs + competition submissions, <= `parallel` GPU sessions at once.
+    Each result is appended to results/kaggle_runs/submissions.jsonl as soon as it exists (crash-safe)."""
+    parallel = max(1, min(parallel, MAX_PARALLEL_GPU))
+    out_file = REPO / "results" / "kaggle_runs" / "submissions.jsonl"
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+
+    def one(it):
+        r = commit_and_submit(it["notebook"], it["message"], resume_version=it.get("resume_version"),
+                              do_submit=it.get("submit", True), log=log)
+        with open(out_file, "a") as f:
+            f.write(json.dumps(r) + "\n")
+        return r
+
+    with ThreadPoolExecutor(max_workers=parallel) as ex:
+        return [f.result() for f in [ex.submit(one, it) for it in items]]
+
+
+MAX_PENDING_SUBMISSIONS = 2     # the competition refuses a third while two are still being scored
+MAX_DAILY_SUBMISSIONS = 5       # per UTC day (competitions_list -> max_daily_submissions)
+
+
+def pending_count() -> int:
+    return sum(1 for r in list_submissions() if "PENDING" in (r.get("status") or "").upper())
+
+
+def submit_queue(items: List[Dict[str, Any]], poll_s: int = 180, max_s: int = 10 * 3600, log=print) -> List[Dict[str, Any]]:
+    """items (priority order): [{name, slug, version, message}]. Submits the next one whenever the team has < 2 pending
+    submissions, until all are in, the daily limit is hit or max_s passes. Appends every outcome to
+    results/kaggle_runs/submit_queue.jsonl. Run it in the background: scored reruns take hours."""
+    out_file = REPO / "results" / "kaggle_runs" / "submit_queue.jsonl"
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+    todo, done, t0 = list(items), [], time.time()
+    while todo and time.time() - t0 < max_s:
+        it = todo[0]
+        try:
+            st = status(it["slug"])                       # the commit run must have finished (the pipeline may still be pushing it)
+            if st.startswith(("ERROR", "CANCEL")):
+                rec = dict(it, ok=False, error=f"commit run {st}")
+                todo.pop(0)
+                done.append(rec)
+                with open(out_file, "a") as f:
+                    f.write(json.dumps(rec) + "\n")
+                log(f"[queue] {it['name']}: skipped, commit run {st}")
+                continue
+            if st != "COMPLETE" or pending_count() >= MAX_PENDING_SUBMISSIONS:
+                time.sleep(poll_s)
+                continue
+            reply = submit(it["slug"], it["version"], it["message"])
+            rec = dict(it, submitted_at=time.strftime("%Y-%m-%d %H:%M:%S"), reply=reply[-200:], ok=True)
+            todo.pop(0)
+        except SubmitRefused as e:
+            reason = str(e)
+            if "pending" in reason.lower():
+                time.sleep(poll_s)
+                continue
+            rec = dict(it, ok=False, error=reason)
+            todo.pop(0)               # not retryable (daily limit, bad kernel ...): skip it, keep going
+        done.append(rec)
+        with open(out_file, "a") as f:
+            f.write(json.dumps(rec) + "\n")
+        log(f"[queue] {it['name']}: {'submitted' if rec['ok'] else 'refused: ' + rec['error']}")
+    return done
 
 
 # ------------------------------------------------------------------------------------------------ job scheduler
@@ -201,7 +317,7 @@ def run_job(job: Dict[str, Any], log=print) -> Dict[str, Any]:
     nb = job.get("notebook_obj")
     package_kernel(job.get("notebook", ""), job["slug"], job["title"], work, gpu=job.get("gpu", True), notebook_override=nb)
     t0 = time.time()
-    version = push(work, job.get("timeout_s"))
+    version = push_with_retry(work, job["name"], log=log)
     log(f"[{job['name']}] pushed {job['slug']} v{version}")
     final = wait(job["slug"], log=lambda m: log(f"[{job['name']}] {m}"), max_s=job.get("max_wait_s", 4 * 3600))
     out = fetch(job["slug"], job["fetch_dir"])
@@ -230,6 +346,8 @@ def main() -> None:
     p = sub.add_parser("submit"); p.add_argument("slug"); p.add_argument("--version", required=True); p.add_argument("-m", "--message", required=True)
     sub.add_parser("subs")
     p = sub.add_parser("commit-submit"); p.add_argument("notebook"); p.add_argument("-m", "--message", required=True); p.add_argument("--no-submit", action="store_true")
+    p = sub.add_parser("submit-queue"); p.add_argument("items_json", help='[{"name": "sub_010", "slug": "gga-sub-010", "version": "1", "message": "..."}] in priority order'); p.add_argument("--poll", type=int, default=180)
+    p = sub.add_parser("pipeline"); p.add_argument("items_json", help='[{"notebook": "...", "message": "...", "resume_version": "1"}, ...]')
     p = sub.add_parser("run"); p.add_argument("jobs_json"); p.add_argument("--parallel", type=int, default=MAX_PARALLEL_GPU)
     a = ap.parse_args()
     if a.cmd == "push":
@@ -249,6 +367,10 @@ def main() -> None:
             print(row.get("date"), row.get("status"), row.get("publicScore"), row.get("description"))
     elif a.cmd == "commit-submit":
         print(json.dumps(commit_and_submit(a.notebook, a.message, do_submit=not a.no_submit), indent=1))
+    elif a.cmd == "submit-queue":
+        print(json.dumps(submit_queue(json.loads(Path(a.items_json).read_text()), a.poll), indent=1))
+    elif a.cmd == "pipeline":
+        print(json.dumps(submit_pipeline(json.loads(Path(a.items_json).read_text())), indent=1))
     elif a.cmd == "run":
         res = run_jobs(json.loads(Path(a.jobs_json).read_text()), a.parallel)
         print(json.dumps(res, indent=1))

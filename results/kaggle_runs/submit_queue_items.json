@@ -1,0 +1,7 @@
+[
+ {"name": "sub_010", "slug": "gga-sub-010", "version": "1", "message": "sub_010 robustness-bundle: think-phase + scene-guard + turn-batch + stagnation"},
+ {"name": "sub_008", "slug": "gga-sub-008", "version": "1", "message": "sub_008 scene-guard: leave credits/settings pages, stop controllers there"},
+ {"name": "sub_006", "slug": "gga-sub-006", "version": "1", "message": "sub_006 think-phase: coach thinking 5000 first 2 calls then 1200"},
+ {"name": "sub_009", "slug": "gga-sub-009", "version": "1", "message": "sub_009 turn-batch: max 6 moves per turn-based ACT"},
+ {"name": "sub_007", "slug": "gga-sub-007", "version": "1", "message": "sub_007 think-lite: coach thinking 800, plan every 8s"}
+]

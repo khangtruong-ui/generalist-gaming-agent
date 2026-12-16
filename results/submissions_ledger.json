@@ -97,6 +97,126 @@
         },
         "report": "results/vlm_standin/report.md",
         "raw": "results/vlm_standin/rep{1,2}.summary.json"
+      },
+      "kernel_eval": {
+        "kind": "REAL Qwen3.8-Flash-Next W4A16 + MTP drafter on SGLang, RTX PRO 6000 Blackwell kernel session (no game scores: the public kit has no score readers)",
+        "run_dir": "results/kernel_eval/sub_001",
+        "minutes_per_game": 10.0,
+        "games": [
+          "asteroid_capitalist",
+          "blarglike",
+          "cavebots",
+          "off_line"
+        ],
+        "startup_s": 447.0,
+        "vram_peak_mib": 93303.0,
+        "gpu_util_mean_pct": 63.4,
+        "gpu_util_p95_pct": 97.0,
+        "games_ok": 4,
+        "per_game": {
+          "asteroid_capitalist": {
+            "turns": 1887,
+            "thought_s": {
+              "median": 0.0546,
+              "p95": 0.4547,
+              "max": 6.2534
+            },
+            "wall_latency_s": {
+              "median": 0.055,
+              "p95": 0.455,
+              "max": 6.253
+            },
+            "refused": 0,
+            "stuck_frac": 0.0,
+            "skip_wait_frac": 0.426,
+            "modes": {
+              "opening": 17,
+              "act": 437,
+              "commit": 427,
+              "ctl": 1006
+            },
+            "coach_replies": 37,
+            "speed": 1.0
+          },
+          "blarglike": {
+            "turns": 2248,
+            "thought_s": {
+              "median": 0.0719,
+              "p95": 0.5117,
+              "max": 4.988
+            },
+            "wall_latency_s": {
+              "median": 0.072,
+              "p95": 0.511,
+              "max": 4.988
+            },
+            "refused": 0,
+            "stuck_frac": 0.347,
+            "skip_wait_frac": 0.378,
+            "modes": {
+              "opening": 5,
+              "act": 256,
+              "repeat": 9,
+              "commit": 311,
+              "unstick": 33,
+              "turn": 4,
+              "turn-wait": 481,
+              "ctl": 1149
+            },
+            "coach_replies": 31,
+            "speed": 0.888
+          },
+          "cavebots": {
+            "turns": 2650,
+            "thought_s": {
+              "median": 0.0574,
+              "p95": 0.3132,
+              "max": 4.1379
+            },
+            "wall_latency_s": {
+              "median": 0.057,
+              "p95": 0.313,
+              "max": 4.138
+            },
+            "refused": 0,
+            "stuck_frac": 0.012,
+            "skip_wait_frac": 0.079,
+            "modes": {
+              "opening": 14,
+              "act": 184,
+              "commit": 5,
+              "ctl": 2421,
+              "unstick": 26
+            },
+            "coach_replies": 41,
+            "speed": 1.0
+          },
+          "off_line": {
+            "turns": 2651,
+            "thought_s": {
+              "median": 0.0375,
+              "p95": 0.2723,
+              "max": 1.9595
+            },
+            "wall_latency_s": {
+              "median": 0.038,
+              "p95": 0.272,
+              "max": 1.96
+            },
+            "refused": 0,
+            "stuck_frac": 0.009,
+            "skip_wait_frac": 0.206,
+            "modes": {
+              "opening": 28,
+              "act": 311,
+              "commit": 11,
+              "ctl": 2271,
+              "unstick": 30
+            },
+            "coach_replies": 59,
+            "speed": 1.0
+          }
+        }
       }
     },
     {
@@ -392,7 +512,130 @@
         },
         "report": "results/vlm_standin/report.md",
         "raw": "results/vlm_standin/rep{1,2}.summary.json"
-      }
+      },
+      "kernel_eval": {
+        "kind": "REAL Qwen3.8-Flash-Next W4A16 + MTP drafter on SGLang, RTX PRO 6000 Blackwell kernel session (no game scores: the public kit has no score readers)",
+        "run_dir": "results/kernel_eval/sub_004",
+        "minutes_per_game": 10.0,
+        "games": [
+          "asteroid_capitalist",
+          "blarglike",
+          "cavebots",
+          "off_line"
+        ],
+        "startup_s": 781.6,
+        "vram_peak_mib": 93383.0,
+        "gpu_util_mean_pct": 54.0,
+        "gpu_util_p95_pct": 97.0,
+        "games_ok": 4,
+        "per_game": {
+          "asteroid_capitalist": {
+            "turns": 2344,
+            "thought_s": {
+              "median": 0.0498,
+              "p95": 0.4633,
+              "max": 9.5886
+            },
+            "wall_latency_s": {
+              "median": 0.05,
+              "p95": 0.463,
+              "max": 9.589
+            },
+            "refused": 0,
+            "stuck_frac": 0.0,
+            "skip_wait_frac": 0.173,
+            "modes": {
+              "opening": 17,
+              "no-model": 109,
+              "act": 227,
+              "commit": 76,
+              "ctl": 1913,
+              "repeat": 2
+            },
+            "coach_replies": 64,
+            "speed": 1.0
+          },
+          "blarglike": {
+            "turns": 2653,
+            "thought_s": {
+              "median": 0.0638,
+              "p95": 0.1546,
+              "max": 3.7115
+            },
+            "wall_latency_s": {
+              "median": 0.064,
+              "p95": 0.155,
+              "max": 3.712
+            },
+            "refused": 0,
+            "stuck_frac": 0.65,
+            "skip_wait_frac": 0.94,
+            "modes": {
+              "opening": 5,
+              "act": 106,
+              "repeat": 5,
+              "unstick": 27,
+              "commit": 73,
+              "turn": 30,
+              "turn-wait": 2407
+            },
+            "coach_replies": 35,
+            "speed": 0.998
+          },
+          "cavebots": {
+            "turns": 1287,
+            "thought_s": {
+              "median": 0.391,
+              "p95": 0.6805,
+              "max": 3.1197
+            },
+            "wall_latency_s": {
+              "median": 0.39,
+              "p95": 0.681,
+              "max": 3.12
+            },
+            "refused": 0,
+            "stuck_frac": 0.086,
+            "skip_wait_frac": 0.458,
+            "modes": {
+              "opening": 14,
+              "act": 664,
+              "commit": 575,
+              "unstick": 30,
+              "repeat": 4
+            },
+            "coach_replies": 62,
+            "speed": 1.0
+          },
+          "off_line": {
+            "turns": 2122,
+            "thought_s": {
+              "median": 0.0332,
+              "p95": 0.4027,
+              "max": 4.0011
+            },
+            "wall_latency_s": {
+              "median": 0.033,
+              "p95": 0.403,
+              "max": 4.001
+            },
+            "refused": 0,
+            "stuck_frac": 0.022,
+            "skip_wait_frac": 0.158,
+            "modes": {
+              "opening": 98,
+              "act": 509,
+              "repeat": 18,
+              "commit": 175,
+              "ctl": 1254,
+              "unstick": 68
+            },
+            "coach_replies": 43,
+            "speed": 1.0
+          }
+        }
+      },
+      "kernel_eval_verdict": "FAILS its own latency rule: actor p95 grew +0.14 (asteroid) / +0.19 (off_line) / +0.46 s (cavebots) vs sub_001 (limit ~0.15 s); startup 782 s on a slow-disk machine (see METHODOLOGY section 10.3). Still submittable as a read, but not a candidate to adopt on latency grounds."
     },
     {
       "file": "sub_005.ipynb",
@@ -494,6 +737,437 @@
         "report": "results/vlm_standin/report.md",
         "raw": "results/vlm_standin/rep{1,2}.summary.json"
       }
+    },
+    {
+      "file": "sub_006.ipynb",
+      "variant": "think-phase",
+      "parent": "base-minus-solvers",
+      "features": [
+        "think_phase"
+      ],
+      "base": "kaggle:goodpjw2008/gga-digit-key-fix-lb-noise-study-lb-0-388 (v20)",
+      "hypothesis": "Measured on the real model: 23-58% of coach calls (blarglike 50%, cavebots 58%) end at the 2000-token thinking cap and need a second 'finish your answer' call, and replies take 15-21 s, so the coach sees a 10-minute game only ~30 times. The first two calls are where the rules are discovered; later calls mostly renew a plan. Giving the first two calls 5000 thinking tokens and later calls 1200 should raise the quality of the first plan and shorten every later reply.",
+      "decision_rule": "Higher mean public LB than clean-control over >=3 reads; in the eval log: fewer fallbacks per coach call after call 2 and a lower median coach gap (results/kernel_eval).",
+      "risks": "A 1200-token cap may truncate genuinely hard mid-game reasoning (the fallback then answers from the unfinished analysis).",
+      "pinned_inputs": [
+        {
+          "sourceType": "competition",
+          "sourceId": 165501
+        },
+        {
+          "sourceType": "datasetVersion",
+          "sourceId": 20134793,
+          "datasetId": 12273106
+        },
+        {
+          "sourceType": "datasetVersion",
+          "sourceId": 20607874,
+          "datasetId": 12523104
+        },
+        {
+          "sourceType": "kernelVersion",
+          "sourceId": 374134198
+        },
+        {
+          "sourceType": "modelInstanceVersion",
+          "sourceId": 1007009
+        },
+        {
+          "sourceType": "modelInstanceVersion",
+          "sourceId": 1007514
+        }
+      ],
+      "public_lb": null,
+      "local_eval": {
+        "kind": "MOCK model, plumbing only (no decision-quality information)",
+        "games": 4,
+        "minutes_per_game": 0.5,
+        "all_games_ok": true,
+        "agent_log_errors": 0,
+        "refused_actions": 2,
+        "agent_step_median_s_by_game": {
+          "asteroid_capitalist": 0.3046,
+          "blarglike": 0.344,
+          "cavebots": 0.3108,
+          "off_line": 0.2084
+        },
+        "agent_step_p95_s_by_game": {
+          "asteroid_capitalist": 0.3486,
+          "blarglike": 0.4256,
+          "cavebots": 0.3637,
+          "off_line": 0.2235
+        },
+        "mock_stats": {
+          "requests": 225,
+          "actor": 209,
+          "plan": 15,
+          "revise": 1,
+          "actor_images": {
+            "1": 209
+          },
+          "actor_pair_prompts": 0,
+          "genre_tactics_in_system": 0,
+          "stagnant_notes": 0,
+          "score_values_sent": 11,
+          "errors": 0
+        }
+      },
+      "status": "kernel version committed; competition submission not yet entered",
+      "kaggle_kernel": {
+        "slug": "khangtruong1108/gga-sub-006",
+        "version": 1,
+        "commit_run": "COMPLETE, submission.parquet written"
+      }
+    },
+    {
+      "file": "sub_007.ipynb",
+      "variant": "think-lite-fast-loop",
+      "parent": "base-minus-solvers",
+      "features": [
+        "think_lite"
+      ],
+      "base": "kaggle:goodpjw2008/gga-digit-key-fix-lb-noise-study-lb-0-388 (v20)",
+      "hypothesis": "The opposite bet to think-phase: in real-time games the coach loop (15-21 s per reply with 2000 thinking tokens) is slower than the game changes, and the GPU is only ~63% utilised. Capping thinking at 800 tokens and asking again every 8 s (min gap 3.5 s; 4 s while a controller plays) should give ~2x more coach decisions, repairing bad controllers sooner.",
+      "decision_rule": "Higher mean public LB than clean-control over >=3 reads; in the eval log: coach replies per game up >=1.5x with no rise in refused actions and actor p95 thought_s still < 0.6 s (the actor shares the GPU with more coach calls).",
+      "risks": "Shallow reasoning can mis-read rules (puzzle / strategy games); more coach calls compete with the actor for the GPU.",
+      "pinned_inputs": [
+        {
+          "sourceType": "competition",
+          "sourceId": 165501
+        },
+        {
+          "sourceType": "datasetVersion",
+          "sourceId": 20134793,
+          "datasetId": 12273106
+        },
+        {
+          "sourceType": "datasetVersion",
+          "sourceId": 20607874,
+          "datasetId": 12523104
+        },
+        {
+          "sourceType": "kernelVersion",
+          "sourceId": 374134198
+        },
+        {
+          "sourceType": "modelInstanceVersion",
+          "sourceId": 1007009
+        },
+        {
+          "sourceType": "modelInstanceVersion",
+          "sourceId": 1007514
+        }
+      ],
+      "public_lb": null,
+      "local_eval": {
+        "kind": "MOCK model, plumbing only (no decision-quality information)",
+        "games": 4,
+        "minutes_per_game": 0.5,
+        "all_games_ok": true,
+        "agent_log_errors": 0,
+        "refused_actions": 2,
+        "agent_step_median_s_by_game": {
+          "asteroid_capitalist": 0.3092,
+          "blarglike": 0.3402,
+          "cavebots": 0.303,
+          "off_line": 0.2115
+        },
+        "agent_step_p95_s_by_game": {
+          "asteroid_capitalist": 0.3574,
+          "blarglike": 0.5833,
+          "cavebots": 0.4756,
+          "off_line": 0.2542
+        },
+        "mock_stats": {
+          "requests": 220,
+          "actor": 194,
+          "plan": 25,
+          "revise": 1,
+          "actor_images": {
+            "1": 194
+          },
+          "actor_pair_prompts": 0,
+          "genre_tactics_in_system": 0,
+          "stagnant_notes": 0,
+          "score_values_sent": 21,
+          "errors": 0
+        }
+      },
+      "status": "kernel version committed; competition submission not yet entered",
+      "kaggle_kernel": {
+        "slug": "khangtruong1108/gga-sub-007",
+        "version": 1,
+        "commit_run": "COMPLETE, submission.parquet written"
+      }
+    },
+    {
+      "file": "sub_008.ipynb",
+      "variant": "scene-guard",
+      "parent": "base-minus-solvers",
+      "features": [
+        "scene_guard"
+      ],
+      "base": "kaggle:goodpjw2008/gga-digit-key-fix-lb-noise-study-lb-0-388 (v20)",
+      "hypothesis": "Seen in sub_001's cavebots run: after a game over the agent reached the Credits page and a controller written for play kept clicking there for ~160 s (27% of the game). The base counts only title / pause / game-over screens as menus. When the coach's own SCREEN line names a credits / settings / options / help / about page the next coach request carries an explicit 'leave now, no controller' note, a running controller is stopped, and both prompts say these pages are not the game.",
+      "decision_rule": "Higher mean public LB than clean-control over >=3 reads; no coach reply keeps an off-game screen for >2 replies (eval log, coach.json).",
+      "risks": "A game whose real play happens inside an 'options' style panel (settings-driven sims) could be pushed out of it.",
+      "pinned_inputs": [
+        {
+          "sourceType": "competition",
+          "sourceId": 165501
+        },
+        {
+          "sourceType": "datasetVersion",
+          "sourceId": 20134793,
+          "datasetId": 12273106
+        },
+        {
+          "sourceType": "datasetVersion",
+          "sourceId": 20607874,
+          "datasetId": 12523104
+        },
+        {
+          "sourceType": "kernelVersion",
+          "sourceId": 374134198
+        },
+        {
+          "sourceType": "modelInstanceVersion",
+          "sourceId": 1007009
+        },
+        {
+          "sourceType": "modelInstanceVersion",
+          "sourceId": 1007514
+        }
+      ],
+      "public_lb": null,
+      "local_eval": {
+        "kind": "MOCK model, plumbing only (no decision-quality information)",
+        "games": 4,
+        "minutes_per_game": 0.5,
+        "all_games_ok": true,
+        "agent_log_errors": 0,
+        "refused_actions": 2,
+        "agent_step_median_s_by_game": {
+          "asteroid_capitalist": 0.3014,
+          "blarglike": 0.3458,
+          "cavebots": 0.3119,
+          "off_line": 0.2112
+        },
+        "agent_step_p95_s_by_game": {
+          "asteroid_capitalist": 0.3518,
+          "blarglike": 0.4389,
+          "cavebots": 0.3664,
+          "off_line": 0.2388
+        },
+        "mock_stats": {
+          "requests": 224,
+          "actor": 207,
+          "plan": 16,
+          "revise": 1,
+          "actor_images": {
+            "1": 207
+          },
+          "actor_pair_prompts": 0,
+          "genre_tactics_in_system": 0,
+          "stagnant_notes": 0,
+          "score_values_sent": 12,
+          "errors": 0
+        }
+      },
+      "status": "kernel version committed; competition submission not yet entered",
+      "kaggle_kernel": {
+        "slug": "khangtruong1108/gga-sub-008",
+        "version": 1,
+        "commit_run": "COMPLETE, submission.parquet written"
+      }
+    },
+    {
+      "file": "sub_009.ipynb",
+      "variant": "turn-batch",
+      "parent": "base-minus-solvers",
+      "features": [
+        "turn_batch"
+      ],
+      "base": "kaggle:goodpjw2008/gga-digit-key-fix-lb-noise-study-lb-0-388 (v20)",
+      "hypothesis": "Seen in sub_001's blarglike run (turn-based dungeon, battery drains per move): the coach answered MODE: turns with the same `tap ArrowDown; wait 200` repeated >100 times until its token budget ended, which walks into walls blind, burns the battery and forces a fallback call; the game stayed on floor 1 for most of 10 minutes. Cutting a turns-mode ACT to 6 moves (waits free) makes the coach look at the new screen every few moves.",
+      "decision_rule": "Higher mean public LB than clean-control over >=3 reads; in the eval log: blarglike coach replies shorter, fewer fallbacks, floor/score on screen rising (shots/).",
+      "risks": "More coach calls per move on long forced routes; only affects games the coach classifies as MODE: turns.",
+      "pinned_inputs": [
+        {
+          "sourceType": "competition",
+          "sourceId": 165501
+        },
+        {
+          "sourceType": "datasetVersion",
+          "sourceId": 20134793,
+          "datasetId": 12273106
+        },
+        {
+          "sourceType": "datasetVersion",
+          "sourceId": 20607874,
+          "datasetId": 12523104
+        },
+        {
+          "sourceType": "kernelVersion",
+          "sourceId": 374134198
+        },
+        {
+          "sourceType": "modelInstanceVersion",
+          "sourceId": 1007009
+        },
+        {
+          "sourceType": "modelInstanceVersion",
+          "sourceId": 1007514
+        }
+      ],
+      "public_lb": null,
+      "local_eval": {
+        "kind": "MOCK model, plumbing only (no decision-quality information)",
+        "games": 4,
+        "minutes_per_game": 0.5,
+        "all_games_ok": true,
+        "agent_log_errors": 0,
+        "refused_actions": 2,
+        "agent_step_median_s_by_game": {
+          "asteroid_capitalist": 0.301,
+          "blarglike": 0.3461,
+          "cavebots": 0.3109,
+          "off_line": 0.2074
+        },
+        "agent_step_p95_s_by_game": {
+          "asteroid_capitalist": 0.3544,
+          "blarglike": 0.4264,
+          "cavebots": 0.3728,
+          "off_line": 0.2193
+        },
+        "mock_stats": {
+          "requests": 224,
+          "actor": 208,
+          "plan": 15,
+          "revise": 1,
+          "actor_images": {
+            "1": 208
+          },
+          "actor_pair_prompts": 0,
+          "genre_tactics_in_system": 0,
+          "stagnant_notes": 0,
+          "score_values_sent": 11,
+          "errors": 0
+        }
+      },
+      "status": "kernel version committed; competition submission not yet entered",
+      "kaggle_kernel": {
+        "slug": "khangtruong1108/gga-sub-009",
+        "version": 1,
+        "commit_run": "COMPLETE, submission.parquet written"
+      }
+    },
+    {
+      "file": "sub_010.ipynb",
+      "variant": "robustness-bundle",
+      "parent": "base-minus-solvers",
+      "features": [
+        "think_phase",
+        "scene_guard",
+        "turn_batch",
+        "stagnation"
+      ],
+      "base": "kaggle:goodpjw2008/gga-digit-key-fix-lb-noise-study-lb-0-388 (v20)",
+      "hypothesis": "The four levers touch different parts of the agent (coach budget, off-game screens, turn-based programs, score feedback) and each answers an observed failure, so their effects might add. This is the stacking test for batch 2: keep it only if it beats every single lever it contains.",
+      "decision_rule": "Mean public LB above think-phase, scene-guard, turn-batch and sub_003 (stagnation) over >=3 reads each.",
+      "risks": "Masks a lever that hurts; if it does not beat the best single lever, ship that single lever.",
+      "pinned_inputs": [
+        {
+          "sourceType": "competition",
+          "sourceId": 165501
+        },
+        {
+          "sourceType": "datasetVersion",
+          "sourceId": 20134793,
+          "datasetId": 12273106
+        },
+        {
+          "sourceType": "datasetVersion",
+          "sourceId": 20607874,
+          "datasetId": 12523104
+        },
+        {
+          "sourceType": "kernelVersion",
+          "sourceId": 374134198
+        },
+        {
+          "sourceType": "modelInstanceVersion",
+          "sourceId": 1007009
+        },
+        {
+          "sourceType": "modelInstanceVersion",
+          "sourceId": 1007514
+        }
+      ],
+      "public_lb": null,
+      "local_eval": {
+        "kind": "MOCK model, plumbing only (no decision-quality information)",
+        "games": 4,
+        "minutes_per_game": 0.5,
+        "all_games_ok": true,
+        "agent_log_errors": 0,
+        "refused_actions": 3,
+        "agent_step_median_s_by_game": {
+          "asteroid_capitalist": 0.3073,
+          "blarglike": 0.3433,
+          "cavebots": 0.304,
+          "off_line": 0.2107
+        },
+        "agent_step_p95_s_by_game": {
+          "asteroid_capitalist": 0.3802,
+          "blarglike": 0.4252,
+          "cavebots": 0.3574,
+          "off_line": 0.2616
+        },
+        "mock_stats": {
+          "requests": 224,
+          "actor": 207,
+          "plan": 16,
+          "revise": 1,
+          "actor_images": {
+            "1": 207
+          },
+          "actor_pair_prompts": 0,
+          "genre_tactics_in_system": 0,
+          "stagnant_notes": 0,
+          "score_values_sent": 12,
+          "errors": 0
+        }
+      },
+      "status": "kernel version committed; competition submission not yet entered",
+      "kaggle_kernel": {
+        "slug": "khangtruong1108/gga-sub-010",
+        "version": 1,
+        "commit_run": "COMPLETE, submission.parquet written"
+      }
+    }
+  ],
+  "kaggle_reads": [
+    {
+      "version": 1,
+      "submitted": "2026-12-15 15:29:57",
+      "public_lb": 0.201,
+      "notebook": "not recorded (sub_001 control is the likely content)",
+      "note": "the only completed read so far; it is a solver-free notebook, so it is far below the ~0.36-0.39 of solver-using public notebooks"
+    },
+    {
+      "version": 2,
+      "submitted": "2026-12-15 22:33:41",
+      "public_lb": null,
+      "status": "PENDING (rerun not started after >2 h)",
+      "notebook": "not recorded (sub_002 likely)"
+    },
+    {
+      "version": 3,
+      "submitted": "2026-12-15 22:34:26",
+      "public_lb": null,
+      "status": "PENDING",
+      "notebook": "sub_003 (the live version's code cells are identical to sub_003)"
     }
   ]
 }

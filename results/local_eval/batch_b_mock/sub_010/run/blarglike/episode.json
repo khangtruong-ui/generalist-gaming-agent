@@ -1,0 +1,52 @@
+{
+ "game": "blarglike",
+ "agent": "/root/generalist-gaming-agent/results/local_eval/batch_b_mock/sub_010/agent.py",
+ "minutes": 0.5,
+ "steps": 54,
+ "status": "ok",
+ "score": null,
+ "raw_best": null,
+ "elapsed_s": 30.0,
+ "video": "/root/generalist-gaming-agent/results/local_eval/batch_b_mock/sub_010/run/blarglike/video/page@3cb1c6b2835f5436e352b6ab0675de2a.webm",
+ "video_start_s": -24.12,
+ "reading": null,
+ "cadence_stats": {
+  "replies": 53,
+  "refused": 0,
+  "skipped": 15,
+  "replaced": 4,
+  "dropped": 0,
+  "relaunches": 0,
+  "reloads": 0,
+  "behind": 49,
+  "lag": {
+   "1": 5,
+   "3": 34,
+   "4": 5,
+   "5": 1,
+   "2": 9
+  }
+ },
+ "render_stats": {
+  "load_s": 25.6,
+  "episode_wall_s": 88.3,
+  "game_s": 30.0,
+  "speed": 0.34,
+  "wall_s": 270.0,
+  "wall_capped_s": null,
+  "input_timeouts": 0,
+  "state_s": {},
+  "observer_failures": null,
+  "reader_lost": null,
+  "hangs": 0,
+  "relaunch_reasons": [],
+  "best_by_minute": [],
+  "headless": false,
+  "browser": "148.0.7778.96",
+  "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4)",
+  "webgl": "enabled",
+  "cpus": 4,
+  "load_1m": 4.7,
+  "cpu_max": "400000 100000"
+ }
+}

@@ -1,0 +1,7 @@
+[
+ {"notebook": "submissions/sub_006.ipynb", "message": "sub_006 think-phase", "resume_version": "1", "submit": false},
+ {"notebook": "submissions/sub_007.ipynb", "message": "sub_007 think-lite", "resume_version": "1", "submit": false},
+ {"notebook": "submissions/sub_008.ipynb", "message": "sub_008 scene-guard", "resume_version": "1", "submit": false},
+ {"notebook": "submissions/sub_009.ipynb", "message": "sub_009 turn-batch", "submit": false},
+ {"notebook": "submissions/sub_010.ipynb", "message": "sub_010 robustness-bundle", "submit": false}
+]

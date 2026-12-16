@@ -45,4 +45,33 @@ real if the mean gap is >~0.03.
 
 Real small-VLM stand-in (Qwen3-VL-4B on the 2x T4, 5 notebooks x 4 games x 3 min x 2 reps, `results/vlm_standin/`): 40/40 runs ok, 0 errors, 0 decision timeouts, 100% valid actor commands and coach format, all levers reach the real model's requests; no controller code was ever produced by the 4B model; no ground-truth score exists locally and repetition noise exceeds between-notebook differences, so it does not rank the candidates.
 
-What was NOT measured: any score or latency of the real Qwen3.8-Flash-Next server (no RTX PRO 6000 in the build session; the test box is 2x Tesla T4, which cannot load the model; the local "mock model" is canned text, not a smaller LLM). Details and the reads table: `METHODOLOGY.md` section 8.
+What was NOT measured in batch 1's build session: any score or latency of the real Qwen3.8-Flash-Next server (no RTX PRO 6000 then). **Batch-2 session update:** the real server was measured on an RTX PRO 6000 kernel for sub_001 and sub_004 (`METHODOLOGY.md` section 10, `results/kernel_eval/`); sub_004 fails its own latency rule (actor p95 +0.14 / +0.19 / +0.46 s vs control on 3 of 4 games, limit ~0.15 s). The user's `submission-game` v1 read **0.201** public LB (notebook not recorded; probably sub_001); v2 and v3 (v3 = sub_003) were still pending at the end of the session.
+
+
+---
+
+# Batch 2: `sub_006` - `sub_010` (session of 2026-12-16)
+
+Built by `python3 src/build_submissions.py --batch b` on the same base as batch 1 (public notebook `goodpjw2008/...lb-0-388` v20 minus its four
+scripted sample-game solvers; identical pinned inputs; identical `gga-preflight`). Each lever answers a failure that was **observed in the real-model traces
+of sub_001 on an RTX PRO 6000** (`METHODOLOGY.md` section 10.4), not a guess. Control for every comparison is **sub_001** (single reads are noisy by
++-0.02..0.05; take >=3 reads per candidate; the one read we have, 0.201, is probably sub_001's).
+
+| ID | File | Variant | Change vs control | Evidence behind it | Local checks | Kaggle state |
+| :-- | :-- | :-- | :-- | :-- | :-- | :-- |
+| 6 | `sub_006.ipynb` | think-phase | coach thinking budget 5000 tokens for the first 2 calls of a game, 1200 afterwards (base 2000 always) | 29% of sub_001's coach calls hit a token cap and needed a 2nd call; 15-21 s per call; the first calls decide how well the rules are understood | unit tests, mock plumbing 4 games, validator | kernel `gga-sub-006` v1 committed |
+| 7 | `sub_007.ipynb` | think-lite-fast-loop | coach thinking 800 tokens, plan every 8 s (min gap 3.5 s, 4 s while a controller plays) | coach saw a 10-min game only 26-58 times; GPU util only 63% | same | kernel `gga-sub-007` v1 committed |
+| 8 | `sub_008.ipynb` | scene-guard | when the coach's SCREEN line names a credits/settings/options/help/about page: explicit "leave now, no controller" note, stop a running controller, both prompts say these pages are not the game | cavebots: a stale controller clicked the Credits page ~160 s (27% of the game) | same | kernel `gga-sub-008` committed (see ledger) |
+| 9 | `sub_009.ipynb` | turn-batch | a turns-mode ACT is cut to 6 moves (waits free), prompt says so | blarglike: coach wrote `tap ArrowDown; wait 200` >100 times, stayed on floor 1 | same | kernel `gga-sub-009` committed (see ledger) |
+| 10 | `sub_010.ipynb` | robustness-bundle | 6 + 8 + 9 + the stagnation pivot of sub_003 | stacking test | same | kernel `gga-sub-010` committed (see ledger) |
+
+Submission to the competition is **limited by Kaggle to 2 pending submissions per team** (`Your team already has 2 pending submissions; please wait for one to
+finish scoring.`) and 5 per UTC day, and the user's v2/v3 occupied both pending slots all session. `src/kaggle_ops.py submit-queue` therefore holds a
+priority-ordered queue (**sub_010, sub_008, sub_006, sub_009, sub_007**) that submits the next candidate whenever a pending slot frees; the exact state at
+the end of the session is in the ledger (`kaggle_submission` per entry) and in the PR description. A candidate that is not yet submitted can be
+submitted by the user from the Kaggle UI: open kernel `khangtruong1108/gga-sub-00N`, version 1, "Submit to competition".
+
+Decision rules for batch 2 (read after >=3 reads each; compare with sub_001's reads, never with 0.388):
+1. Adopt a single lever (006/007/008/009) if its mean beats sub_001 by >0.03 with no extra failed games.
+2. `sub_010` is kept only if it beats every single lever it contains (006, 008, 009 and sub_003).
+3. 006 and 007 pull the coach budget in opposite directions: keep at most one; the run-log lines `coach thinking so far:` (calls / fallbacks / seconds) show which behaved as described.

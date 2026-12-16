@@ -46,6 +46,11 @@ Every pilot and full run (kept and discarded) should be logged here and in `resu
 | T4 | combined x 4 games x 3 min, MOCK, rising score | soak: late-episode stability, no false stagnation alarms | 4/4 ok, 0 errors, 0 stagnant notes | 0.24-0.53 s median, max 1.25 s | n/a | keep |
 | T5 | 5 final files x 4 games x 3 min x 2 repetitions (40 runs, ~3.8 h), REAL 4B VLM stand-in (Qwen3-VL-4B-Instruct fp16, 1 replica per T4) | Does the real free-form model text parse, do all levers reach the real model, does anything crash/time out over 3-min episodes? | 40/40 ok, 0 agent-log errors, 0 decision timeouts. Actor commands valid 953/953 (100%), coach replies in the required field format 301/301 calls (100%, 0 cut off), 0 coach code blocks (see section 9). refused 0-1 per run. **No ground-truth score exists locally** (public kit withholds score readers) | agent `thought_s` per game: 0.19-0.28 s median on the turn-based games (no model call), 2.2-4.0 s median / 3.2-8.3 s p95 / max 16 s where the actor is called; server request time actor 2.9-3.0 / 4.4-6.5 / <=8.2 s, coach 31-35 / 41-58 / <=78.5 s (~10k-token prompts) | GPU0 (actor) 9.5 GB, GPU1 (coach) 14.0 GB of 15 GB | keep as evidence of plumbing/format robustness; **not** a ranking (section 9) |
 | T5a | 1 game x 1.5 min, REAL 4B VLM | first smoke run | 7 coach OOMs (CUDA out of memory, prompt >4.5k tokens), actor fine | actor 3.7 s | GPU1 14.5 GB (full) | discarded; fixed in the server (section 9) |
+| T6 | sub_001 x 4 games x 10 min, REAL Qwen3.8-Flash-Next on an RTX PRO 6000 kernel session (`src/kernel_eval.py`) | First real-model measurement of the control: startup, latency, VRAM, behaviour (section 10) | 4/4 ok, 9436 turns, 0 refused, 0 agent errors; game speed 1.0 (blarglike 0.89) | agent step p50 0.04-0.07 / p95 0.27-0.51 / max 2-6.3 s (actor-only calls p50 0.27-0.48 s) | 93.3 GB of 97.9 (SGLang pool), GPU util mean 63% | keep (control reference) |
+| T7 | sub_004 (two-frame actor) x 4 games x 10 min, REAL, RTX PRO 6000 | Does the second image cost latency? (its own decision rule) | 4/4 ok, 8406 turns, 0 refused | actor-only p50 0.32-0.57 s, p95 0.54-0.95 s: **+0.10 to +0.46 s p95 vs control on 3 of 4 games** (cavebots +0.46) | 93.4 GB, util 54% | **fails its latency criterion (p95 +<=0.15 s)**; startup 782 s (slow disk, see section 10) |
+| T8 | probes of kernel hardware (`khangtruong1108/gga-gpu-probe*`) | Can a pushed kernel use the RTX PRO 6000? | yes, but only with competition source + competition docker image + machine_shape | - | 95 GB card, 176 GB RAM, 65 bf16 TFLOPS | keep (recipe in section 10) |
+| T9 | sub_006..010 x 4 games x 0.5 min, MOCK, local | Plumbing of the batch-2 levers before spending Kaggle sessions | see `results/local_eval/batch_b_mock/summary.json` | CPU box, relative only | n/a | keep |
+| T10 | 2-min real pilots of sub_006/007 on RTX PRO 6000 | Crash check of the real-model path | **never ran: Kaggle queue stalled (section 10.4)** | - | - | discarded (kernels deleted to free the 2-session limit) |
 | - | not run | scripted-solver variant of the base | - | - | - | discarded by policy (AGENTS rule 1) |
 | - | not run | real Qwen3.8-Flash-Next quality/latency | - | - | - | impossible here: 2x Tesla T4 (2x15 GB) cannot load the 125B MoE and SGLang/Pennyroyal targets SM120 (RTX PRO 6000); needs that GPU |
 
@@ -153,3 +158,63 @@ the last 3 exchanges (HF `generate` has no prefix cache; prefill is slow on T4);
 | sub_003 | stagnation-pivot | | | | |
 | sub_004 | two-frame-actor | | | | |
 | sub_005 | combined | | | | |
+
+---
+
+## 10. Kaggle kernels on the RTX PRO 6000 (session of 2026-12-15/16)
+
+The user reported that the queue outage was over and asked whether pushed kernels can use the RTX PRO 6000. Everything below was measured from this session; the tooling is `src/kaggle_ops.py` (push/poll/fetch/submit, 2-session scheduler) and `src/kernel_eval.py` + `src/kernel_eval_cell.py` (real-model evaluation inside a kernel).
+
+### 10.1 Yes, a kernel can use the RTX PRO 6000 - but only with the full competition configuration
+
+Probe kernel (nvidia-smi + torch bf16 matmul), three configurations of `kernel-metadata.json`:
+
+| Probe | `machine_shape` | `competition_sources` | `docker_image` | Result |
+| :-- | :-- | :-- | :-- | :-- |
+| A | `NvidiaRtxPro6000` | none | default | **2x Tesla T4** (15 GB each), 31 GB RAM, 2.1 bf16 TFLOPS |
+| B | `kaggle kernels push --accelerator NvidiaRtxPro6000` | none | default | **2x Tesla T4** (the flag is not enough either) |
+| C | `NvidiaRtxPro6000` | `generalist-gaming-agent` | competition image (`gcr.io/kaggle-private-byod/python@sha256:fc720c...`, the one in the user's working kernel) | **NVIDIA RTX PRO 6000 Blackwell Server Edition, 95 GB VRAM, 176 GB RAM, driver 580.178.04 / CUDA 13.0, 65.7 bf16 TFLOPS** |
+
+`src/kaggle_ops.package_kernel` always writes all three and `src/kernel_eval_cell.py` raises if the card is not an RTX PRO 6000 (no silent fallback to T4s).
+
+### 10.2 Three kinds of run, and what each is good for
+
+1. **Commit run** (what `kaggle kernels push` starts, ~40 s): the notebook sees `KAGGLE_IS_COMPETITION_RERUN` unset and `FULL_COMMIT=False`, so no model server starts; it writes a placeholder `submission.parquet`. It exists to create a *kernel version* that can be submitted.
+2. **Scored rerun** (`kaggle competitions submit -k <kernel> -v <version> -f submission.parquet -m <msg>`): the gateway reruns the notebook on the competition hardware against all 32 games; this is the only place a game score exists. At most **5 submissions per UTC day** (`max_daily_submissions` from the API).
+3. **In-kernel evaluation** (new, `src/kernel_eval.py`): the submission notebook with `FULL_COMMIT=True` (the commit run now starts the real SGLang server) and the serve + demo cells replaced by `src/kernel_eval_cell.py`, which plays the 4 public sample games through `gga.game.Game` (the class the gateway uses: lockstep 20 fps, the game does not wait for the agent) and writes `eval/` (per-step trace, coach replies, screenshots every 20 game-seconds, `gpu.csv` every 3 s, server log tail). It reproduces startup, latency, refusals, VRAM and behaviour on the target hardware. It **cannot** produce a game score: the public kit's `gga/readers` is empty, so `get_score()` is `None`.
+
+### 10.3 Real-model measurements of sub_001 (control) and sub_004 (two-frame actor): 4 games x 10 min each
+
+Reports: `results/kernel_eval/report_001_004.md`, raw `results/kernel_eval/sub_00{1,4}/eval/`.
+
+| | sub_001 | sub_004 |
+| :-- | --: | --: |
+| startup to "model ready" (limit 900 s) | **447 s** | **782 s** (ready at 830 s) |
+| weights pre-read (`Precaching ... 185 GB`) | 321 s | **695 s** |
+| peak VRAM (of 97.9 GB) | 93.3 GB | 93.4 GB |
+| GPU util mean / p95 | 63% / 97% | 54% / 97% |
+| turns, refused actions, agent errors | 9436, 0, 0 | 8406, 0, 0 |
+| coach calls per game (asteroid / blarglike / cavebots / off_line) | 26 / 26 / 26 / 58 | 60 / 36 / 64 / 35 |
+| coach calls ending at a token cap (needing the fallback call) | 6 / 13 / 15 / 5 (29%) | 6 / 5 / 0 / 9 (10%) |
+| mean coach call (s) | 15.6 / 20.7 / 19.1 / 7.9 | 5.9 / 14.0 / 7.6 / 14.7 |
+
+* **Startup is the biggest reliability risk found.** The same notebook's weight read took 321 s on one machine and 695 s on another (disk throughput 580 vs 267 MB/s), so the model was ready at 445 s vs 830 s. sub_004's 830 s exceeded `SERVE_AT_S` (780 s): the agent served anyway and played 109 'no-model' steps of game 1 on scripted probes. A slower machine would cross the 900 s limit. The weight pre-read starts only after the ~80 s SGLang bundle extraction and uses 3 threads (`precache(..., threads=3)`); starting it at t=0 and using more readers is the obvious mitigation (see 10.5, not yet measured).
+* **VRAM is full by design** (SGLang pool, 93.3 of 97.9 GB): there is no headroom for a second model; KV growth is handled by the server.
+* **Actor latency** (steps in which the actor model was called, `mode=act`): single image p50 0.27-0.48 s, p95 0.35-0.92 s; two images p50 0.32-0.57 s, p95 0.54-0.95 s. Occasional 2-10 s stalls happen when a coach prefill collides with an actor call (max 4-10 s in every game). **sub_004 fails its own decision rule** (p95 may grow by at most ~0.15 s; it grew +0.14 / +0.19 / +0.46 s on asteroid / off_line / cavebots).
+* **Coach cost**: in sub_001, 39 of 136 coach calls (29%; blarglike 50%, cavebots 58%) ended at the 2000-token thinking cap or the 1000-token answer cap and needed a second "finish your answer" call, and a call took 15.6-20.7 s on three games, so the coach saw a game only 26-58 times. The sub_004 run of the *same* coach settings had 10% capped calls and 5.9-14.7 s per call (35-64 calls per game). **Run-to-run variance of the coach is therefore large (2-3x in calls per game), as the earlier stand-in study also found; one in-kernel run cannot rank two coach-level levers (batch 2 think-phase / think-lite): only the LB reads (>=3 each) or >=3 evaluation repetitions can.**
+* **Time on non-game screens** (coach SCREEN line names a title / game-over / credits / dialog screen; share of the 600 s): control 5-21%, two-frame 6-44% (off_line 262 s, because every 10-40 s run ends in a results menu and the restart waits for a coach reply).
+
+### 10.4 Failure modes seen in the real traces (the evidence behind batch 2)
+
+* *Stale controller on a non-game screen* (cavebots, sub_001): after a game over the agent reached the Credits page and a coach-written controller clicked there for ~160 s (27% of the game).
+* *Blind move chains in a turn-based game* (blarglike, sub_001): the coach answered `MODE: turns` with `tap ArrowDown; wait 200` repeated >100 times until its token cap; the dungeon stayed on floor 1 for most of 10 minutes (HUD in `shots/`), 50% of its coach calls hit a cap.
+* *Copied-forward LEARNED lines*: the coach repeated identical LEARNED text for 10+ replies in blarglike without updating it.
+* *Slow coach vs fast games*: coach gap 12.9 s (asteroid), 15.6 s (cavebots), 19.6 s (blarglike).
+
+### 10.5 Operating constraints learned (all new)
+
+* **Two GPU sessions at a time, queued ones count.** `kaggle kernels push` answers `Maximum batch GPU session count of 2 reached.` while two GPU sessions are queued or running. `src/kaggle_ops.push_with_retry` waits on that message.
+* **The queue can stall.** The first six sessions of this session (23:21-23:28 UTC) started within seconds. From 00:25 UTC every new session (2 GPU evaluations, a CPU I/O probe, a trivial CPU "hello" kernel, a commit run) stayed `QUEUED` for the whole observation window (>30 min, see the end of this section for the final outcome); the user's competition reruns (v2, v3, submitted 22:33) were still `PENDING` too. No `failureMessage` is exposed. Evaluation kernels that wait in the queue also block the commit runs needed for submissions (they share the 2-session limit), so **do not queue evaluations ahead of submissions**; queue the submission commits first.
+* A deleted kernel (`kaggle kernels delete <ref> -y`) frees its session slot immediately.
+* Kernel logs are only available after the run ends (`kaggle kernels logs` printed nothing while RUNNING); fetch with `kaggle kernels output`.
+* Large outputs are fine: a 4-game x 10-min evaluation writes ~22 MB (`eval/`), the run costs ~50 min (7.5-14 min startup + 40 min of games).

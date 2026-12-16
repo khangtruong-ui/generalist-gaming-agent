@@ -56,6 +56,20 @@ def build_eval_notebook(sub_path: str | Path, games: List[str], minutes: float) 
     return nb
 
 
+def build_io_probe_notebook() -> dict:
+    """A notebook (same pinned inputs as the submissions) whose only cell is src/kernel_io_probe_cell.py."""
+    nb = json.loads((REPO / "submissions" / "sub_001.ipynb").read_text(encoding="utf-8"))
+    cell = {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "id": "gga-kernel-io-probe",
+            "source": (Path(__file__).parent / "kernel_io_probe_cell.py").read_text(encoding="utf-8")}
+    nb["cells"] = [cell]
+    return nb
+
+
+def io_probe_job(out_root: Path) -> dict:
+    return dict(name="io_probe", slug="gga-io-probe", title="gga io probe", notebook_obj=build_io_probe_notebook(),
+                fetch_dir=str(out_root / "io_probe"), max_wait_s=3 * 3600, work_dir=str(REPO / "results" / "kaggle_runs" / "gga-io-probe" / "pkg"))
+
+
 def kernel_name(sub_path: str | Path, minutes: float, games: List[str]) -> tuple[str, str]:
     stem = Path(sub_path).stem.replace("sub_", "")
     tag = f"{minutes:g}m" + ("" if games == SAMPLE_GAMES else f"-{len(games)}g")
@@ -121,12 +135,28 @@ def summarize(run_dirs: List[Path]) -> str:
     return "\n".join(head) + "\n\n" + "\n".join(rows) + "\n"
 
 
+def write_gpu_summary(run_dirs: List[Path], out: Path) -> None:
+    """Merge the kernel evaluations' VRAM / utilisation into results/gpu_telemetry_summary.json (key kernel_eval_<run>)."""
+    data = json.loads(out.read_text()) if out.exists() else {}
+    for rd in run_dirs:
+        d = load_run(rd)
+        if d.get("missing"):
+            continue
+        data[f"kernel_eval_{Path(rd).name}"] = {
+            "gpu": (d.get("gpu") or [[None]])[0][0], "startup_s": d.get("startup_s"), "vram_peak_mib": d.get("vram_peak_mib"),
+            "vram_total_mib": 97887, "gpu_util_mean_pct_model_loaded": d.get("util_mean"), "gpu_util_p95_pct": d.get("util_p95"),
+            "source": f"{rd}/eval/gpu.csv (nvidia-smi every 3 s inside the kernel)"}
+    out.write_text(json.dumps(data, indent=2) + "\n")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build"); b.add_argument("sub"); b.add_argument("-o", required=True)
     r = sub.add_parser("run"); r.add_argument("subs", nargs="+"); r.add_argument("--out", default=str(REPO / "results" / "kernel_eval"))
-    s = sub.add_parser("summarize"); s.add_argument("dirs", nargs="+"); s.add_argument("--out")
+    r.add_argument("--with-io-probe", action="store_true", help="run the weight-read throughput probe first (a short session)")
+    io = sub.add_parser("io-probe"); io.add_argument("--out", default=str(REPO / "results" / "kernel_eval"))
+    s = sub.add_parser("summarize"); s.add_argument("dirs", nargs="+"); s.add_argument("--out"); s.add_argument("--gpu-summary", help="also merge VRAM/util into this JSON (results/gpu_telemetry_summary.json)")
     for p in (b, r):
         p.add_argument("--minutes", type=float, default=10.0)
         p.add_argument("--games", default="all", help="'all' (4 public sample games) or comma list")
@@ -136,13 +166,18 @@ def main() -> None:
         print(txt)
         if a.out:
             Path(a.out).write_text(txt)
+        if a.gpu_summary:
+            write_gpu_summary([Path(d) for d in a.dirs], Path(a.gpu_summary))
+        return
+    if a.cmd == "io-probe":
+        print(json.dumps(kaggle_ops.run_jobs([io_probe_job(Path(a.out))], 1), indent=1))
         return
     games = SAMPLE_GAMES if a.games == "all" else a.games.split(",")
     if a.cmd == "build":
         Path(a.o).write_text(json.dumps(build_eval_notebook(a.sub, games, a.minutes)))
         print("wrote", a.o)
     else:
-        jobs = [make_job(s, games, a.minutes, Path(a.out)) for s in a.subs]
+        jobs = ([io_probe_job(Path(a.out))] if a.with_io_probe else []) + [make_job(s, games, a.minutes, Path(a.out)) for s in a.subs]
         res = kaggle_ops.run_jobs(jobs)
         for x in res:
             print(x["name"], x["final_status"], f"{x['wall_s']}s", x["fetched_to"])
