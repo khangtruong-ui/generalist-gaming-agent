@@ -1,0 +1,18 @@
+[1/4] asteroid_capitalist ...
+  ok  steps=78  score=None
+[2/4] blarglike ...
+  ok  steps=55  score=None
+[3/4] cavebots ...
+  ok  steps=64  score=None
+[4/4] off_line ...
+  ok  steps=87  score=None
+artifacts: /root/generalist-gaming-agent/results/local_eval/batch_b_mock/sub_006/run  (agent output: /root/generalist-gaming-agent/results/local_eval/batch_b_mock/sub_006/run/agent.log)
+game                             split    status       steps  score  first>0
+asteroid_capitalist              public   ok              78      -        -  speed 0.48, 0.5 min
+blarglike                        public   ok              55      -        -  speed 0.35, 0.5 min
+cavebots                         public   ok              64      -        -  speed 0.39, 0.5 min
+off_line                         public   ok              87      -        -  0.5 min
+mean public: 0.0000
+mean all: 0.0000
+
+--- stderr ---

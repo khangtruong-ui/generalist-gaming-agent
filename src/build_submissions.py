@@ -23,7 +23,7 @@ from submission_utils import (  # noqa: E402
     next_submission_paths,
     write_submission_notebook,
 )
-from variants import VARIANTS, Variant, apply_variant  # noqa: E402
+from variants import BATCHES, Variant, apply_variant  # noqa: E402
 
 # ids verified against the Kaggle API / peer notebooks on 2026-12-15 (see results/submissions_ledger.json)
 DATA_SOURCES = [
@@ -66,8 +66,7 @@ INTRO = """# GGA | {title}
 * Single public-LB reads of this agent family move by about +-0.02 (up to 0.05); use >=3 reads per candidate.
 * Decision rule: **{success}**
 * Known risk: {risks}
-* Not measured locally: the 125B Qwen3.8-Flash-Next server needs the RTX PRO 6000; only the agent plumbing was
-  smoke-tested here with a mock model server (see `results/` and `METHODOLOGY.md`).
+* {measured}
 """
 
 VARIANT_SECTION = """
@@ -77,7 +76,16 @@ VARIANT_SECTION = """
 """
 
 
-def make_notebook_cells(variant: Variant, file_name: str):
+MEASURED = {
+    "a": ("Not measured locally: the 125B Qwen3.8-Flash-Next server needs the RTX PRO 6000; only the agent plumbing was "
+          "smoke-tested here with a mock model server (see `results/` and `METHODOLOGY.md`)."),
+    "b": ("Measured on a real RTX PRO 6000 kernel session (4 sample games x 10 min, real Qwen3.8-Flash-Next server): startup, "
+          "latency, refusals, VRAM and traces are in `results/kernel_eval/` and `METHODOLOGY.md` section 10. Game scores cannot be "
+          "read locally (the public kit has no score readers); only the public LB scores this notebook."),
+}
+
+
+def make_notebook_cells(variant: Variant, file_name: str, batch: str = "a"):
     cells = load_clean_cells(BASE_PATH)
     apply_shared_patches(cells)
     cells = apply_variant(cells, variant)
@@ -87,7 +95,7 @@ def make_notebook_cells(variant: Variant, file_name: str):
         section = "\n## This candidate's change: none (control)\n\n" + variant.hypothesis + "\n"
     intro = INTRO.format(
         title=variant.title, file=file_name, key=variant.key, variant_section=section,
-        success=variant.success_metric, risks=variant.risks,
+        success=variant.success_metric, risks=variant.risks, measured=MEASURED[batch],
     )
     out = [new_markdown_cell(intro)]
     out[0]["id"] = "gga-intro"
@@ -103,12 +111,14 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--submissions-dir", default="submissions")
+    ap.add_argument("--batch", default="a", choices=sorted(BATCHES), help="a = sub_001..005, b = the next five (never rebuild a finished batch)")
     args = ap.parse_args()
 
-    paths = next_submission_paths(len(VARIANTS), args.submissions_dir)
+    variants = BATCHES[args.batch]
+    paths = next_submission_paths(len(variants), args.submissions_dir)
     manifest = []
-    for variant, path in zip(VARIANTS, paths):
-        cells = make_notebook_cells(variant, path.name)
+    for variant, path in zip(variants, paths):
+        cells = make_notebook_cells(variant, path.name, args.batch)
         if args.dry_run:
             print(f"{path.name}: {variant.key} ({len(cells)} cells)")
         else:

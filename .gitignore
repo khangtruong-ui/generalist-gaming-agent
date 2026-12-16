@@ -27,3 +27,10 @@ logs/
 recordings/
 videos/
 browsers/
+
+# generated Kaggle kernel packaging dirs (notebook copies + metadata); the source of truth is submissions/ and src/
+results/kaggle_runs/*/pkg/
+results/kaggle_runs/*/commit_out/
+
+# in-kernel eval screenshots (~4 MB per game, regenerable; the JSON/CSV traces are kept)
+results/kernel_eval*/*/eval/*/shots/

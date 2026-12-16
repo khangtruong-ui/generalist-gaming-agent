@@ -1,0 +1,107 @@
+{
+ "game": "blarglike",
+ "minutes": 10.0,
+ "wall_s": 620.0,
+ "error": null,
+ "agent_errors": [],
+ "turns": 1856,
+ "thought_s": {
+  "median": 0.0635,
+  "p95": 0.4987,
+  "max": 4.3929
+ },
+ "wall_latency_s": {
+  "median": 0.063,
+  "p95": 0.498,
+  "max": 4.393
+ },
+ "refused": 0,
+ "first_refusals": [
+  [
+   599.6,
+   "sequence",
+   "episode is stopped"
+  ]
+ ],
+ "stuck_frac": 0.503,
+ "skip_wait_frac": 0.732,
+ "modes": {
+  "opening": 5,
+  "act": 439,
+  "repeat": 8,
+  "turn": 15,
+  "turn-wait": 1158,
+  "turn-abort": 1,
+  "commit": 154,
+  "unstick": 76
+ },
+ "tools": {
+  "skip": 1359,
+  "sequence": 283,
+  "press_key": 161,
+  "click": 53
+ },
+ "coach_replies": 31,
+ "render": {
+  "load_s": 15.7,
+  "episode_wall_s": 601.8,
+  "game_s": 600.0,
+  "speed": 0.997,
+  "wall_s": 840.0,
+  "wall_capped_s": null,
+  "input_timeouts": 0,
+  "state_s": {},
+  "observer_failures": null,
+  "reader_lost": null,
+  "hangs": 0,
+  "relaunch_reasons": [
+   "reload: OffGame('the page navigated off the game, to chrome-error://chromewebdata/')"
+  ],
+  "best_by_minute": [],
+  "headless": false,
+  "browser": "148.0.7778.96",
+  "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4)",
+  "webgl": "enabled",
+  "cpus": 46,
+  "load_1m": 3.6,
+  "cpu_max": "4600000 100000"
+ },
+ "cadence": {
+  "replies": 1855,
+  "refused": 0,
+  "skipped": 1359,
+  "replaced": 71,
+  "dropped": 1,
+  "relaunches": 0,
+  "reloads": 1,
+  "behind": 2,
+  "lag": {
+   "1": 1394,
+   "5": 20,
+   "3": 349,
+   "2": 38,
+   "4": 40,
+   "11": 1,
+   "14": 2,
+   "17": 1,
+   "7": 4,
+   "22": 1,
+   "23": 2,
+   "18": 1,
+   "6": 1,
+   "20": 1
+  }
+ },
+ "coach_stats": {
+  "calls": 77,
+  "fallbacks": 19,
+  "think_chars": 245557,
+  "seconds": 925.0477979183197,
+  "prompt_tokens": 2351985,
+  "cached_tokens": 1559488,
+  "trims": 12,
+  "errors": 0,
+  "think_in_content": 0
+ },
+ "score": null
+}

@@ -1,0 +1,5 @@
+{"notebook": "submissions/sub_006.ipynb", "slug": "gga-sub-006", "version": "1", "commit_status": "COMPLETE", "message": "sub_006 think-phase", "has_parquet": true}
+{"notebook": "submissions/sub_007.ipynb", "slug": "gga-sub-007", "version": "1", "commit_status": "COMPLETE", "message": "sub_007 think-lite", "has_parquet": true}
+{"notebook": "submissions/sub_008.ipynb", "slug": "gga-sub-008", "version": "1", "commit_status": "COMPLETE", "message": "sub_008 scene-guard", "has_parquet": true}
+{"notebook": "submissions/sub_009.ipynb", "slug": "gga-sub-009", "version": "1", "commit_status": "COMPLETE", "message": "sub_009 turn-batch", "has_parquet": true}
+{"notebook": "submissions/sub_010.ipynb", "slug": "gga-sub-010", "version": "1", "commit_status": "COMPLETE", "message": "sub_010 robustness-bundle", "has_parquet": true}

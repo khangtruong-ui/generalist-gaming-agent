@@ -44,5 +44,59 @@
         "active_le_5pct_frac": 0.0224
       }
     }
+  },
+  "kernel_eval_sub_001": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "startup_s": 447.0,
+    "vram_peak_mib": 93303.0,
+    "vram_total_mib": 97887,
+    "gpu_util_mean_pct_model_loaded": 63.4,
+    "gpu_util_p95_pct": 97.0,
+    "source": "results/kernel_eval/sub_001/eval/gpu.csv (nvidia-smi every 3 s inside the kernel)"
+  },
+  "kernel_eval_sub_004": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "startup_s": 781.6,
+    "vram_peak_mib": 93383.0,
+    "vram_total_mib": 97887,
+    "gpu_util_mean_pct_model_loaded": 54.0,
+    "gpu_util_p95_pct": 97.0,
+    "source": "results/kernel_eval/sub_004/eval/gpu.csv (nvidia-smi every 3 s inside the kernel)"
+  },
+  "kernel_eval_sub_008": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "startup_s": 733.1,
+    "vram_peak_mib": 93323.0,
+    "vram_total_mib": 97887,
+    "gpu_util_mean_pct_model_loaded": 58.7,
+    "gpu_util_p95_pct": 97.0,
+    "source": "results/kernel_eval/sub_008/eval/gpu.csv (nvidia-smi every 3 s inside the kernel)"
+  },
+  "kernel_eval_sub_010": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "startup_s": 429.8,
+    "vram_peak_mib": 93325.0,
+    "vram_total_mib": 97887,
+    "gpu_util_mean_pct_model_loaded": 63.1,
+    "gpu_util_p95_pct": 98.0,
+    "source": "results/kernel_eval/sub_010/eval/gpu.csv (nvidia-smi every 3 s inside the kernel)"
+  },
+  "kernel_eval_sub_006": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "startup_s": 511.1,
+    "vram_peak_mib": 93443.0,
+    "vram_total_mib": 97887,
+    "gpu_util_mean_pct_model_loaded": 65.7,
+    "gpu_util_p95_pct": 99.0,
+    "source": "results/kernel_eval/sub_006/eval/gpu.csv (nvidia-smi every 3 s inside the kernel)"
+  },
+  "kernel_eval_sub_009": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "startup_s": 537.2,
+    "vram_peak_mib": 93343.0,
+    "vram_total_mib": 97887,
+    "gpu_util_mean_pct_model_loaded": 62.2,
+    "gpu_util_p95_pct": 99.0,
+    "source": "results/kernel_eval/sub_009/eval/gpu.csv (nvidia-smi every 3 s inside the kernel)"
   }
 }

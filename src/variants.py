@@ -19,8 +19,38 @@ FEATURE_FILES = {
     "genre": ("gga-variant-genre", "genre_tactics.py"),
     "stagnation": ("gga-variant-stagnation", "stagnation_mixin.py"),
     "two_frame": ("gga-variant-two-frame", "two_frame_mixin.py"),
+    "scene_guard": ("gga-variant-scene-guard", "scene_guard_mixin.py"),
+    "turn_batch": ("gga-variant-turn-batch", "turn_batch_mixin.py"),
 }
-FEATURE_MIXIN = {"stagnation": "StagnationMixin", "two_frame": "TwoFrameMixin"}
+FEATURE_MIXIN = {"stagnation": "StagnationMixin", "two_frame": "TwoFrameMixin",
+                 "scene_guard": "SceneGuardMixin", "turn_batch": "TurnBatchMixin"}
+FEATURE_ORDER = ("genre", "stagnation", "two_frame", "scene_guard", "turn_batch")        # cell order
+MIXIN_ORDER = ("two_frame", "stagnation", "scene_guard", "turn_batch")                    # leftmost = outermost
+
+# Knob features: (cell id, old text, new text) edits to the base cells, each insisting on exactly one match.
+THINK_PHASE_HELPER = (
+    "COACH_THINK = 2000   # tokens of coach reasoning per call (0: thinking off)\n"
+    "# [variant think-phase] the first coach calls of a game discover the rules (long thinking); later calls only steer\n"
+    "COACH_THINK_FIRST = 5000\n"
+    "COACH_THINK_FIRST_CALLS = 2\n"
+    "COACH_THINK_LATER = 1200\n\n\n"
+    "def coach_think_for(convo):\n"
+    "    \"\"\"Thinking budget (tokens) of this coach call: long on the first calls of a game, short afterwards.\"\"\"\n"
+    "    return COACH_THINK_FIRST if (convo is None or convo.turns < COACH_THINK_FIRST_CALLS) else COACH_THINK_LATER\n"
+)
+KNOBS = {
+    "think_phase": [
+        ("gga-backend", "COACH_THINK = 2000   # tokens of coach reasoning per call (0: thinking off)\n", THINK_PHASE_HELPER, "think budget helper"),
+        ("gga-backend", "'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'max_tokens': COACH_THINK + int(max_new),",
+         "'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'max_tokens': coach_think_for(convo) + int(max_new),", "converse max_tokens"),
+    ],
+    "think_lite": [
+        ("gga-backend", "COACH_THINK = 2000   # tokens of coach reasoning per call (0: thinking off)",
+         "COACH_THINK = 800   # [variant think-lite] tokens of coach reasoning per call (base: 2000)", "think 800"),
+        ("gga-backend", "PLAN_EVERY_S=15.0, PLAN_MIN_GAP_S=6.0", "PLAN_EVERY_S=8.0, PLAN_MIN_GAP_S=3.5", "plan cadence"),
+        ("gga-agent-core", "CTL_PLAN_EVERY_S = 6.0 ", "CTL_PLAN_EVERY_S = 4.0 ", "plan cadence while a controller plays"),
+    ],
+}
 
 ACTOR_CALL_OLD = "text = MANAGER.generate(SYSTEM_ACT, [img], self._act_prompt(info, el, refused, skey), '',"
 ACTOR_CALL_NEW = (
@@ -108,6 +138,90 @@ VARIANTS: List[Variant] = [
 ]
 
 
+# ---- batch 2 (sub_006..sub_010): each lever answers a failure seen in the REAL-model traces of sub_001 on the RTX PRO 6000
+# (results/kernel_eval/sub_001: 4 games x 10 min; 39 of 136 coach calls hit the thinking cap, coach replies took 8-21 s,
+# a stale controller clicked a Credits page for ~160 s, the coach wrote 100+ identical taps in a turn-based game).
+VARIANTS_B: List[Variant] = [
+    Variant(
+        key="think-phase",
+        title="Think-phase: long coach reasoning on the first two calls of a game, short afterwards",
+        features=("think_phase",),
+        hypothesis=(
+            "Measured on the real model: 23-58% of coach calls (blarglike 50%, cavebots 58%) end at the 2000-token thinking cap and "
+            "need a second 'finish your answer' call, and replies take 15-21 s, so the coach sees a 10-minute game only ~30 times. "
+            "The first two calls are where the rules are discovered; later calls mostly renew a plan. Giving the first two calls 5000 "
+            "thinking tokens and later calls 1200 should raise the quality of the first plan and shorten every later reply."
+        ),
+        success_metric=(
+            "Higher mean public LB than clean-control over >=3 reads; in the eval log: fewer fallbacks per coach call after call 2 and "
+            "a lower median coach gap (results/kernel_eval)."
+        ),
+        risks="A 1200-token cap may truncate genuinely hard mid-game reasoning (the fallback then answers from the unfinished analysis).",
+    ),
+    Variant(
+        key="think-lite-fast-loop",
+        title="Think-lite: 800-token coach reasoning and a faster coach cadence",
+        features=("think_lite",),
+        hypothesis=(
+            "The opposite bet to think-phase: in real-time games the coach loop (15-21 s per reply with 2000 thinking tokens) is slower than "
+            "the game changes, and the GPU is only ~63% utilised. Capping thinking at 800 tokens and asking again every 8 s "
+            "(min gap 3.5 s; 4 s while a controller plays) should give ~2x more coach decisions, repairing bad controllers sooner."
+        ),
+        success_metric=(
+            "Higher mean public LB than clean-control over >=3 reads; in the eval log: coach replies per game up >=1.5x with no rise in "
+            "refused actions and actor p95 thought_s still < 0.6 s (the actor shares the GPU with more coach calls)."
+        ),
+        risks="Shallow reasoning can mis-read rules (puzzle / strategy games); more coach calls compete with the actor for the GPU.",
+    ),
+    Variant(
+        key="scene-guard",
+        title="Scene guard: leave credits / settings / help pages at once and stop controllers there",
+        features=("scene_guard",),
+        hypothesis=(
+            "Seen in sub_001's cavebots run: after a game over the agent reached the Credits page and a controller written for play kept "
+            "clicking there for ~160 s (27% of the game). The base counts only title / pause / game-over screens as menus. When the coach's "
+            "own SCREEN line names a credits / settings / options / help / about page the next coach request carries an explicit 'leave now, "
+            "no controller' note, a running controller is stopped, and both prompts say these pages are not the game."
+        ),
+        success_metric=(
+            "Higher mean public LB than clean-control over >=3 reads; no coach reply keeps an off-game screen for >2 replies "
+            "(eval log, coach.json)."
+        ),
+        risks="A game whose real play happens inside an 'options' style panel (settings-driven sims) could be pushed out of it.",
+    ),
+    Variant(
+        key="turn-batch",
+        title="Turn batch: at most 6 moves per turn-based ACT, no blind 100-tap chains",
+        features=("turn_batch",),
+        hypothesis=(
+            "Seen in sub_001's blarglike run (turn-based dungeon, battery drains per move): the coach answered MODE: turns with the same "
+            "`tap ArrowDown; wait 200` repeated >100 times until its token budget ended, which walks into walls blind, burns the "
+            "battery and forces a fallback call; the game stayed on floor 1 for most of 10 minutes. Cutting a turns-mode ACT to 6 moves "
+            "(waits free) makes the coach look at the new screen every few moves."
+        ),
+        success_metric=(
+            "Higher mean public LB than clean-control over >=3 reads; in the eval log: blarglike coach replies shorter, fewer "
+            "fallbacks, floor/score on screen rising (shots/)."
+        ),
+        risks="More coach calls per move on long forced routes; only affects games the coach classifies as MODE: turns.",
+    ),
+    Variant(
+        key="robustness-bundle",
+        title="Robustness bundle: think-phase + scene guard + turn batch + stagnation pivot",
+        features=("think_phase", "scene_guard", "turn_batch", "stagnation"),
+        hypothesis=(
+            "The four levers touch different parts of the agent (coach budget, off-game screens, turn-based programs, score feedback) and each "
+            "answers an observed failure, so their effects might add. This is the stacking test for batch 2: keep it only if it beats "
+            "every single lever it contains."
+        ),
+        success_metric="Mean public LB above think-phase, scene-guard, turn-batch and sub_003 (stagnation) over >=3 reads each.",
+        risks="Masks a lever that hurts; if it does not beat the best single lever, ship that single lever.",
+    ),
+]
+
+BATCHES = {"a": VARIANTS, "b": VARIANTS_B}
+
+
 def apply_variant(cells: List[Cell], variant: Variant) -> List[Cell]:
     """Return a new cell list with the variant's feature cells inserted and wired in."""
     cells = list(cells)
@@ -115,12 +229,17 @@ def apply_variant(cells: List[Cell], variant: Variant) -> List[Cell]:
     insert_at = next(i for i, c in enumerate(cells) if c.cell_id == "gga-agent-revision") + 1
     new_cells: List[Cell] = []
 
-    for feat in ("genre", "stagnation", "two_frame"):
-        if feat in variant.features:
+    for feat in FEATURE_ORDER:
+        if feat in variant.features and feat in FEATURE_FILES:
             cell_id, fname = FEATURE_FILES[feat]
             new_cells.append(Cell("code", (CELLS_DIR / fname).read_text(encoding="utf-8").rstrip() + "\n", cell_id))
 
-    mixins = [FEATURE_MIXIN[f] for f in ("two_frame", "stagnation") if f in variant.features]
+    for feat, edits in KNOBS.items():
+        if feat in variant.features:
+            for cell_id, old, new, what in edits:
+                by_id[cell_id].source = replace_once(by_id[cell_id].source, old, new, f"{feat}: {what}")
+
+    mixins = [FEATURE_MIXIN[f] for f in MIXIN_ORDER if f in variant.features]
     if mixins:
         select = (
             "# [variant] the model agent = the base RevisionAgent wrapped by this candidate's mixins\n"

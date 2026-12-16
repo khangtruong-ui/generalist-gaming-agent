@@ -20,7 +20,9 @@ from PIL import Image  # noqa: E402
 from base_notebook import load_clean_cells, replace_once, writefile_to_python  # noqa: E402
 from build_submissions import make_notebook_cells  # noqa: E402
 from local_runtime import load_namespace  # noqa: E402
-from variants import VARIANTS  # noqa: E402
+from variants import BATCHES, VARIANTS  # noqa: E402
+
+ALL_VARIANTS = [v for batch in BATCHES.values() for v in batch]
 import nbformat  # noqa: E402
 from submission_utils import write_submission_notebook  # noqa: E402
 from build_submissions import DATA_SOURCES  # noqa: E402
@@ -30,7 +32,7 @@ URL = "http://127.0.0.1:8099"   # never contacted: nothing here calls the model
 
 
 def build(key: str) -> str:
-    v = next(v for v in VARIANTS if v.key == key)
+    v = next(v for v in ALL_VARIANTS if v.key == key)
     p = TMP / f"{key}.ipynb"
     write_submission_notebook(p, make_notebook_cells(v, p.name), DATA_SOURCES, overwrite=True)
     return str(p)
@@ -72,7 +74,7 @@ def test_replace_once_guard():
 
 def test_no_sample_game_references_outside_guarded_demo():
     games = ("asteroid_capitalist", "blarglike", "cavebots", "off_line")
-    for v in VARIANTS:
+    for v in ALL_VARIANTS:
         for c in make_notebook_cells(v, "x.ipynb"):
             if c.cell_type != "code" or c.get("id") == "gga-demo":
                 continue
@@ -154,6 +156,69 @@ def test_genre_tactics_only_in_genre_variants():
         assert ("Falling blocks (Tetris-like)" in ns["SYSTEM_PLAN"]) is expect, key
         assert "Reply in exactly this format" in ns["SYSTEM_PLAN"]   # prompt still well-formed
         assert "Falling blocks" not in ns["SYSTEM_ACT"]               # actor prompt (latency path) untouched
+
+
+def test_think_phase_budget_and_think_lite_knobs():
+    ns, _ = agent_ns("think-phase")
+    f = ns["coach_think_for"]
+    C = type("C", (), {})
+    c = C(); c.turns = 0
+    assert f(c) == 5000 and f(None) == 5000
+    c.turns = 1
+    assert f(c) == 5000
+    c.turns = 2
+    assert f(c) == 1200 and f(c) == ns["COACH_THINK_LATER"]
+    # the converse request really uses the helper (a single textual patch of the base)
+    cell = next(c for c in make_notebook_cells(next(v for v in ALL_VARIANTS if v.key == "think-phase"), "x.ipynb") if c.get("id") == "gga-backend")
+    assert cell.source.count("'max_tokens': coach_think_for(convo) + int(max_new)") == 1 and "COACH_THINK + int(max_new),\n" not in cell.source.split("def _converse")[1].split("def warmup")[0]
+    ns2, _ = agent_ns("think-lite-fast-loop")
+    assert ns2["COACH_THINK"] == 800 and ns2["FlashNextBackend"].timing["PLAN_EVERY_S"] == 8.0 and ns2["CTL_PLAN_EVERY_S"] == 4.0
+    ns3, _ = agent_ns("clean-control")
+    assert ns3["COACH_THINK"] == 2000 and ns3["FlashNextBackend"].timing["PLAN_EVERY_S"] == 15.0 and "coach_think_for" not in ns3
+
+
+def test_scene_guard_detection_and_note():
+    ns, a = agent_ns("scene-guard")
+    f = ns["is_offgame_screen"]
+    assert f("SCREEN: Credits screen with an OK button at the bottom.")
+    assert f("SCREEN: Settings menu open") and f("SCREEN: The Options page is open")
+    assert not f("SCREEN: Main menu with PLAY/SETTINGS/CREDITS buttons visible")     # the way INTO the game
+    assert not f("SCREEN: Active dungeon map. HUD shows Battery") and not f("SCREEN: In-game, help text tooltip visible")
+    assert not f("SCREEN: ") and not f("")
+    assert "Credits, Settings, Options" in ns["SYSTEM_ACT"] and "Credits, Settings, Options" in ns["SYSTEM_PLAN"]
+    assert "Reply in exactly this format" in ns["SYSTEM_PLAN"]
+    a._new_game()
+    a.fbox = None
+    a.prev_small = ns["_small"](Image.new("RGB", (320, 200), (20, 20, 20)))
+    a.frames.append((49.0, jpeg((20, 20, 20))))
+    a.frames.append((50.0, jpeg((30, 20, 20))))
+    a.notes = "SCREEN: Credits screen with an OK button\nPLAN: click OK"
+    a.ctl = None
+    req = a._plan_request({"description": "d", "controls": "c", "width": 320, "height": 200, "remaining_s": 500}, 50.0, "")
+    assert "OFF-GAME SCREEN" in req[2] and a.offgame_notes == 1
+    a.notes = "SCREEN: Active dungeon map"
+    assert "OFF-GAME SCREEN" not in a._plan_request({"description": "d", "controls": "c", "width": 320, "height": 200, "remaining_s": 500}, 60.0, "")[2]
+
+
+def test_turn_batch_caps_blind_chains():
+    ns, a = agent_ns("turn-batch")
+    cap = ns["_cap_turn_act"]
+    long_act = "tap ArrowRight; wait 200; " + "; ".join(["tap ArrowDown; wait 200"] * 40)
+    out = cap(long_act)
+    assert sum(1 for p in out.split(";") if not p.strip().startswith("wait")) == 6 and not out.endswith("wait 200"), out
+    assert cap("tap ArrowDown 20") == "tap ArrowDown 6" and cap("tap a 3; tap b 5") == "tap a 3; tap b 3"
+    assert cap("click 500 500") == "click 500 500" and cap("") == ""
+    assert "at most 6 moves" in ns["SYSTEM_PLAN"] and "Reply in exactly this format" in ns["SYSTEM_PLAN"]
+    ns0, _ = agent_ns("clean-control")
+    assert "at most 6 moves" not in ns0["SYSTEM_PLAN"]
+
+
+def test_bundle_has_every_lever_and_mro_is_sane():
+    ns, a = agent_ns("robustness-bundle")
+    names = [k.__name__ for k in type(a).__mro__]
+    for m in ("StagnationMixin", "SceneGuardMixin", "TurnBatchMixin", "RevisionAgent"):
+        assert m in names, names
+    assert "coach_think_for" in ns and "OFF-GAME" in ns["OFFGAME_NOTE"] and "at most 6 moves" in ns["SYSTEM_PLAN"]
 
 
 def test_metadata_and_preflight():

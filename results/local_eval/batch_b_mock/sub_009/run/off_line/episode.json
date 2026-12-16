@@ -1,0 +1,49 @@
+{
+ "game": "off_line",
+ "agent": "/root/generalist-gaming-agent/results/local_eval/batch_b_mock/sub_009/agent.py",
+ "minutes": 0.5,
+ "steps": 88,
+ "status": "ok",
+ "score": null,
+ "raw_best": null,
+ "elapsed_s": 30.0,
+ "video": "/root/generalist-gaming-agent/results/local_eval/batch_b_mock/sub_009/run/off_line/video/page@3f3fbb1f34e6a42a6a03604f8865c6dc.webm",
+ "video_start_s": -15.02,
+ "reading": null,
+ "cadence_stats": {
+  "replies": 87,
+  "refused": 0,
+  "skipped": 17,
+  "replaced": 14,
+  "dropped": 0,
+  "relaunches": 0,
+  "reloads": 0,
+  "behind": 0,
+  "lag": {
+   "1": 26,
+   "2": 61
+  }
+ },
+ "render_stats": {
+  "load_s": 16.2,
+  "episode_wall_s": 30.0,
+  "game_s": 30.0,
+  "speed": 1.0,
+  "wall_s": 270.0,
+  "wall_capped_s": null,
+  "input_timeouts": 0,
+  "state_s": {},
+  "observer_failures": null,
+  "reader_lost": null,
+  "hangs": 0,
+  "relaunch_reasons": [],
+  "best_by_minute": [],
+  "headless": false,
+  "browser": "148.0.7778.96",
+  "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4)",
+  "webgl": "enabled",
+  "cpus": 4,
+  "load_1m": 2.6,
+  "cpu_max": "400000 100000"
+ }
+}

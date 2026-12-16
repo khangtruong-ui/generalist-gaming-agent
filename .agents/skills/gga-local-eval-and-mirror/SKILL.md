@@ -77,3 +77,7 @@ Traps: (1) on sm75 HF's GQA-SDPA falls back to the O(L^2) math kernel and OOMs a
 (3) On 4 CPUs only `off_line` renders at 1.0x; the other games run at 0.22-0.33x (decision counts are not comparable across games).
 (4) Never `pkill -f` (it matches your own shell); kill by PID. (5) Wrap long runs in `GPUMonitor` and summarize with `gpu-telemetry-guard`.
 Repeat every configuration >=2x: identical configs differ up to 3x in decisions per game, which is larger than any lever effect seen.
+
+## 6. Real-model evaluation: prefer a kernel on the RTX PRO 6000 over a rented box
+
+Without a GPU instance, push the eval into a Kaggle kernel (`.agents/skills/kaggle-kernel-gpu-eval`): same hardware and inputs as the scored rerun, no mirror needed. The local mock/stand-in harnesses above remain the way to check plumbing of a variant before spending a 1-3 h GPU-session slot; run `src/test_variants.py` and `src/test_kaggle_ops.py` first. This coordinator box (Claude Code session) is CPU-only.
