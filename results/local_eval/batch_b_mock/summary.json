@@ -1,0 +1,357 @@
+[
+  {
+    "notebook": "sub_006.ipynb",
+    "runner_exit": 0,
+    "wall_s": 358.1,
+    "per_game": {
+      "asteroid_capitalist": {
+        "status": "ok",
+        "steps": 78,
+        "raw_best": null,
+        "score": null,
+        "thought_s_median": 0.3046,
+        "thought_s_p95": 0.3486,
+        "thought_s_max": 0.7675,
+        "refused_actions": 0,
+        "stuck_frame_fraction": 0.0,
+        "skip_fraction": 0.115,
+        "tools": {
+          "skip": 9,
+          "sequence": 49,
+          "press_key": 16,
+          "click": 4
+        },
+        "agent_log_errors": 0,
+        "decision_timeouts": null,
+        "speed": 0.481,
+        "agent_modes": {
+          "modes": {
+            "": 17,
+            "act": 46,
+            "repeat": 15
+          },
+          "ctl_start": 0,
+          "ctl_reject": 0,
+          "ctl_other": 0,
+          "ctl_steps": 0,
+          "turn_steps": 0,
+          "steps": 78
+        }
+      },
+      "blarglike": {
+        "status": "ok",
+        "steps": 55,
+        "raw_best": null,
+        "score": null,
+        "thought_s_median": 0.344,
+        "thought_s_p95": 0.4256,
+        "thought_s_max": 0.6123,
+        "refused_actions": 1,
+        "stuck_frame_fraction": 0.222,
+        "skip_fraction": 0.273,
+        "tools": {
+          "skip": 15,
+          "sequence": 23,
+          "click": 6,
+          "press_key": 11
+        },
+        "agent_log_errors": 0,
+        "decision_timeouts": null,
+        "speed": 0.348,
+        "agent_modes": {
+          "modes": {
+            "": 5,
+            "act": 41,
+            "unstick": 8,
+            "commit": 1
+          },
+          "ctl_start": 0,
+          "ctl_reject": 1,
+          "ctl_other": 0,
+          "ctl_steps": 0,
+          "turn_steps": 0,
+          "steps": 55
+        }
+      },
+      "cavebots": {
+        "status": "ok",
+        "steps": 64,
+        "raw_best": null,
+        "score": null,
+        "thought_s_median": 0.3108,
+        "thought_s_p95": 0.3637,
+        "thought_s_max": 0.4644,
+        "refused_actions": 1,
+        "stuck_frame_fraction": 0.222,
+        "skip_fraction": 0.156,
+        "tools": {
+          "skip": 10,
+          "sequence": 34,
+          "press_key": 10,
+          "click": 10
+        },
+        "agent_log_errors": 0,
+        "decision_timeouts": null,
+        "speed": 0.393,
+        "agent_modes": {
+          "modes": {
+            "": 8,
+            "act": 43,
+            "unstick": 12,
+            "commit": 1
+          },
+          "ctl_start": 0,
+          "ctl_reject": 0,
+          "ctl_other": 0,
+          "ctl_steps": 0,
+          "turn_steps": 0,
+          "steps": 64
+        }
+      },
+      "off_line": {
+        "status": "ok",
+        "steps": 87,
+        "raw_best": null,
+        "score": null,
+        "thought_s_median": 0.2084,
+        "thought_s_p95": 0.2235,
+        "thought_s_max": 0.277,
+        "refused_actions": 0,
+        "stuck_frame_fraction": 0.023,
+        "skip_fraction": 0.172,
+        "tools": {
+          "skip": 15,
+          "sequence": 46,
+          "press_key": 14,
+          "click": 12
+        },
+        "agent_log_errors": 0,
+        "decision_timeouts": null,
+        "speed": 1.0,
+        "agent_modes": {
+          "modes": {
+            "": 3,
+            "act": 71,
+            "repeat": 7,
+            "unstick": 5,
+            "commit": 1
+          },
+          "ctl_start": 0,
+          "ctl_reject": 0,
+          "ctl_other": 0,
+          "ctl_steps": 0,
+          "turn_steps": 0,
+          "steps": 87
+        }
+      }
+    },
+    "backend": "mock",
+    "backend_stats": {
+      "requests": 225,
+      "actor": 209,
+      "plan": 15,
+      "revise": 1,
+      "actor_images": {
+        "1": 209
+      },
+      "actor_pair_prompts": 0,
+      "genre_tactics_in_system": 0,
+      "stagnant_notes": 0,
+      "score_values_sent": 11,
+      "errors": 0
+    },
+    "mock_stats": {
+      "requests": 225,
+      "actor": 209,
+      "plan": 15,
+      "revise": 1,
+      "actor_images": {
+        "1": 209
+      },
+      "actor_pair_prompts": 0,
+      "genre_tactics_in_system": 0,
+      "stagnant_notes": 0,
+      "score_values_sent": 11,
+      "errors": 0
+    },
+    "agent_log_error_lines": []
+  },
+  {
+    "notebook": "sub_007.ipynb",
+    "runner_exit": 0,
+    "wall_s": 357.6,
+    "per_game": {
+      "asteroid_capitalist": {
+        "status": "ok",
+        "steps": 77,
+        "raw_best": null,
+        "score": null,
+        "thought_s_median": 0.3092,
+        "thought_s_p95": 0.3574,
+        "thought_s_max": 0.7609,
+        "refused_actions": 1,
+        "stuck_frame_fraction": 0.0,
+        "skip_fraction": 0.117,
+        "tools": {
+          "skip": 9,
+          "sequence": 48,
+          "press_key": 16,
+          "click": 4
+        },
+        "agent_log_errors": 0,
+        "decision_timeouts": null,
+        "speed": 0.46,
+        "agent_modes": {
+          "modes": {
+            "": 17,
+            "act": 46,
+            "repeat": 14
+          },
+          "ctl_start": 0,
+          "ctl_reject": 1,
+          "ctl_other": 0,
+          "ctl_steps": 0,
+          "turn_steps": 0,
+          "steps": 77
+        }
+      },
+      "blarglike": {
+        "status": "ok",
+        "steps": 56,
+        "raw_best": null,
+        "score": null,
+        "thought_s_median": 0.3402,
+        "thought_s_p95": 0.5833,
+        "thought_s_max": 0.6633,
+        "refused_actions": 0,
+        "stuck_frame_fraction": 0.236,
+        "skip_fraction": 0.268,
+        "tools": {
+          "skip": 15,
+          "sequence": 16,
+          "click": 12,
+          "press_key": 13
+        },
+        "agent_log_errors": 0,
+        "decision_timeouts": null,
+        "speed": 0.338,
+        "agent_modes": {
+          "modes": {
+            "": 5,
+            "act": 32,
+            "unstick": 18,
+            "commit": 1
+          },
+          "ctl_start": 0,
+          "ctl_reject": 0,
+          "ctl_other": 0,
+          "ctl_steps": 0,
+          "turn_steps": 0,
+          "steps": 56
+        }
+      },
+      "cavebots": {
+        "status": "ok",
+        "steps": 67,
+        "raw_best": null,
+        "score": null,
+        "thought_s_median": 0.303,
+        "thought_s_p95": 0.4756,
+        "thought_s_max": 0.5398,
+        "refused_actions": 0,
+        "stuck_frame_fraction": 0.106,
+        "skip_fraction": 0.269,
+        "tools": {
+          "skip": 18,
+          "sequence": 35,
+          "press_key": 6,
+          "click": 8
+        },
+        "agent_log_errors": 0,
+        "decision_timeouts": null,
+        "speed": 0.395,
+        "agent_modes": {
+          "modes": {
+            "": 8,
+            "act": 36,
+            "unstick": 9,
+            "commit": 1,
+            "ctl": 13
+          },
+          "ctl_start": 1,
+          "ctl_reject": 0,
+          "ctl_other": 0,
+          "ctl_steps": 13,
+          "turn_steps": 0,
+          "steps": 67
+        }
+      },
+      "off_line": {
+        "status": "ok",
+        "steps": 86,
+        "raw_best": null,
+        "score": null,
+        "thought_s_median": 0.2115,
+        "thought_s_p95": 0.2542,
+        "thought_s_max": 0.2774,
+        "refused_actions": 1,
+        "stuck_frame_fraction": 0.141,
+        "skip_fraction": 0.151,
+        "tools": {
+          "skip": 13,
+          "sequence": 50,
+          "press_key": 14,
+          "click": 9
+        },
+        "agent_log_errors": 0,
+        "decision_timeouts": null,
+        "speed": 0.999,
+        "agent_modes": {
+          "modes": {
+            "": 3,
+            "act": 71,
+            "repeat": 3,
+            "unstick": 8,
+            "commit": 1
+          },
+          "ctl_start": 0,
+          "ctl_reject": 0,
+          "ctl_other": 0,
+          "ctl_steps": 0,
+          "turn_steps": 0,
+          "steps": 86
+        }
+      }
+    },
+    "backend": "mock",
+    "backend_stats": {
+      "requests": 220,
+      "actor": 194,
+      "plan": 25,
+      "revise": 1,
+      "actor_images": {
+        "1": 194
+      },
+      "actor_pair_prompts": 0,
+      "genre_tactics_in_system": 0,
+      "stagnant_notes": 0,
+      "score_values_sent": 21,
+      "errors": 0
+    },
+    "mock_stats": {
+      "requests": 220,
+      "actor": 194,
+      "plan": 25,
+      "revise": 1,
+      "actor_images": {
+        "1": 194
+      },
+      "actor_pair_prompts": 0,
+      "genre_tactics_in_system": 0,
+      "stagnant_notes": 0,
+      "score_values_sent": 21,
+      "errors": 0
+    },
+    "agent_log_error_lines": []
+  }
+]

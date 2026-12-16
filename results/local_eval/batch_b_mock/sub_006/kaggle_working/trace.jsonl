@@ -1,0 +1,284 @@
+{"t": 0.2, "mode": "", "tool": "skip", "cmd": "none", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 0.4, "mode": "", "tool": "sequence", "cmd": "click 50%,20%", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 0.6, "mode": "", "tool": "skip", "cmd": "click 50%,20%", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 0.8, "mode": "", "tool": "sequence", "cmd": "click 50%,26%", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 1.0, "mode": "", "tool": "skip", "cmd": "click 50%,26%", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 1.2, "mode": "", "tool": "sequence", "cmd": "click 50%,32%", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 1.4, "mode": "", "tool": "skip", "cmd": "click 50%,32%", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 1.6, "mode": "", "tool": "sequence", "cmd": "click 50%,38%", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 1.8, "mode": "", "tool": "skip", "cmd": "click 50%,38%", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 2.0, "mode": "", "tool": "sequence", "cmd": "click 50%,44%", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 2.2, "mode": "", "tool": "skip", "cmd": "click 50%,44%", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 2.4, "mode": "", "tool": "sequence", "cmd": "click 50%,50%", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 2.6, "mode": "", "tool": "skip", "cmd": "click 50%,50%", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 2.8, "mode": "", "tool": "sequence", "cmd": "click 50%,56%", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 3.0, "mode": "", "tool": "skip", "cmd": "click 50%,56%", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 3.2, "mode": "", "tool": "sequence", "cmd": "click 50%,62%", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 3.4, "mode": "", "tool": "skip", "cmd": "click 50%,62%", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 3.6, "mode": "act", "tool": "press_key", "cmd": "[act] tap Digit1", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 4.6, "mode": "act", "tool": "click", "cmd": "[act] click 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 5.2, "mode": "act", "tool": "sequence", "cmd": "[act] hold d 300; tap w", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 5.8, "mode": "act", "tool": "press_key", "cmd": "[act] tap Space", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 6.2, "mode": "repeat", "tool": "sequence", "cmd": "[repeat] hold d 300; tap w", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 6.6, "mode": "act", "tool": "sequence", "cmd": "[act] hold d 300; tap w", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 7.0, "mode": "act", "tool": "sequence", "cmd": "[act] clicks 480 520 5", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 7.4, "mode": "act", "tool": "sequence", "cmd": "[act] hold d 300; tap w", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 7.8, "mode": "act", "tool": "sequence", "cmd": "[act] hold d 300; tap w", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 8.2, "mode": "repeat", "tool": "sequence", "cmd": "[repeat] hold d 300; tap w", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 8.6, "mode": "act", "tool": "sequence", "cmd": "[act] wait 100", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 9.0, "mode": "act", "tool": "sequence", "cmd": "[act] clicks 480 520 5", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 9.4, "mode": "act", "tool": "sequence", "cmd": "[act] hold ArrowUp", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 9.8, "mode": "act", "tool": "sequence", "cmd": "[act] hold a+Mouse 300 400 300", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 10.2, "mode": "repeat", "tool": "sequence", "cmd": "[repeat] hold ArrowUp", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 10.6, "mode": "act", "tool": "sequence", "cmd": "[act] clicks 480 520 5", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 11.0, "mode": "act", "tool": "press_key", "cmd": "[act] tap Digit1", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 11.4, "mode": "act", "tool": "press_key", "cmd": "[act] tap Enter", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 11.8, "mode": "repeat", "tool": "press_key", "cmd": "[repeat] tap Digit1", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 12.2, "mode": "act", "tool": "sequence", "cmd": "[act] move 700 300 200", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 12.6, "mode": "act", "tool": "click", "cmd": "[act] click 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 13.0, "mode": "repeat", "tool": "sequence", "cmd": "[repeat] move 700 300 200", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 13.4, "mode": "act", "tool": "sequence", "cmd": "[act] hold a+Mouse 300 400 300", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 13.8, "mode": "repeat", "tool": "sequence", "cmd": "[repeat] move 700 300 200", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 14.2, "mode": "act", "tool": "sequence", "cmd": "[act] hold ArrowRight 400", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 14.6, "mode": "act", "tool": "sequence", "cmd": "[act] hold ArrowUp", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 15.0, "mode": "repeat", "tool": "sequence", "cmd": "[repeat] hold ArrowRight 400", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 15.4, "mode": "act", "tool": "sequence", "cmd": "[act] hold a+Mouse 300 400 300", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 15.8, "mode": "act", "tool": "press_key", "cmd": "[act] tap Digit1", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 16.2, "mode": "act", "tool": "sequence", "cmd": "[act] hold a+Mouse 300 400 300", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 16.6, "mode": "act", "tool": "sequence", "cmd": "[act] hold a+Mouse 300 400 300", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 17.0, "mode": "act", "tool": "press_key", "cmd": "[act] tap Digit1", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 17.6, "mode": "act", "tool": "sequence", "cmd": "[act] hold a+Mouse 300 400 300", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 18.0, "mode": "act", "tool": "click", "cmd": "[act] click 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 18.4, "mode": "act", "tool": "sequence", "cmd": "[act] hold ArrowRight 400", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 18.8, "mode": "act", "tool": "sequence", "cmd": "[act] hold ArrowUp", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 19.6, "mode": "act", "tool": "press_key", "cmd": "[act] tap Digit1", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 20.0, "mode": "act", "tool": "sequence", "cmd": "[act] hold a+Mouse 300 400 300", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 20.4, "mode": "act", "tool": "press_key", "cmd": "[act] tap Enter", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 20.8, "mode": "repeat", "tool": "sequence", "cmd": "[repeat] hold a+Mouse 300 400 300", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 21.2, "mode": "repeat", "tool": "press_key", "cmd": "[repeat] tap Enter", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 21.6, "mode": "act", "tool": "sequence", "cmd": "[act] hold ArrowUp", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 22.0, "mode": "act", "tool": "sequence", "cmd": "[act] hold a+Mouse 300 400 300", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 22.4, "mode": "act", "tool": "sequence", "cmd": "[act] clicks 480 520 5", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 22.8, "mode": "repeat", "tool": "sequence", "cmd": "[repeat] hold a+Mouse 300 400 300", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 23.2, "mode": "repeat", "tool": "sequence", "cmd": "[repeat] clicks 480 520 5", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 23.6, "mode": "act", "tool": "sequence", "cmd": "[act] hold d 300; tap w", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 24.0, "mode": "act", "tool": "sequence", "cmd": "[act] hold a+Mouse 300 400 300", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 24.4, "mode": "act", "tool": "press_key", "cmd": "[act] tap Enter", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 25.0, "mode": "act", "tool": "sequence", "cmd": "[act] hold d 300; tap w", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 25.6, "mode": "repeat", "tool": "press_key", "cmd": "[repeat] tap Enter", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 26.0, "mode": "act", "tool": "press_key", "cmd": "[act] tap Enter", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 26.4, "mode": "act", "tool": "press_key", "cmd": "[act] tap Digit1", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 26.8, "mode": "repeat", "tool": "press_key", "cmd": "[repeat] tap Enter", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 27.2, "mode": "act", "tool": "click", "cmd": "[act] click 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 27.6, "mode": "act", "tool": "sequence", "cmd": "[act] hold ArrowRight 400", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 28.0, "mode": "act", "tool": "press_key", "cmd": "[act] tap Enter", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 28.4, "mode": "repeat", "tool": "sequence", "cmd": "[repeat] hold ArrowRight 400", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 28.8, "mode": "act", "tool": "sequence", "cmd": "[act] clicks 480 520 5", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 29.2, "mode": "act", "tool": "sequence", "cmd": "[act] clicks 480 520 5", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 29.6, "mode": "repeat", "tool": "sequence", "cmd": "[repeat] clicks 480 520 5", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 0.2, "mode": "", "tool": "skip", "cmd": "none", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 0.4, "mode": "", "tool": "sequence", "cmd": "tap Space", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 0.6, "mode": "", "tool": "skip", "cmd": "tap Space", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 0.8, "mode": "", "tool": "sequence", "cmd": "tap r", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 1.0, "mode": "", "tool": "skip", "cmd": "tap r", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 1.2, "mode": "act", "tool": "sequence", "cmd": "[act] hold a+Mouse 300 400 300", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 1.8, "mode": "act", "tool": "skip", "cmd": "[act] skip", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 2.4, "mode": "act", "tool": "sequence", "cmd": "[act] hold ArrowUp", "ctl_on": false, "turn_hold": false, "ctl_events": ["reject 2.4s: AttributeError: 'NoneType' object has no attribute 'x'\ndef control(s):\n    p = s.me()\n    return 'hold Mouse ' + p.x"]}
+{"t": 3.0, "mode": "act", "tool": "sequence", "cmd": "[act] move 700 300 200", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 3.6, "mode": "act", "tool": "sequence", "cmd": "[act] hold a+Mouse 300 400 300", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 4.2, "mode": "act", "tool": "sequence", "cmd": "[act] hold ArrowUp", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 4.8, "mode": "act", "tool": "sequence", "cmd": "[act] clicks 480 520 5", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 5.4, "mode": "act", "tool": "click", "cmd": "[act] click 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 6.0, "mode": "act", "tool": "press_key", "cmd": "[act] tap Space", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 6.6, "mode": "act", "tool": "sequence", "cmd": "[act] hold a+Mouse 300 400 300", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 7.2, "mode": "act", "tool": "skip", "cmd": "[act] skip", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 8.0, "mode": "act", "tool": "skip", "cmd": "[act] skip", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 8.6, "mode": "act", "tool": "skip", "cmd": "[act] skip", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 9.2, "mode": "act", "tool": "press_key", "cmd": "[act] tap Digit1", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 9.8, "mode": "act", "tool": "press_key", "cmd": "[act] tap Space", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 10.4, "mode": "act", "tool": "press_key", "cmd": "[act] tap Digit1", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 11.0, "mode": "act", "tool": "sequence", "cmd": "[act] hold ArrowRight 400", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 11.6, "mode": "act", "tool": "skip", "cmd": "[act] skip", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 12.2, "mode": "act", "tool": "skip", "cmd": "[act] skip", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 12.8, "mode": "act", "tool": "skip", "cmd": "[act] skip", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 13.4, "mode": "act", "tool": "press_key", "cmd": "[act] tap Space", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 14.4, "mode": "act", "tool": "press_key", "cmd": "[act] tap Space", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 15.0, "mode": "act", "tool": "sequence", "cmd": "[act] hold ArrowRight 400", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 15.6, "mode": "act", "tool": "sequence", "cmd": "[act] hold Mouse 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 16.2, "mode": "act", "tool": "skip", "cmd": "[act] skip", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 16.8, "mode": "act", "tool": "press_key", "cmd": "[act] tap Digit1", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 17.4, "mode": "act", "tool": "skip", "cmd": "[act] skip", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 18.0, "mode": "act", "tool": "click", "cmd": "[act] click 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 18.6, "mode": "act", "tool": "press_key", "cmd": "[act] tap Space", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 19.2, "mode": "act", "tool": "skip", "cmd": "[act] skip", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 19.8, "mode": "act", "tool": "press_key", "cmd": "[act] tap Digit1", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 20.6, "mode": "act", "tool": "sequence", "cmd": "[act] hold Mouse 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 21.2, "mode": "act", "tool": "sequence", "cmd": "[act] wait 100", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 21.8, "mode": "unstick", "tool": "click", "cmd": "[unstick] click 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 22.2, "mode": "act", "tool": "sequence", "cmd": "[act] clicks 480 520 5", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 22.8, "mode": "unstick", "tool": "press_key", "cmd": "[unstick] tap Enter", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 23.2, "mode": "act", "tool": "skip", "cmd": "[act] skip", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 23.8, "mode": "unstick", "tool": "press_key", "cmd": "[unstick] tap Space", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 24.2, "mode": "act", "tool": "sequence", "cmd": "[act] hold a+Mouse 300 400 300", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 24.8, "mode": "unstick", "tool": "click", "cmd": "[unstick] click 500 620", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 25.2, "mode": "act", "tool": "sequence", "cmd": "[act] clicks 480 520 5", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 25.8, "mode": "unstick", "tool": "click", "cmd": "[unstick] click 500 760", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 26.4, "mode": "act", "tool": "sequence", "cmd": "[act] hold a+Mouse 300 400 300", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 27.0, "mode": "unstick", "tool": "sequence", "cmd": "[unstick] tap ArrowDown; tap Enter", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 27.4, "mode": "act", "tool": "sequence", "cmd": "[act] hold a+Mouse 300 400 300", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 28.0, "mode": "unstick", "tool": "click", "cmd": "[unstick] click 500 380", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 28.4, "mode": "act", "tool": "sequence", "cmd": "[act] hold ArrowRight 400", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 29.0, "mode": "unstick", "tool": "sequence", "cmd": "[unstick] hold ArrowRight 600; tap ArrowUp", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 29.4, "mode": "commit", "tool": "skip", "cmd": "[unstick] hold ArrowRight 600; tap ArrowUp", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 29.8, "mode": "act", "tool": "sequence", "cmd": "[act] move 700 300 200", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 0.2, "mode": "", "tool": "skip", "cmd": "none", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 0.4, "mode": "", "tool": "sequence", "cmd": "click 50%,20%", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 0.6, "mode": "", "tool": "skip", "cmd": "click 50%,20%", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 0.8, "mode": "", "tool": "sequence", "cmd": "click 50%,26%", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 1.0, "mode": "", "tool": "skip", "cmd": "click 50%,26%", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 1.2, "mode": "", "tool": "sequence", "cmd": "click 50%,32%", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 1.4, "mode": "", "tool": "skip", "cmd": "click 50%,32%", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 1.6, "mode": "", "tool": "sequence", "cmd": "click 50%,38%", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 1.8, "mode": "act", "tool": "press_key", "cmd": "[act] tap Enter", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 2.4, "mode": "act", "tool": "sequence", "cmd": "[act] hold Mouse 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 3.0, "mode": "act", "tool": "sequence", "cmd": "[act] hold Mouse 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 3.6, "mode": "act", "tool": "sequence", "cmd": "[act] hold d 300; tap w", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 4.2, "mode": "act", "tool": "sequence", "cmd": "[act] hold a+Mouse 300 400 300", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 4.8, "mode": "act", "tool": "sequence", "cmd": "[act] clicks 480 520 5", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 5.4, "mode": "unstick", "tool": "click", "cmd": "[unstick] click 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 5.8, "mode": "act", "tool": "sequence", "cmd": "[act] wait 100", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 6.4, "mode": "unstick", "tool": "press_key", "cmd": "[unstick] tap Enter", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 6.8, "mode": "act", "tool": "press_key", "cmd": "[act] tap Enter", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 7.2, "mode": "unstick", "tool": "press_key", "cmd": "[unstick] tap Space", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 7.6, "mode": "act", "tool": "sequence", "cmd": "[act] hold d 300; tap w", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 8.2, "mode": "unstick", "tool": "click", "cmd": "[unstick] click 500 620", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 8.6, "mode": "act", "tool": "skip", "cmd": "[act] skip", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 9.0, "mode": "unstick", "tool": "click", "cmd": "[unstick] click 500 760", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 9.4, "mode": "act", "tool": "sequence", "cmd": "[act] hold d 300; tap w", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 10.0, "mode": "unstick", "tool": "sequence", "cmd": "[unstick] tap ArrowDown; tap Enter", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 10.4, "mode": "act", "tool": "click", "cmd": "[act] click 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 11.0, "mode": "act", "tool": "sequence", "cmd": "[act] hold Mouse 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 11.6, "mode": "act", "tool": "click", "cmd": "[act] click 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 12.2, "mode": "act", "tool": "sequence", "cmd": "[act] hold d 300; tap w", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 12.6, "mode": "act", "tool": "click", "cmd": "[act] click 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 13.2, "mode": "act", "tool": "skip", "cmd": "[act] skip", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 13.8, "mode": "act", "tool": "press_key", "cmd": "[act] tap Digit1", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 14.4, "mode": "unstick", "tool": "click", "cmd": "[unstick] click 500 380", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 15.0, "mode": "act", "tool": "press_key", "cmd": "[act] tap Enter", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 15.6, "mode": "unstick", "tool": "sequence", "cmd": "[unstick] hold ArrowRight 600; tap ArrowUp", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 16.0, "mode": "commit", "tool": "skip", "cmd": "[unstick] hold ArrowRight 600; tap ArrowUp", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 16.4, "mode": "act", "tool": "skip", "cmd": "[act] skip", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 17.0, "mode": "act", "tool": "sequence", "cmd": "[act] hold Mouse 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 17.6, "mode": "act", "tool": "sequence", "cmd": "[act] clicks 480 520 5", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 18.2, "mode": "act", "tool": "sequence", "cmd": "[act] hold a+Mouse 300 400 300", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 18.8, "mode": "act", "tool": "skip", "cmd": "[act] skip", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 19.4, "mode": "act", "tool": "sequence", "cmd": "[act] wait 100", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 20.0, "mode": "act", "tool": "sequence", "cmd": "[act] hold ArrowUp", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 20.6, "mode": "unstick", "tool": "click", "cmd": "[unstick] click 500 880", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 21.2, "mode": "act", "tool": "sequence", "cmd": "[act] hold Mouse 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 21.8, "mode": "act", "tool": "sequence", "cmd": "[act] hold ArrowUp", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 22.4, "mode": "act", "tool": "sequence", "cmd": "[act] clicks 480 520 5", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 22.8, "mode": "act", "tool": "sequence", "cmd": "[act] hold d 300; tap w", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 23.4, "mode": "act", "tool": "sequence", "cmd": "[act] hold ArrowRight 400", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 23.8, "mode": "act", "tool": "press_key", "cmd": "[act] tap Digit1", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 24.2, "mode": "act", "tool": "sequence", "cmd": "[act] clicks 480 520 5", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 24.6, "mode": "act", "tool": "sequence", "cmd": "[act] hold ArrowRight 400", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 25.0, "mode": "act", "tool": "sequence", "cmd": "[act] wait 100", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 25.4, "mode": "act", "tool": "sequence", "cmd": "[act] hold ArrowRight 400", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 26.0, "mode": "act", "tool": "press_key", "cmd": "[act] tap Enter", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 26.4, "mode": "act", "tool": "sequence", "cmd": "[act] hold a+Mouse 300 400 300", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 26.8, "mode": "act", "tool": "press_key", "cmd": "[act] tap Enter", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 27.4, "mode": "act", "tool": "skip", "cmd": "[act] skip", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 28.0, "mode": "act", "tool": "sequence", "cmd": "[act] wait 100", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 28.4, "mode": "unstick", "tool": "click", "cmd": "[unstick] click 320 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 28.6, "mode": "act", "tool": "sequence", "cmd": "[act] wait 100", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 29.0, "mode": "unstick", "tool": "click", "cmd": "[unstick] click 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 29.4, "mode": "act", "tool": "sequence", "cmd": "[act] wait 100", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 29.8, "mode": "unstick", "tool": "press_key", "cmd": "[unstick] tap Enter", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 0.2, "mode": "", "tool": "skip", "cmd": "none", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 0.4, "mode": "", "tool": "sequence", "cmd": "tap Space", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 0.6, "mode": "", "tool": "skip", "cmd": "tap Space", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 0.8, "mode": "act", "tool": "sequence", "cmd": "[act] hold a+Mouse 300 400 300", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 1.2, "mode": "act", "tool": "press_key", "cmd": "[act] tap Enter", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 1.6, "mode": "act", "tool": "sequence", "cmd": "[act] clicks 480 520 5", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 2.0, "mode": "act", "tool": "sequence", "cmd": "[act] clicks 480 520 5", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 2.4, "mode": "act", "tool": "sequence", "cmd": "[act] hold ArrowRight 400", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 2.8, "mode": "act", "tool": "sequence", "cmd": "[act] hold d 300; tap w", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 3.2, "mode": "act", "tool": "sequence", "cmd": "[act] hold ArrowRight 400", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 3.6, "mode": "act", "tool": "sequence", "cmd": "[act] hold ArrowUp", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 4.0, "mode": "act", "tool": "sequence", "cmd": "[act] hold Mouse 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 4.4, "mode": "act", "tool": "sequence", "cmd": "[act] hold a+Mouse 300 400 300", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 4.8, "mode": "act", "tool": "sequence", "cmd": "[act] hold d 300; tap w", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 5.2, "mode": "act", "tool": "skip", "cmd": "[act] hold d 300; tap w", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 5.4, "mode": "act", "tool": "sequence", "cmd": "tap Space", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 5.6, "mode": "act", "tool": "skip", "cmd": "tap Space", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 5.8, "mode": "repeat", "tool": "sequence", "cmd": "[repeat] hold a+Mouse 300 400 300", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 6.2, "mode": "act", "tool": "sequence", "cmd": "[act] hold Mouse 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 6.6, "mode": "act", "tool": "click", "cmd": "[act] click 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 7.0, "mode": "act", "tool": "sequence", "cmd": "[act] wait 100", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 7.4, "mode": "act", "tool": "sequence", "cmd": "[act] hold ArrowRight 400", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 7.8, "mode": "act", "tool": "sequence", "cmd": "[act] move 700 300 200", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 8.2, "mode": "act", "tool": "sequence", "cmd": "[act] hold Mouse 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 8.6, "mode": "act", "tool": "click", "cmd": "[act] click 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 9.0, "mode": "act", "tool": "sequence", "cmd": "[act] hold d 300; tap w", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 9.4, "mode": "act", "tool": "press_key", "cmd": "[act] tap Digit1", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 9.8, "mode": "act", "tool": "sequence", "cmd": "[act] hold Mouse 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 10.2, "mode": "act", "tool": "skip", "cmd": "[act] hold Mouse 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 10.4, "mode": "act", "tool": "sequence", "cmd": "tap Space", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 10.6, "mode": "act", "tool": "skip", "cmd": "tap Space", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 10.8, "mode": "act", "tool": "sequence", "cmd": "[act] move 700 300 200", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 11.2, "mode": "repeat", "tool": "press_key", "cmd": "[repeat] tap Digit1", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 11.6, "mode": "act", "tool": "press_key", "cmd": "[act] tap Digit1", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 12.0, "mode": "act", "tool": "sequence", "cmd": "[act] hold ArrowRight 400", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 12.4, "mode": "act", "tool": "sequence", "cmd": "[act] hold ArrowRight 400", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 12.8, "mode": "act", "tool": "click", "cmd": "[act] click 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 13.2, "mode": "act", "tool": "sequence", "cmd": "[act] move 700 300 200", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 13.6, "mode": "act", "tool": "sequence", "cmd": "[act] wait 100", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 14.0, "mode": "act", "tool": "press_key", "cmd": "[act] tap Digit1", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 14.4, "mode": "act", "tool": "click", "cmd": "[act] click 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 14.8, "mode": "act", "tool": "sequence", "cmd": "[act] hold a+Mouse 300 400 300", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 15.2, "mode": "act", "tool": "skip", "cmd": "[act] hold a+Mouse 300 400 300", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 15.4, "mode": "act", "tool": "sequence", "cmd": "tap Space", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 15.6, "mode": "act", "tool": "skip", "cmd": "tap Space", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 15.8, "mode": "act", "tool": "press_key", "cmd": "[act] tap Enter", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 16.2, "mode": "act", "tool": "sequence", "cmd": "[act] hold Mouse 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 16.6, "mode": "repeat", "tool": "click", "cmd": "[repeat] click 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 17.0, "mode": "act", "tool": "skip", "cmd": "[act] skip", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 17.4, "mode": "act", "tool": "press_key", "cmd": "[act] tap Enter", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 17.8, "mode": "act", "tool": "sequence", "cmd": "[act] wait 100", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 18.2, "mode": "unstick", "tool": "click", "cmd": "[unstick] click 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 18.4, "mode": "act", "tool": "skip", "cmd": "[act] skip", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 18.8, "mode": "unstick", "tool": "press_key", "cmd": "[unstick] tap Enter", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 19.0, "mode": "act", "tool": "press_key", "cmd": "[act] tap Enter", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 19.4, "mode": "unstick", "tool": "press_key", "cmd": "[unstick] tap Space", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 19.6, "mode": "act", "tool": "sequence", "cmd": "[act] hold Mouse 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 20.0, "mode": "unstick", "tool": "click", "cmd": "[unstick] click 500 620", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 20.2, "mode": "act", "tool": "sequence", "cmd": "[act] hold ArrowRight 400", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 20.6, "mode": "commit", "tool": "skip", "cmd": "[act] hold ArrowRight 400", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 20.8, "mode": "act", "tool": "click", "cmd": "[act] click 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 21.2, "mode": "act", "tool": "press_key", "cmd": "[act] tap Enter", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 21.6, "mode": "act", "tool": "sequence", "cmd": "[act] move 700 300 200", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 22.0, "mode": "act", "tool": "sequence", "cmd": "tap Space", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 22.2, "mode": "act", "tool": "skip", "cmd": "tap Space", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 22.4, "mode": "act", "tool": "click", "cmd": "[act] click 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 22.8, "mode": "act", "tool": "sequence", "cmd": "[act] wait 100", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 23.2, "mode": "act", "tool": "click", "cmd": "[act] click 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 23.6, "mode": "act", "tool": "sequence", "cmd": "[act] hold Mouse 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 24.0, "mode": "act", "tool": "press_key", "cmd": "[act] tap Space", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 24.4, "mode": "act", "tool": "sequence", "cmd": "[act] hold ArrowRight 400", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 24.8, "mode": "unstick", "tool": "click", "cmd": "[unstick] click 500 760", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 25.0, "mode": "act", "tool": "press_key", "cmd": "[act] tap Enter", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 25.4, "mode": "act", "tool": "sequence", "cmd": "tap Space", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 25.6, "mode": "act", "tool": "skip", "cmd": "tap Space", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 25.8, "mode": "act", "tool": "sequence", "cmd": "[act] hold d 300; tap w", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 26.2, "mode": "act", "tool": "sequence", "cmd": "[act] hold ArrowRight 400", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 26.6, "mode": "repeat", "tool": "sequence", "cmd": "[repeat] hold ArrowRight 400", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 27.0, "mode": "repeat", "tool": "sequence", "cmd": "[repeat] hold ArrowRight 400", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 27.4, "mode": "act", "tool": "press_key", "cmd": "[act] tap Space", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 27.8, "mode": "repeat", "tool": "sequence", "cmd": "[repeat] hold ArrowRight 400", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 28.2, "mode": "repeat", "tool": "sequence", "cmd": "[repeat] hold ArrowRight 400", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 28.6, "mode": "act", "tool": "click", "cmd": "[act] click 500 500", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 29.0, "mode": "act", "tool": "sequence", "cmd": "[act] hold a+Mouse 300 400 300", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 29.4, "mode": "act", "tool": "skip", "cmd": "[act] hold a+Mouse 300 400 300", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 29.6, "mode": "act", "tool": "sequence", "cmd": "tap Space", "ctl_on": false, "turn_hold": false, "ctl_events": []}
+{"t": 29.8, "mode": "act", "tool": "skip", "cmd": "tap Space", "ctl_on": false, "turn_hold": false, "ctl_events": []}

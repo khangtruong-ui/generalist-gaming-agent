@@ -1,0 +1,35 @@
+{
+ "commit": null,
+ "uncommitted": null,
+ "games_json": "827e7180e5d774f6",
+ "games": [
+  "asteroid_capitalist",
+  "blarglike",
+  "cavebots",
+  "off_line"
+ ],
+ "agent": "/root/generalist-gaming-agent/results/local_eval/batch_b_mock/sub_006/agent.py",
+ "agent_file": "b8b20bbb4bea3f83",
+ "seeds": "GGA_SEED",
+ "minutes": 0.5,
+ "env": {},
+ "env_not_recorded": [
+  "GGA_ROOT",
+  "GGA_SEED"
+ ],
+ "host": "e7356ff122f2",
+ "cpus": 4,
+ "load_start": [
+  0.1025390625,
+  0.134765625,
+  0.09521484375
+ ],
+ "started": "2026-12-16T00:29:48+0000",
+ "finished": "2026-12-16T00:35:46+0000",
+ "load_end": [
+  3.0498046875,
+  2.7939453125,
+  1.37451171875
+ ],
+ "failed": []
+}

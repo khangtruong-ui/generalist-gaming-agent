@@ -1,0 +1,51 @@
+{
+ "game": "cavebots",
+ "agent": "/root/generalist-gaming-agent/results/local_eval/batch_b_mock/sub_007/agent.py",
+ "minutes": 0.5,
+ "steps": 67,
+ "status": "ok",
+ "score": null,
+ "raw_best": null,
+ "elapsed_s": 30.0,
+ "video": "/root/generalist-gaming-agent/results/local_eval/batch_b_mock/sub_007/run/cavebots/video/page@da27ad222b81aa87b604054bdd30bb85.webm",
+ "video_start_s": -24.09,
+ "reading": null,
+ "cadence_stats": {
+  "replies": 67,
+  "refused": 0,
+  "skipped": 18,
+  "replaced": 13,
+  "dropped": 0,
+  "relaunches": 0,
+  "reloads": 0,
+  "behind": 41,
+  "lag": {
+   "1": 11,
+   "3": 20,
+   "2": 33,
+   "4": 3
+  }
+ },
+ "render_stats": {
+  "load_s": 25.3,
+  "episode_wall_s": 75.9,
+  "game_s": 30.0,
+  "speed": 0.395,
+  "wall_s": 270.0,
+  "wall_capped_s": null,
+  "input_timeouts": 0,
+  "state_s": {},
+  "observer_failures": null,
+  "reader_lost": null,
+  "hangs": 0,
+  "relaunch_reasons": [],
+  "best_by_minute": [],
+  "headless": false,
+  "browser": "148.0.7778.96",
+  "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4)",
+  "webgl": "enabled",
+  "cpus": 4,
+  "load_1m": 4.9,
+  "cpu_max": "400000 100000"
+ }
+}
