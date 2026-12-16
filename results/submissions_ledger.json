@@ -817,6 +817,129 @@
         "slug": "khangtruong1108/gga-sub-006",
         "version": 1,
         "commit_run": "COMPLETE, submission.parquet written"
+      },
+      "kernel_eval": {
+        "kind": "REAL Qwen3.8-Flash-Next W4A16 + MTP drafter on SGLang, RTX PRO 6000 Blackwell kernel session (no game scores: the public kit has no score readers)",
+        "run_dir": "results/kernel_eval/sub_006",
+        "minutes_per_game": 10.0,
+        "games": [
+          "asteroid_capitalist",
+          "blarglike",
+          "cavebots",
+          "off_line"
+        ],
+        "startup_s": 511.1,
+        "vram_peak_mib": 93443.0,
+        "gpu_util_mean_pct": 65.7,
+        "gpu_util_p95_pct": 99.0,
+        "games_ok": 4,
+        "per_game": {
+          "asteroid_capitalist": {
+            "turns": 2335,
+            "thought_s": {
+              "median": 0.0546,
+              "p95": 0.4276,
+              "max": 6.2274
+            },
+            "wall_latency_s": {
+              "median": 0.055,
+              "p95": 0.428,
+              "max": 6.227
+            },
+            "refused": 0,
+            "stuck_frac": 0.0,
+            "skip_wait_frac": 0.107,
+            "modes": {
+              "opening": 17,
+              "act": 249,
+              "commit": 94,
+              "ctl": 1972,
+              "unstick": 3
+            },
+            "coach_replies": 75,
+            "speed": 1.0
+          },
+          "blarglike": {
+            "turns": 2026,
+            "thought_s": {
+              "median": 0.0635,
+              "p95": 0.5023,
+              "max": 4.8077
+            },
+            "wall_latency_s": {
+              "median": 0.063,
+              "p95": 0.502,
+              "max": 4.808
+            },
+            "refused": 0,
+            "stuck_frac": 0.498,
+            "skip_wait_frac": 0.794,
+            "modes": {
+              "opening": 5,
+              "act": 359,
+              "commit": 397,
+              "repeat": 7,
+              "unstick": 60,
+              "turn": 15,
+              "turn-wait": 1183
+            },
+            "coach_replies": 33,
+            "speed": 0.997
+          },
+          "cavebots": {
+            "turns": 1164,
+            "thought_s": {
+              "median": 0.3669,
+              "p95": 0.5917,
+              "max": 4.5677
+            },
+            "wall_latency_s": {
+              "median": 0.367,
+              "p95": 0.592,
+              "max": 4.568
+            },
+            "refused": 0,
+            "stuck_frac": 0.047,
+            "skip_wait_frac": 0.265,
+            "modes": {
+              "opening": 17,
+              "act": 800,
+              "unstick": 48,
+              "commit": 272,
+              "turn": 1,
+              "turn-wait": 25,
+              "repeat": 1
+            },
+            "coach_replies": 34,
+            "speed": 1.0
+          },
+          "off_line": {
+            "turns": 1698,
+            "thought_s": {
+              "median": 0.2213,
+              "p95": 0.3653,
+              "max": 4.1032
+            },
+            "wall_latency_s": {
+              "median": 0.221,
+              "p95": 0.365,
+              "max": 4.103
+            },
+            "refused": 0,
+            "stuck_frac": 0.105,
+            "skip_wait_frac": 0.259,
+            "modes": {
+              "opening": 150,
+              "act": 925,
+              "repeat": 6,
+              "commit": 116,
+              "ctl": 435,
+              "unstick": 66
+            },
+            "coach_replies": 37,
+            "speed": 1.0
+          }
+        }
       }
     },
     {
@@ -974,11 +1097,137 @@
           "errors": 0
         }
       },
-      "status": "kernel version committed; competition submission not yet entered",
+      "status": "submitted; scored rerun pending (read the public LB with `python3 src/kaggle_ops.py subs`)",
       "kaggle_kernel": {
         "slug": "khangtruong1108/gga-sub-008",
         "version": 1,
         "commit_run": "COMPLETE, submission.parquet written"
+      },
+      "kernel_eval": {
+        "kind": "REAL Qwen3.8-Flash-Next W4A16 + MTP drafter on SGLang, RTX PRO 6000 Blackwell kernel session (no game scores: the public kit has no score readers)",
+        "run_dir": "results/kernel_eval/sub_008",
+        "minutes_per_game": 10.0,
+        "games": [
+          "asteroid_capitalist",
+          "blarglike",
+          "cavebots",
+          "off_line"
+        ],
+        "startup_s": 733.1,
+        "vram_peak_mib": 93323.0,
+        "gpu_util_mean_pct": 58.7,
+        "gpu_util_p95_pct": 97.0,
+        "games_ok": 4,
+        "per_game": {
+          "asteroid_capitalist": {
+            "turns": 2085,
+            "thought_s": {
+              "median": 0.0524,
+              "p95": 0.4499,
+              "max": 6.2628
+            },
+            "wall_latency_s": {
+              "median": 0.052,
+              "p95": 0.45,
+              "max": 6.263
+            },
+            "refused": 0,
+            "stuck_frac": 0.0,
+            "skip_wait_frac": 0.194,
+            "modes": {
+              "opening": 17,
+              "act": 397,
+              "commit": 182,
+              "ctl": 1489
+            },
+            "coach_replies": 54,
+            "speed": 1.0
+          },
+          "blarglike": {
+            "turns": 2360,
+            "thought_s": {
+              "median": 0.0632,
+              "p95": 0.4073,
+              "max": 2.1135
+            },
+            "wall_latency_s": {
+              "median": 0.063,
+              "p95": 0.407,
+              "max": 2.114
+            },
+            "refused": 0,
+            "stuck_frac": 0.574,
+            "skip_wait_frac": 0.858,
+            "modes": {
+              "opening": 5,
+              "act": 272,
+              "commit": 109,
+              "repeat": 1,
+              "unstick": 44,
+              "turn": 38,
+              "turn-wait": 1890,
+              "turn-abort": 1
+            },
+            "coach_replies": 52,
+            "speed": 0.997
+          },
+          "cavebots": {
+            "turns": 1061,
+            "thought_s": {
+              "median": 0.3986,
+              "p95": 0.5841,
+              "max": 2.8185
+            },
+            "wall_latency_s": {
+              "median": 0.399,
+              "p95": 0.584,
+              "max": 2.819
+            },
+            "refused": 0,
+            "stuck_frac": 0.03,
+            "skip_wait_frac": 0.178,
+            "modes": {
+              "opening": 8,
+              "act": 866,
+              "commit": 179,
+              "unstick": 8
+            },
+            "coach_replies": 35,
+            "speed": 1.0
+          },
+          "off_line": {
+            "turns": 2664,
+            "thought_s": {
+              "median": 0.0318,
+              "p95": 0.2693,
+              "max": 2.7679
+            },
+            "wall_latency_s": {
+              "median": 0.032,
+              "p95": 0.269,
+              "max": 2.768
+            },
+            "refused": 0,
+            "stuck_frac": 0.036,
+            "skip_wait_frac": 0.103,
+            "modes": {
+              "opening": 19,
+              "act": 301,
+              "ctl": 2238,
+              "commit": 98,
+              "unstick": 7,
+              "repeat": 1
+            },
+            "coach_replies": 70,
+            "speed": 1.0
+          }
+        }
+      },
+      "kaggle_submission": {
+        "kernel": "gga-sub-008",
+        "version": 1,
+        "message": "sub_008 scene-guard: leave credits/settings pages, stop controllers there",
+        "submitted_at_utc": "2026-12-16 04:46:53"
       }
     },
     {
@@ -1139,11 +1388,136 @@
           "errors": 0
         }
       },
-      "status": "kernel version committed; competition submission not yet entered",
+      "status": "submitted; scored rerun pending (read the public LB with `python3 src/kaggle_ops.py subs`)",
       "kaggle_kernel": {
         "slug": "khangtruong1108/gga-sub-010",
         "version": 1,
         "commit_run": "COMPLETE, submission.parquet written"
+      },
+      "kernel_eval": {
+        "kind": "REAL Qwen3.8-Flash-Next W4A16 + MTP drafter on SGLang, RTX PRO 6000 Blackwell kernel session (no game scores: the public kit has no score readers)",
+        "run_dir": "results/kernel_eval/sub_010",
+        "minutes_per_game": 10.0,
+        "games": [
+          "asteroid_capitalist",
+          "blarglike",
+          "cavebots",
+          "off_line"
+        ],
+        "startup_s": 429.8,
+        "vram_peak_mib": 93325.0,
+        "gpu_util_mean_pct": 63.1,
+        "gpu_util_p95_pct": 98.0,
+        "games_ok": 4,
+        "per_game": {
+          "asteroid_capitalist": {
+            "turns": 2205,
+            "thought_s": {
+              "median": 0.0512,
+              "p95": 0.4267,
+              "max": 6.0674
+            },
+            "wall_latency_s": {
+              "median": 0.051,
+              "p95": 0.427,
+              "max": 6.067
+            },
+            "refused": 0,
+            "stuck_frac": 0.0,
+            "skip_wait_frac": 0.159,
+            "modes": {
+              "opening": 17,
+              "act": 310,
+              "commit": 112,
+              "ctl": 1766
+            },
+            "coach_replies": 57,
+            "speed": 1.0
+          },
+          "blarglike": {
+            "turns": 1856,
+            "thought_s": {
+              "median": 0.0635,
+              "p95": 0.4987,
+              "max": 4.3929
+            },
+            "wall_latency_s": {
+              "median": 0.063,
+              "p95": 0.498,
+              "max": 4.393
+            },
+            "refused": 0,
+            "stuck_frac": 0.503,
+            "skip_wait_frac": 0.732,
+            "modes": {
+              "opening": 5,
+              "act": 439,
+              "repeat": 8,
+              "turn": 15,
+              "turn-wait": 1158,
+              "turn-abort": 1,
+              "commit": 154,
+              "unstick": 76
+            },
+            "coach_replies": 31,
+            "speed": 0.997
+          },
+          "cavebots": {
+            "turns": 1206,
+            "thought_s": {
+              "median": 0.3546,
+              "p95": 0.6015,
+              "max": 2.0251
+            },
+            "wall_latency_s": {
+              "median": 0.355,
+              "p95": 0.601,
+              "max": 2.025
+            },
+            "refused": 0,
+            "stuck_frac": 0.032,
+            "skip_wait_frac": 0.293,
+            "modes": {
+              "opening": 11,
+              "act": 825,
+              "unstick": 28,
+              "commit": 342
+            },
+            "coach_replies": 72,
+            "speed": 1.0
+          },
+          "off_line": {
+            "turns": 2291,
+            "thought_s": {
+              "median": 0.035,
+              "p95": 0.3054,
+              "max": 2.4474
+            },
+            "wall_latency_s": {
+              "median": 0.035,
+              "p95": 0.305,
+              "max": 2.447
+            },
+            "refused": 0,
+            "stuck_frac": 0.01,
+            "skip_wait_frac": 0.451,
+            "modes": {
+              "opening": 48,
+              "act": 606,
+              "ctl": 1570,
+              "commit": 17,
+              "unstick": 50
+            },
+            "coach_replies": 51,
+            "speed": 1.0
+          }
+        }
+      },
+      "kaggle_submission": {
+        "kernel": "gga-sub-010",
+        "version": 1,
+        "message": "sub_010 robustness-bundle: think-phase + scene-guard + turn-batch + stagnation",
+        "submitted_at_utc": "2026-12-16 04:42:46"
       }
     }
   ],
@@ -1158,16 +1532,15 @@
     {
       "version": 2,
       "submitted": "2026-12-15 22:33:41",
-      "public_lb": null,
-      "status": "PENDING (rerun not started after >2 h)",
+      "public_lb": 0.197,
       "notebook": "not recorded (sub_002 likely)"
     },
     {
       "version": 3,
       "submitted": "2026-12-15 22:34:26",
-      "public_lb": null,
-      "status": "PENDING",
-      "notebook": "sub_003 (the live version's code cells are identical to sub_003)"
+      "public_lb": 0.129,
+      "notebook": "sub_003 (the live version's code cells are identical to sub_003: stagnation pivot) - UNVERIFIED mapping",
+      "note": "0.129 vs 0.201/0.197 is -0.07, larger than the +-0.02..0.05 single-read noise: the stagnation pivot may hurt. sub_010 contains it."
     }
   ]
 }

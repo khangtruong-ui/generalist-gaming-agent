@@ -214,7 +214,33 @@ Reports: `results/kernel_eval/report_001_004.md`, raw `results/kernel_eval/sub_0
 ### 10.5 Operating constraints learned (all new)
 
 * **Two GPU sessions at a time, queued ones count.** `kaggle kernels push` answers `Maximum batch GPU session count of 2 reached.` while two GPU sessions are queued or running. `src/kaggle_ops.push_with_retry` waits on that message.
-* **The queue can stall.** The first six sessions of this session (23:21-23:28 UTC) started within seconds. From 00:25 UTC every new session (2 GPU evaluations, a CPU I/O probe, a trivial CPU "hello" kernel, a commit run) stayed `QUEUED` for the whole observation window (>30 min, see the end of this section for the final outcome); the user's competition reruns (v2, v3, submitted 22:33) were still `PENDING` too. No `failureMessage` is exposed. Evaluation kernels that wait in the queue also block the commit runs needed for submissions (they share the 2-session limit), so **do not queue evaluations ahead of submissions**; queue the submission commits first.
+* **The queue can stall.** The first six sessions of this session (23:21-23:28 UTC) started within seconds. From 00:25 UTC every new session (2 GPU evaluations, a CPU I/O probe, a trivial CPU "hello" kernel, a commit run) stayed `QUEUED` for the whole observation window (>30 min); it then drained slowly: the batch-2 commit runs ran 01:09-02:05, the first evaluation started at 02:43 (38 min in the queue), the weight-read probe 05:02 (88 min), later evaluations 40-100 min each. Plan for ~1 h of queueing per GPU session; the user's competition reruns (v2, v3, submitted 22:33) were still `PENDING` too. No `failureMessage` is exposed. Evaluation kernels that wait in the queue also block the commit runs needed for submissions (they share the 2-session limit), so **do not queue evaluations ahead of submissions**; queue the submission commits first.
 * A deleted kernel (`kaggle kernels delete <ref> -y`) frees its session slot immediately.
 * Kernel logs are only available after the run ends (`kaggle kernels logs` printed nothing while RUNNING); fetch with `kaggle kernels output`.
 * Large outputs are fine: a 4-game x 10-min evaluation writes ~22 MB (`eval/`), the run costs ~50 min (7.5-14 min startup + 40 min of games).
+
+### 10.6 Batch-2 real-model evaluations and the I/O probe (RTX PRO 6000, 4 games x 10 min each)
+
+Raw data: `results/kernel_eval/<sub>/eval/` (trace.jsonl, coach.json, gpu.csv, shots/), tables `python3 src/kernel_eval.py summarize ...`, GPU summary
+`results/gpu_telemetry_summary.json`. Quality (game score) is NOT measurable here; these are latency, stability and behaviour numbers.
+
+| run | startup (s) | peak VRAM (MiB of 97887) | GPU util mean / p95 | games ok | turns | refused | coach calls / capped (fallback) | actor step p95 range (s) |
+| :-- | --: | --: | --: | --: | --: | --: | --: | --: |
+| sub_001 control | 447 | 93303 | 63 / 97 | 4/4 | 9436 | 0 | 136 / 39 | 0.27-0.51 |
+| sub_004 two-frame | 782 (model ready ~830 s: 109 'no-model' steps in game 1) | 93383 | 54 / 97 | 4/4 | 8406 | 0 | 195 / 20 | 0.15-0.68 |
+| sub_006 think-phase | 511 | 93443 | 66 / 99 | 4/4 | 7223 | 0 | 174 / 41 | 0.36-0.59 |
+| sub_008 scene-guard | 733 | 93323 | 59 / 97 | 4/4 | 8170 | 0 | 202 / 5 | 0.27-0.58 |
+| sub_010 bundle | 430 | 93325 | 63 / 98 | 4/4 | 7558 | 0 | 196 / 26 | 0.30-0.60 |
+
+(sub_007 and sub_009: see the end of 10.6 if their runs finished in time; otherwise they are unmeasured on the real model.)
+
+What these four runs say, and do not say:
+
+1. **Nothing crashed, nothing was refused**, 0 refused actions in ~33,000 turns; the worst single step was 6.3 s (limit 90 s). VRAM peak 93.3 GB of 97.9 GB in every run, a constant 4.5 GB headroom: the KV cache is sized to fill the card, so VRAM is not a lever.
+2. **Startup is bimodal and is the biggest reliability risk**: 447 / 430 s in two runs, 733 / 782 s in the other two, against a hard limit of 900 s. The slow runs read the weights at about 0.27 GB/s instead of 0.58 GB/s. A cold-cache probe on the same configuration (`results/kernel_eval/io_probe/eval/io_probe.json`, files never read before) measured sustained 220-245 MB/s with the 3 threads the notebooks use, 293-320 MB/s with 8-64 threads (saturated at ~8). So (a) more threads give at most +30% in the slow mode, (b) 185 GB at 0.3 GB/s is ~620 s, i.e. a slow machine plus the 80 s bundle extraction leaves < 3 min of margin and a slower one fails the whole submission. **Proposed, unshipped (needs its own measurement): start the weights pre-read at t=0 (not after the extraction) with 8-16 threads**; expected gain 80 s + up to 25% of the slow-mode read. Not applied to sub_006-010 because it was not measured in an end-to-end startup.
+3. **Coach variance dominates every lever we tested.** sub_008 differs from sub_001 only by a prompt line that never fired in the games (no off-game screen appeared), yet it made 202 coach calls with 5 capped vs 136 and 39 for sub_001; sub_004 (also unchanged coach) 195 / 20. So the first-run 'sub_001: 136 calls' was an unlucky/slow run, and any claim that a batch-2 lever changed coach cost based on one run is invalid. The only real evidence for batch 2 is the public LB (>= 3 reads each).
+4. **scene-guard (008, 010) was never triggered** in 8 game-runs: no coach SCREEN line named a credits/settings page. The cavebots Credits incident of sub_001 did not recur, so the lever is untested on the real model; it is cheap and inert when unused.
+5. **cavebots: sub_001 is the outlier, not the batch-2 levers.** In 4 of the 5 real runs (sub_004, 006, 008, 010) the coach wrote no controller at all in cavebots (0 of 62 / 34 / 35 / 72 coach calls respectively) and decided to "idle" for the survival score (`ACT: wait 1400`), driving the game from the actor at 0.35-0.40 s per step (1060-1290 turns vs 2650 for sub_001, whose coach did write controllers in 27 of 41 calls). Whether idling scores better or worse than a controller is not measurable offline; it shows how unstable the coach's strategy is from run to run.
+5b. **think-phase (006) did not reduce capped coach calls** (41 of 174 = 24%, sub_001 29%, sub_008 2%, sub_010 13%): the spread between identical-coach runs (2-29%) is larger than any lever effect.
+6. **blarglike (turns mode) is still stuck** in 50-57% of turns in sub_008 and sub_010 (sub_001: 35%): `turn-wait` 1158-1890 turns. turn-batch did not fix it (it caps the moves of an ACT; the coach still wastes turns). Next lever: a per-turn "did the screen change" check, not another prompt cap.
+7. **Public LB reads of the user's own notebook** (`khangtruong1108/submission-game`): v1 0.201, v2 0.197, v3 0.129 (mapping to sub_001/002/003 inferred, unverified). v3 is 0.07 below v1/v2: more than the +-0.02..0.05 single-read noise, so the stagnation pivot (sub_003, and part of sub_010) may hurt. sub_010 is the most at risk of the batch.

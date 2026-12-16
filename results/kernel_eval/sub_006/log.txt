@@ -1,0 +1,82 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+[preflight] 7/7 required inputs verified
+rerun=False
+wheelhouse=/kaggle/input/datasets/dfranzen/pennyroyal-v253
+flash=/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1
+draft=/kaggle/input/models/dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1
+common setup done at 3s
+server interpreter: /usr/bin/python3.12 (3, 12, True)
+Precaching: Started...
+Precaching: loaded 211 files (6.70 GB) in 3.33 seconds.
+
+=== extracting prebuilt SGLang + SM120 cache from /kaggle/input/notebooks/ozertuu/gga-sglang-cache-builder/sgl-intel-prebuilt.tar.gz ===
+=== extracted in 93.7s ===
+Matching offline bundle already installed at /tmp/sgl-intel/venv
+$ /tmp/sgl-intel/venv/lib/python3.12/site-packages/nvidia/cu13/bin/nvcc --version
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Wed_Aug_20_01:58:59_PM_PDT_2025
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+Host compiler: g++-13
+$ /tmp/sgl-intel/venv/bin/python -c 'import sglang, torch; print('"'"'sglang'"'"', sglang.__version__, '"'"'| torch'"'"', torch.__version__); assert torch.cuda.is_available(), '"'"'CUDA unavailable'"'"'; print('"'"'GPU:'"'"', torch.cuda.get_device_name(0), '"'"'capability:'"'"', torch.cuda.get_device_capability(0))'
+sglang 0.5.19+gd00d88efc8d6 | torch 2.13.0+cu130
+GPU: NVIDIA RTX PRO 6000 Blackwell Server Edition capability: (12, 0)
+Target: /kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1 | shards: 38 | PLE dtype: checkpoint default (typically BF16)
+Draft source: /kaggle/input/models/dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1
+SGLang draft view: /tmp/sgl-intel/draft-view-746747f37bf36968 (2 linked weight shards)
+
+/tmp/sgl-intel/venv/bin/sglang serve --model-path /kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1 --load-format safetensors --model-loader-extra-config '{"enable_multithread_load":false}' --served-model-name flashnext --host 127.0.0.1 --port 8001 --tensor-parallel-size 1 --dtype bfloat16 --quantization auto-round --kv-cache-dtype fp8_e4m3 --mem-fraction-static 0.94 --context-length 65536 --page-size 64 --max-running-requests 2 --chunked-prefill-size 8192 --max-prefill-tokens 16384 --cuda-graph-max-bs-decode 2 --cuda-graph-bs-decode 1 2 --mamba-ssm-dtype bfloat16 --max-mamba-cache-size 16 --mamba-radix-cache-strategy extra_buffer --mamba-track-interval 64 --mamba-backend flashinfer --linear-attn-decode-backend flashinfer --linear-attn-prefill-backend flashinfer --moe-runner-backend auto --ple-offload-embedding --trust-remote-code --mm-feature-transport cpu --image-processor-backend pil --reasoning-parser qwen3 --tool-call-parser qwen3_coder --default-chat-template-kwargs '{"preserve_thinking":true}' --watchdog-timeout 1800 --schedule-policy lpm --warmups structured_output --enable-cache-report --enable-metrics --enable-request-time-stats-logging --weight-loader-prefetch-checkpoints --weight-loader-drop-cache-after-load --chat-template /kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1/chat_template.jinja --gdn-mtp-cache-mode none --speculative-algorithm NEXTN --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 --speculative-draft-model-path /tmp/sgl-intel/draft-view-746747f37bf36968 --speculative-draft-model-quantization compressed-tensors --speculative-moe-runner-backend auto --speculative-draft-kv-cache-dtype fp8_e4m3 --speculative-accept-threshold-single 1.0 --speculative-accept-threshold-acc 1.0 --speculative-token-map /kaggle/input/datasets/dfranzen/pennyroyal-v253/hot_tokens_64k.pt
+
+Precaching: Started...
+SGLang pid 438 -> /kaggle/working/serve.log (launched at 104s)
+wrote /kaggle/working/o1/o1_perception.py 8104 bytes
+wrote /kaggle/working/o1/o1_actions.py 15306 bytes
+wrote /kaggle/working/o1/o1_pickers.py 7230 bytes
+wrote /kaggle/working/o1/o1_agent.py 14863 bytes
+GPU: [['NVIDIA RTX PRO 6000 Blackwell Server Edition', '97887', '580.178.04']]
+Precaching: loaded 62 files (185.40 GB) in 376.67 seconds.
+
+Flash-Next ready at notebook 509s
+[eval] model ready=True state=ready startup=511.1s (limit 900 s)
+coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}
+coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}
+coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}
+[eval] asteroid_capitalist: turns=2335 thought p50/p95/max={'median': 0.0546, 'p95': 0.4276, 'max': 6.2274} refused=0 stuck=0.0 modes={'opening': 17, 'act': 249, 'commit': 94, 'ctl': 1972, 'unstick': 3} speed=1.0
+coach thinking so far: {'calls': 73, 'fallbacks': 1, 'think_chars': 70704, 'seconds': 385.2612717151642, 'prompt_tokens': 2385440, 'cached_tokens': 1714112, 'trims': 12, 'errors': 0, 'think_in_content': 0}
+agent step latency so far: n=2318 median=0.051s p95=0.424s max=6.225s
+coach thinking so far: {'calls': 74, 'fallbacks': 1, 'think_chars': 70799, 'seconds': 387.54491209983826, 'prompt_tokens': 2433114, 'cached_tokens': 1756928, 'trims': 12, 'errors': 0, 'think_in_content': 0}
+agent step latency so far: n=2318 median=0.051s p95=0.424s max=6.225s
+coach thinking so far: {'calls': 74, 'fallbacks': 1, 'think_chars': 70799, 'seconds': 387.54491209983826, 'prompt_tokens': 2433114, 'cached_tokens': 1756928, 'trims': 12, 'errors': 0, 'think_in_content': 0}
+agent step latency so far: n=2318 median=0.051s p95=0.424s max=6.225s
+[eval] blarglike: turns=2026 thought p50/p95/max={'median': 0.0635, 'p95': 0.5023, 'max': 4.8077} refused=0 stuck=0.498 modes={'opening': 5, 'act': 359, 'commit': 397, 'repeat': 7, 'unstick': 60, 'turn': 15, 'turn-wait': 1183} speed=0.997
+coach thinking so far: {'calls': 108, 'fallbacks': 20, 'think_chars': 255918, 'seconds': 879.8466062545776, 'prompt_tokens': 3463671, 'cached_tokens': 2502976, 'trims': 17, 'errors': 0, 'think_in_content': 0}
+agent step latency so far: n=4339 median=0.055s p95=0.446s max=6.225s
+coach thinking so far: {'calls': 109, 'fallbacks': 21, 'think_chars': 262322, 'seconds': 895.643572807312, 'prompt_tokens': 3503701, 'cached_tokens': 2539072, 'trims': 17, 'errors': 0, 'think_in_content': 0}
+agent step latency so far: n=4339 median=0.055s p95=0.446s max=6.225s
+coach thinking so far: {'calls': 109, 'fallbacks': 21, 'think_chars': 262322, 'seconds': 895.643572807312, 'prompt_tokens': 3503701, 'cached_tokens': 2539072, 'trims': 17, 'errors': 0, 'think_in_content': 0}
+agent step latency so far: n=4339 median=0.055s p95=0.446s max=6.225s
+[eval] cavebots: turns=1164 thought p50/p95/max={'median': 0.3669, 'p95': 0.5917, 'max': 4.5677} refused=0 stuck=0.047 modes={'opening': 17, 'act': 800, 'unstick': 48, 'commit': 272, 'turn': 1, 'turn-wait': 25, 'repeat': 1} speed=1.0
+coach thinking so far: {'calls': 143, 'fallbacks': 31, 'think_chars': 418550, 'seconds': 1467.2748160362244, 'prompt_tokens': 4511306, 'cached_tokens': 3298240, 'trims': 22, 'errors': 0, 'think_in_content': 0}
+agent step latency so far: n=5486 median=0.056s p95=0.502s max=6.225s
+coach thinking so far: {'calls': 144, 'fallbacks': 31, 'think_chars': 418645, 'seconds': 1469.506416797638, 'prompt_tokens': 4547703, 'cached_tokens': 3330880, 'trims': 22, 'errors': 0, 'think_in_content': 0}
+agent step latency so far: n=5486 median=0.056s p95=0.502s max=6.225s
+coach thinking so far: {'calls': 144, 'fallbacks': 31, 'think_chars': 418645, 'seconds': 1469.506416797638, 'prompt_tokens': 4547703, 'cached_tokens': 3330880, 'trims': 22, 'errors': 0, 'think_in_content': 0}
+agent step latency so far: n=5486 median=0.056s p95=0.502s max=6.225s
+[eval] off_line: turns=1698 thought p50/p95/max={'median': 0.2213, 'p95': 0.3653, 'max': 4.1032} refused=0 stuck=0.105 modes={'opening': 150, 'act': 925, 'repeat': 6, 'commit': 116, 'ctl': 435, 'unstick': 66} speed=1.0
+[eval] DONE {"startup_s": 511.1, "vram_peak_mib": 93443.0}
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 326938 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 1445068 bytes to __results__.html

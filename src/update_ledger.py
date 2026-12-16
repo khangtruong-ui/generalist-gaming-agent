@@ -87,7 +87,7 @@ def main() -> None:
         e.setdefault("status", "ready, not yet submitted")
         by_file[f] = e
 
-    for f in ("sub_001.ipynb", "sub_004.ipynb"):
+    for f in sorted(by_file):
         ke = kernel_eval_block(f[:7])
         if ke and f in by_file:
             by_file[f]["kernel_eval"] = ke
@@ -126,8 +126,9 @@ def main() -> None:
     ledger["kaggle_reads"] = [   # public-LB reads of the user's own kernel `khangtruong1108/submission-game` (read-only API, 2026-12-16)
         {"version": 1, "submitted": "2026-12-15 15:29:57", "public_lb": 0.201, "notebook": "not recorded (sub_001 control is the likely content)",
          "note": "the only completed read so far; it is a solver-free notebook, so it is far below the ~0.36-0.39 of solver-using public notebooks"},
-        {"version": 2, "submitted": "2026-12-15 22:33:41", "public_lb": None, "status": "PENDING (rerun not started after >2 h)", "notebook": "not recorded (sub_002 likely)"},
-        {"version": 3, "submitted": "2026-12-15 22:34:26", "public_lb": None, "status": "PENDING", "notebook": "sub_003 (the live version's code cells are identical to sub_003)"}]
+        {"version": 2, "submitted": "2026-12-15 22:33:41", "public_lb": 0.197, "notebook": "not recorded (sub_002 likely)"},
+        {"version": 3, "submitted": "2026-12-15 22:34:26", "public_lb": 0.129, "notebook": "sub_003 (the live version's code cells are identical to sub_003: stagnation pivot) - UNVERIFIED mapping",
+         "note": "0.129 vs 0.201/0.197 is -0.07, larger than the +-0.02..0.05 single-read noise: the stagnation pivot may hurt. sub_010 contains it."}]
     ledger["submissions"] = [by_file[k] for k in sorted(by_file)]
     LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
     print("ledger entries:", [e["file"] for e in ledger["submissions"]])

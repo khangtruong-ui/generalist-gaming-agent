@@ -1,0 +1,25 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+model dir /kaggle/input/models/dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1 files 38 GB 181.196006784
+{"threads": 3, "GB": 19.01, "s": 77.5, "MBps": 245, "next_file": 4}
+{"threads": 8, "GB": 16.09, "s": 52.8, "MBps": 305, "next_file": 7}
+{"threads": 16, "GB": 16.07, "s": 54.8, "MBps": 293, "next_file": 10}
+{"threads": 32, "GB": 16.08, "s": 51.2, "MBps": 314, "next_file": 13}
+{"threads": 64, "GB": 15.94, "s": 50.3, "MBps": 317, "next_file": 17}
+{"threads": 3, "GB": 14.4, "s": 65.9, "MBps": 219, "next_file": 20}
+{"threads": 16, "GB": 14.4, "s": 45.6, "MBps": 315, "next_file": 23}
+{"threads": 32, "GB": 14.4, "s": 45.0, "MBps": 320, "next_file": 26}
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 5338 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 284744 bytes to __results__.html

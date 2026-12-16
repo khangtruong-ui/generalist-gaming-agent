@@ -50,3 +50,7 @@ python3 .agents/skills/kaggle-offline-packaging/scripts/validate_submissions.py 
 - Numeric `metadata.kaggle.dataSources` ids: datasets via `GET /api/v1/datasets/view/<owner>/<slug>` (`id` = datasetId); model versions via `KaggleApi().model_instance_get('<owner>/<model>/<framework>/<variation>').version_id`; kernel versions are only visible in peer notebooks' `metadata.kaggle` (verify, then pin).
 - Pre-flight globs must match the notebook's own lookups (`rglob`), and should require the prebuilt SGLang cache (`sgl-intel-prebuilt.tar*`) because startup without it risks the 15-min limit; do not require files whose layout you cannot verify.
 - Build with `src/build_submissions.py` (single-match `replace_once` patches fail loudly if the base drifts); iterate in a scratch `--submissions-dir`, then build the real indices once.
+
+## Pushing a packaged notebook as a kernel
+
+`src/kaggle_ops.package_kernel` derives `kernel-metadata.json` from `metadata.kaggle` (and needs every `sourceId` in `SOURCE_SLUGS`; an unmapped one raises). Required for the RTX PRO 6000: `competition_sources`, the competition `docker_image` and `machine_shape`. `sub_XXX` -> kernel `gga-sub-XXX` (title "gga sub XXX"). Do not edit a `sub_XXX.ipynb` after its kernel version has been submitted.
