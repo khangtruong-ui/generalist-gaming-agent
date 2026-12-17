@@ -15,12 +15,18 @@ All tooling is in `src/` (`kaggle_ops.py`, `kernel_eval.py`, `kernel_eval_cell.p
 2. **Commit run != scored run.** `kaggle kernels push` = commit run (~40 s, `FULL_COMMIT=False`, no model server, placeholder `submission.parquet`). Score only comes from `kaggle competitions submit -k user/slug -f submission.parquet -v N -m msg` (gateway rerun, hours).
 3. **Limits.** 2 GPU kernel sessions at once (QUEUED ones count; the push answers `Maximum batch GPU session count of 2 reached`); **2 pending submissions per team** (`Your team already has 2 pending submissions` is a 400 whose body the CLI hides: `kaggle_ops._refusal_reason` fetches it); 5 submissions per UTC day.
 4. **Queues are slow and bursty.** Sessions started in seconds at first, later waited 14-45 min in QUEUED (CPU kernels stalled even longer). Never queue evaluations ahead of the commit runs a submission needs; delete a queued kernel (`kaggle kernels delete ref -y`) to free its slot.
-5. **Startup is bimodal (430-510 s vs 730-780 s of the 900 s limit)**; weight reads are storage-bound (~0.3 GB/s cold, saturated at ~8 threads, notebooks use 3). `python3 src/kernel_eval.py io-probe` measures it. Unshipped fix to measure first: start the weights pre-read at t=0 with 8-16 threads.
+5. **Startup is bimodal (424-782 s of the 900 s limit with the original 3-reader pre-read after the bundle extraction).** Do NOT "fix" it by pre-reading the weights from t=0 with 8 readers: measured twice (sub_011) it made the model ready at 2379 s / 2556 s (pre-read 824-968 s, SGLang `load_weight` 2211-2373 s vs ~280 s); the I/O probe's +30% for 8 readers does not transfer to the real load. Any startup change needs two end-to-end kernel evals next to a same-window control (`METHODOLOGY.md` 11.2).
 6. No score readers in the public kit: an in-kernel eval measures startup / latency / refusals / VRAM / behaviour, never game score.
 
 ## Reading results
 A 4x10-min eval costs ~50 min of session plus 40-100 min of queueing. One run is NOT evidence of a lever: coach cost varied 2-29% capped calls and 136-202 calls between runs of identical coach settings. Use evals for crashes, startup, latency, VRAM, behaviour; use >=3 LB reads for quality.
 `kaggle_ops.run_jobs` can lag in noticing COMPLETE; if `kaggle kernels status` says COMPLETE, `kaggle_ops.fetch(slug, dir)` yourself.
+
+## Pitfalls found 2026-12-17
+* `kernel_eval.py run` gives up (`TIMEOUT`, ~6950 s counted from the push) while the kernel may still run: check `kaggle kernels status`, then `kaggle_ops.fetch(slug, dir)` yourself. It also overwrites `results/kernel_eval/<sub>` in place (move old runs first).
+* The eval cell now waits up to ~1 h past the 900 s limit for the model (`ready_at_s` in `startup.json`; `model_ready` stays the 900 s verdict), so a slow startup no longer yields all-`no-model` traces.
+* `kaggle_ops.list_submissions` mis-parsed CLI 2.x output (header `ref,fileName,...`), so `pending_count()` was always 0 before 2026-12-17; fixed + tested. A scored rerun of one submission can stay PENDING >5 h.
+* `commit-submit` pushes + waits + submits one notebook; `pipeline` with `"submit": false` only creates the kernel version; `submit-queue` (needs the version) fires when <2 pending.
 
 ## Workflow
 ```bash
