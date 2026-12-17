@@ -21,11 +21,13 @@ FEATURE_FILES = {
     "two_frame": ("gga-variant-two-frame", "two_frame_mixin.py"),
     "scene_guard": ("gga-variant-scene-guard", "scene_guard_mixin.py"),
     "turn_batch": ("gga-variant-turn-batch", "turn_batch_mixin.py"),
+    "turn_think": ("gga-variant-turn-think", "turn_think_mixin.py"),
 }
 FEATURE_MIXIN = {"stagnation": "StagnationMixin", "two_frame": "TwoFrameMixin",
-                 "scene_guard": "SceneGuardMixin", "turn_batch": "TurnBatchMixin"}
-FEATURE_ORDER = ("genre", "stagnation", "two_frame", "scene_guard", "turn_batch")        # cell order
-MIXIN_ORDER = ("two_frame", "stagnation", "scene_guard", "turn_batch")                    # leftmost = outermost
+                 "scene_guard": "SceneGuardMixin", "turn_batch": "TurnBatchMixin",
+                 "turn_think": "TurnThinkMixin"}
+FEATURE_ORDER = ("genre", "stagnation", "two_frame", "scene_guard", "turn_batch", "turn_think")        # cell order
+MIXIN_ORDER = ("two_frame", "stagnation", "scene_guard", "turn_batch", "turn_think")                    # leftmost = outermost
 
 # Knob features: (cell id, old text, new text) edits to the base cells, each insisting on exactly one match.
 THINK_PHASE_HELPER = (
@@ -51,6 +53,48 @@ KNOBS = {
         ("gga-agent-core", "CTL_PLAN_EVERY_S = 6.0 ", "CTL_PLAN_EVERY_S = 4.0 ", "plan cadence while a controller plays"),
     ],
 }
+
+# ---- batch 3 knobs -------------------------------------------------------------------------------------------------
+FAST_START_OLD = (
+    '    precache(str(WHEELHOUSE_DIR))   # wheels first (the install reads them), weights stream in meanwhile\n'
+    '    FLASH_ARGS, FLASH_ENV = _prepare_flashnext(str(FLASH_MODEL_DIR), str(FLASH_DRAFT_DIR or ""), str(WHEELHOUSE_DIR))\n'
+    '    threading.Thread(target=precache, args=(str(FLASH_MODEL_DIR), str(FLASH_DRAFT_DIR or FLASH_MODEL_DIR)),\n'
+    '                     kwargs={"threads": 3}, daemon=True).start()\n'
+)
+FAST_START_NEW = (
+    '    # [variant fast-start] the weights (185 GB, storage-bound: 0.27-0.58 GB/s on the real boxes) are read from t=0 with 8 readers\n'
+    '    # (saturation in results/kernel_eval/io_probe), not after the ~80 s bundle extraction with 3. Same bytes, earlier start.\n'
+    '    threading.Thread(target=precache, args=(str(FLASH_MODEL_DIR), str(FLASH_DRAFT_DIR or FLASH_MODEL_DIR)),\n'
+    '                     kwargs={"threads": 8}, daemon=True).start()\n'
+    '    precache(str(WHEELHOUSE_DIR))   # wheels (the install reads them) while the weights stream in\n'
+    '    FLASH_ARGS, FLASH_ENV = _prepare_flashnext(str(FLASH_MODEL_DIR), str(FLASH_DRAFT_DIR or ""), str(WHEELHOUSE_DIR))\n'
+)
+KNOBS["fast_start"] = [("gga-launch", FAST_START_OLD, FAST_START_NEW, "weights pre-read from t=0, 8 readers")]
+
+KNOBS["actor_turns"] = [
+    ("gga-agent-core",
+     "if mode and mode[0].startswith('turn') and ops and (mouse or allow_kb_turn) and not busy:",
+     "if mode and mode[0].startswith('turn') and ops and (mouse or allow_kb_turn) and not busy and not ACTOR_PLAYS_TURNS:",
+     "turns: coach move hold off"),
+    ("gga-agent-core",
+     "TRAIL_HOLD_MS = 1600 ",
+     "# [variant actor-turns] a coach reply MODE: turns no longer freezes the actor: the coach keeps steering through its notes, the actor moves\n"
+     "ACTOR_PLAYS_TURNS = True\n"
+     "TRAIL_HOLD_MS = 1600 ",
+     "turns: flag"),
+]
+
+KNOBS["turn_think"] = [
+    ("gga-backend", "COACH_THINK = 2000   # tokens of coach reasoning per call (0: thinking off)\n",
+     "COACH_THINK = 2000   # tokens of coach reasoning per call (0: thinking off)\n"
+     "# [variant turn-think] the agent sets this for the coach request it is about to send (None = COACH_THINK)\n"
+     "COACH_THINK_NOW = None\n\n\n"
+     "def coach_think_now():\n"
+     "    return COACH_THINK if COACH_THINK_NOW is None else COACH_THINK_NOW\n",
+     "think override helper"),
+    ("gga-backend", "'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'max_tokens': COACH_THINK + int(max_new),",
+     "'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'max_tokens': coach_think_now() + int(max_new),", "converse max_tokens"),
+]
 
 ACTOR_CALL_OLD = "text = MANAGER.generate(SYSTEM_ACT, [img], self._act_prompt(info, el, refused, skey), '',"
 ACTOR_CALL_NEW = (
@@ -219,7 +263,85 @@ VARIANTS_B: List[Variant] = [
     ),
 ]
 
-BATCHES = {"a": VARIANTS, "b": VARIANTS_B}
+
+# ---- batch 3 (sub_011..sub_013): startup safety + the turn-based bottleneck seen in every real-model blarglike trace
+# (`turn-wait` = 429-2407 of ~2000-2650 agent steps: the coach's move is the only input and each reply takes 8-21 s)
+VARIANTS_C: List[Variant] = [
+    Variant(
+        key="fast-start",
+        title="Fast start: weights pre-read from t=0 with 8 readers (otherwise the control)",
+        features=("fast_start",),
+        hypothesis=(
+            "Startup is the biggest reliability risk found on the RTX PRO 6000: 430-510 s on a fast-disk box, 730-780 s on a slow one, "
+            "against a hard 900 s limit (METHODOLOGY section 10.6). The 185 GB weight pre-read begins only after the wheel pre-read and the "
+            "~80 s bundle extraction and uses 3 readers; the I/O probe measured 220-245 MB/s with 3 readers and 293-320 MB/s with 8. "
+            "Starting 8 readers at t=0 reads the same bytes earlier and faster. Gameplay is byte-identical to sub_001, so this notebook is "
+            "also a second control read."
+        ),
+        success_metric=(
+            "In the kernel eval: startup (`startup.json`) at least 60 s below the 430-782 s of the 6 earlier runs on the same kind of box, "
+            "no OOM / page-cache regression; public LB within noise of sub_001 (it must not be worse)."
+        ),
+        risks="Wheel/tarball reads compete with the weight reads for the same disk; a slower extraction could cancel the gain (measured, not assumed).",
+    ),
+    Variant(
+        key="actor-turns",
+        title="Actor turns: the fast actor keeps playing when the coach says MODE: turns",
+        features=("fast_start", "actor_turns"),
+        hypothesis=(
+            "In every real-model blarglike trace the turn hold (coach's ACT is the only input until its next reply, 8-21 s per reply) made "
+            "46-65% of steps `turn-wait` skips and the dungeon stayed on floor 1. With the hold off, the coach still steers through its "
+            "SCREEN / LEARNED / PLAN notes (and may write controllers) while the 0.3-0.4 s actor plays on every step, so a turn-based game gets "
+            "10-30x more moves per minute, each made on a fresh screenshot instead of a blind chain. Generic: acts on the coach's own MODE field."
+        ),
+        success_metric=(
+            "Kernel eval of the turn-based sample game: `turn-wait` steps ~0, stuck fraction below the 35-65% of the earlier runs, deeper progress on the "
+            "HUD in shots/; public LB >= sub_011 over >=3 reads with no extra failed games."
+        ),
+        risks="Mouse-based turn games where one wrong click is costly (the coach can no longer veto a move); the actor reads the board less deeply than the coach.",
+    ),
+    Variant(
+        key="turn-think",
+        title="Turn think: 500-token coach reasoning while the coach plays a turn-based game",
+        features=("fast_start", "turn_think"),
+        hypothesis=(
+            "The opposite way to unblock the same bottleneck as actor-turns: keep the coach as the mover (it reads boards better than the "
+            "actor) but cap its thinking at 500 tokens whenever the turn hold is on, so a move costs ~4-6 s instead of 8-21 s, i.e. 2-4x more "
+            "moves. Real-time games never enter the hold and keep the full 2000 tokens."
+        ),
+        success_metric=(
+            "Kernel eval of the turn-based sample game: `turn-wait` share and coach gap in turns mode down >=2x with fallbacks not exploding; "
+            "public LB >= sub_011 over >=3 reads."
+        ),
+        risks="Shallow thinking on puzzle-style turn games (sokoban-like) where careful lookahead matters; more fallback calls.",
+    ),
+]
+
+
+# ---- batch 4 (sub_014, sub_015): the two turn-mode remedies WITHOUT the startup change.
+# The first real-model evals of sub_011 / sub_012 (fast-start) were ready only at ~2380 s (limit 900 s): weight pre-read 856-968 s with 8 readers
+# (the 3-reader runs took 321-695 s) and SGLang's own load_weight 2210 s. Until a control run says whether that was the Kaggle disk or the
+# change, the turn-mode levers are evaluated on the original startup so that their behaviour is measured with the model up.
+VARIANTS_D: List[Variant] = [
+    Variant(
+        key="actor-turns-solo",
+        title="Actor turns: the fast actor keeps playing when the coach says MODE: turns (original startup)",
+        features=("actor_turns",),
+        hypothesis=VARIANTS_C[1].hypothesis,
+        success_metric=VARIANTS_C[1].success_metric.replace("sub_011", "sub_001"),
+        risks=VARIANTS_C[1].risks,
+    ),
+    Variant(
+        key="turn-think-solo",
+        title="Turn think: 500-token coach reasoning while the coach plays a turn-based game (original startup)",
+        features=("turn_think",),
+        hypothesis=VARIANTS_C[2].hypothesis,
+        success_metric=VARIANTS_C[2].success_metric.replace("sub_011", "sub_001"),
+        risks=VARIANTS_C[2].risks,
+    ),
+]
+
+BATCHES = {"a": VARIANTS, "b": VARIANTS_B, "c": VARIANTS_C, "d": VARIANTS_D}
 
 
 def apply_variant(cells: List[Cell], variant: Variant) -> List[Cell]:

@@ -67,7 +67,14 @@ if chromium.wait():
 _ready = MANAGER.wait_until(SERVE_AT_S)
 STARTUP_S = round(_time.time() - NOTEBOOK_START_TIME, 1)
 print(f'[eval] model ready={_ready} state={MANAGER.state} startup={STARTUP_S}s (limit 900 s)')
-_json.dump(dict(startup_s=STARTUP_S, model_ready=bool(_ready), state=str(MANAGER.state), gpu=GPU_INFO),
+READY_AT_S = STARTUP_S if _ready else None
+# A slow disk can push the model past the 900 s limit; the games must still be played WITH the model to say anything about behaviour.
+# `startup_s` / `model_ready` keep the limit-based verdict; `ready_at_s` is when the server actually answered (waits up to ~1 h more).
+if not _ready:
+    if MANAGER.wait_until(SERVE_AT_S + 3300):
+        READY_AT_S = round(_time.time() - NOTEBOOK_START_TIME, 1)
+    print(f'[eval] model not ready within the limit; late wait ended: ready_at_s={READY_AT_S}')
+_json.dump(dict(startup_s=STARTUP_S, model_ready=bool(_ready), ready_at_s=READY_AT_S, state=str(MANAGER.state), gpu=GPU_INFO),
            open(EVAL_DIR / 'startup.json', 'w'))
 
 

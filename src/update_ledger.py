@@ -1,4 +1,4 @@
-"""Write batch-2 entries and the real-model evaluation evidence into results/submissions_ledger.json.
+"""Write batch-2/3/4 entries and the real-model evaluation evidence into results/submissions_ledger.json.
 
     python3 src/update_ledger.py                # idempotent: rebuilds entries for sub_006..010 and adds kernel_eval to sub_001/004
     python3 src/update_ledger.py --submitted sub_006=<slug>:<version>:<message>      # record a competition submission
@@ -19,7 +19,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from build_submissions import DATA_SOURCES  # noqa: E402
 from kernel_eval import load_run  # noqa: E402
 from submission_utils import record_submission_ledger  # noqa: E402
-from variants import VARIANTS_B  # noqa: E402
+from variants import VARIANTS_B, VARIANTS_C, VARIANTS_D  # noqa: E402
+import kaggle_ops  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 LEDGER = REPO / "results" / "submissions_ledger.json"
@@ -74,8 +75,10 @@ def main() -> None:
     ledger = json.loads(LEDGER.read_text())
     by_file = {e["file"]: e for e in ledger["submissions"]}
 
-    for i, v in enumerate(VARIANTS_B):
-        f = f"sub_{6 + i:03d}.ipynb"
+    batches = [(VARIANTS_B, 6), (VARIANTS_C, 11), (VARIANTS_D, 14)]
+    pairs = [(v, first + i) for variants, first in batches for i, v in enumerate(variants)]
+    for v, num in pairs:
+        f = f"sub_{num:03d}.ipynb"
         e = by_file.get(f, {})
         e.update({"file": f, "variant": v.key, "parent": v.parent, "features": list(v.features), "base": BASE,
                   "hypothesis": v.hypothesis, "decision_rule": v.success_metric, "risks": v.risks, "pinned_inputs": DATA_SOURCES,
@@ -95,6 +98,34 @@ def main() -> None:
         by_file["sub_004.ipynb"]["kernel_eval_verdict"] = (
             "FAILS its own latency rule: actor p95 grew +0.14 (asteroid) / +0.19 (off_line) / +0.46 s (cavebots) vs sub_001 (limit ~0.15 s); "
             "startup 782 s on a slow-disk machine (see METHODOLOGY section 10.3). Still submittable as a read, but not a candidate to adopt on latency grounds.")
+
+    for f in ("sub_011.ipynb", "sub_012.ipynb", "sub_013.ipynb"):
+        if f in by_file:
+            by_file[f]["status"] = "DISCARDED, never submitted: fast-start made the real startup 5x slower (model ready at ~2380-2556 s, limit 900 s; METHODOLOGY 11.2)"
+    rerun = REPO / "results" / "kernel_eval" / "sub_001_rerun1"
+    if "sub_001.ipynb" in by_file and rerun.exists():
+        d = load_run(rerun)
+        if not d.get("missing"):
+            by_file["sub_001.ipynb"]["kernel_eval_rerun"] = {"run_dir": str(rerun.relative_to(REPO)), "startup_s": d.get("startup_s"),
+                                                           "note": "second real-model run of the control (2026-12-17 01:14 UTC), same window as sub_014"}
+    # public-LB reads from the competition API (read-only): by submission message
+    reads = []
+    try:
+        for r in kaggle_ops.list_submissions():
+            if "COMPLETE" in (r.get("status") or "").upper() and r.get("publicScore"):
+                reads.append({"ref": r["ref"], "date": r["date"][:19], "description": r.get("description", ""), "public_lb": float(r["publicScore"])})
+    except Exception as e:  # offline / CLI missing: keep the previous reads
+        print("could not read submissions:", repr(e)[:100])
+    for r in reads:
+        m = __import__("re").match(r"(?:sub_|Submission )(\d{3})\b", r["description"])
+        if m and f"sub_{m.group(1)}.ipynb" in by_file:
+            e = by_file[f"sub_{m.group(1)}.ipynb"]
+            e.setdefault("public_lb_reads", [])
+            if r["ref"] not in [x["ref"] for x in e["public_lb_reads"]]:
+                e["public_lb_reads"].append({**r, "mapping": "message names the notebook" if r["description"].startswith("sub_") else "inferred from the user's 'Submission NNN' message"})
+            e["public_lb"] = round(sum(x["public_lb"] for x in e["public_lb_reads"]) / len(e["public_lb_reads"]), 3)
+    if reads:
+        ledger["public_lb_reads_all"] = reads
 
     # commit runs (kernel versions ready to submit) and competition submissions recorded by src/kaggle_ops.py
     runs = REPO / "results" / "kaggle_runs"

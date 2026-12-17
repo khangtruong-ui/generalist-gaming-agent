@@ -53,6 +53,11 @@ Every pilot and full run (kept and discarded) should be logged here and in `resu
 | T10 | sub_006, 008, 009, 010 x 4 games x 10 min, REAL, RTX PRO 6000 (one run each) | Crash/latency/VRAM check of batch 2 on the real model | all 16 game runs ok, 0 refused; startup 430-733 s | actor p95 0.27-0.60 s, max 6.3 s | 93.3-93.4 GB, util 59-66% | keep as plumbing evidence only (one run each cannot rank levers, section 10.6)
 | T10b | sub_007 x 4 games x 10 min, REAL | same | **not run**: kernel queued 80 min, deleted | - | - | discarded (time limit) |
 | T11 | weight-read I/O probe on the RTX PRO 6000 kernel (`results/kernel_eval/io_probe`) | Do more reader threads shorten the startup? | 3 thr 220-245 MB/s, 8-64 thr 293-320 MB/s (cold files) | - | - | keep: patch proposed, NOT shipped (needs an end-to-end startup measurement) |
+| T12 | sub_011 (fast-start) and sub_012 (fast-start + actor-turns) x 4 games x 10 min, REAL, RTX PRO 6000 (2026-12-16 23:32) | Does reading the weights from t=0 with 8 readers shorten startup? (section 11.2) | games played mostly WITHOUT the model (no-model 2982/2999 steps in game 1) | n/a | 93.3 GB (012: 71.6 GB, model still loading) | **discarded: model ready only at ~2380 s (limit 900 s)**; weight pre-read 856-968 s, SGLang load_weight 2210 s |
+| T13 | sub_001 control re-run (original startup), `results/kernel_eval/sub_001_rerun1` | Same-window control for T12 and behaviour reference | 4/4 ok, 9118 turns, 0 refused; blarglike `turn-wait` 2092 of 2682 steps, stuck 0.65 | actor p95 0.16-0.38 s | 93.3 GB | keep (startup 432 s) |
+| T14 | sub_014 (actor-turns, original startup) x 4 x 10 min, REAL | Does letting the actor play in `MODE: turns` remove the turn-wait bottleneck? (section 11.3) | 4/4 ok, 6935 turns, 0 refused; blarglike `turn-wait` 0, stuck 0.30, coach 43 calls | blarglike p95 see report | 93.3 GB | **keep: candidate** (startup 424 s) |
+| T15 | sub_015 (turn-think, original startup) x 4 x 10 min, REAL | Does a 500-token coach budget in the turn hold shorten the wait? | 4/4 ok, 8266 turns, 0 refused; blarglike `turn-wait` 1215 of 1995, stuck 0.49 | blarglike p95 0.53 s | 93.3 GB | keep as weaker alternative (startup 551 s) |
+| T16 | sub_011 (fast-start) re-run, REAL (2026-12-17 03:05) | Was T12 the disk or the change? | model ready at 2556 s again (pre-read 824 s, load_weight 2373 s) | n/a | 93.3 GB | **confirmed: fast-start is harmful** (controls in neighbouring windows: 424 s and 551 s) |
 | - | not run | scripted-solver variant of the base | - | - | - | discarded by policy (AGENTS rule 1) |
 | - | not run | real Qwen3.8-Flash-Next quality/latency | - | - | - | impossible here: 2x Tesla T4 (2x15 GB) cannot load the 125B MoE and SGLang/Pennyroyal targets SM120 (RTX PRO 6000); needs that GPU |
 
@@ -247,3 +252,51 @@ What these four runs say, and do not say:
 5b. **think-phase (006) did not reduce capped coach calls** (41 of 174 = 24%, sub_001 29%, sub_008 2%, sub_010 13%): the spread between identical-coach runs (2-29%) is larger than any lever effect.
 6. **blarglike (turns mode) is still stuck** in 46-57% of turns in sub_006/008/009/010 (sub_001: 35%, sub_004: 65%): `turn-wait` 429-1890 turns. turn-batch (009: 46% stuck, 429 turn-wait turns, the lowest of the batch but with the coach in 'live' mode in 18 of 28 calls) did not fix it (it caps the moves of an ACT; the coach still wastes turns). Next lever: a per-turn "did the screen change" check, not another prompt cap.
 7. **Public LB reads of the user's own notebook** (`khangtruong1108/submission-game`): v1 0.201, v2 0.197, v3 0.129 (mapping to sub_001/002/003 inferred, unverified). v3 is 0.07 below v1/v2: more than the +-0.02..0.05 single-read noise, so the stagnation pivot (sub_003, and part of sub_010) may hurt. sub_010 is the most at risk of the batch.
+
+---
+
+## 11. Batch 3/4 on a GCP VM + Kaggle kernels (session of 2026-12-16/17)
+
+### 11.1 Setup and constraints
+The session ran on a small GCP VM (Debian 13, 1 GB RAM, 2 vCPU, ~5.4 GB free disk, no GPU, cannot be deleted); everything heavy ran in Kaggle kernels on the RTX PRO 6000
+(`src/kernel_eval.py`, `src/kaggle_ops.py`). Local work was limited to editing, building notebooks, unit tests (`src/test_variants.py`, 19 tests, mini kit), and Kaggle CLI calls
+(CLI in a venv; the 356 MB competition kit was NOT downloaded: the ~100 KB of `gga/*.py` files were fetched one by one with `kaggle competitions download -f`). Results were pruned
+before committing (every 5th screenshot, no `o1/`, gzip'd server log) to keep disk and push egress small.
+
+### 11.2 Negative result: reading the weights from t=0 with 8 readers made startup 5x slower
+`sub_011` = control gameplay + (`fast-start`) the 185 GB weight pre-read started at t=0 with 8 readers instead of after the ~85 s bundle extraction with 3 readers (the I/O probe had measured
++30% throughput for 8 readers on cold files). Same notebook, three real runs:
+
+| run (UTC start) | weight pre-read | SGLang `load_weight` | model ready (notebook s) | note |
+| :-- | --: | --: | --: | :-- |
+| sub_011 23:32 (8 readers, t=0) | 856 s | 2211 s | 2379 | 3 games played with no model |
+| sub_012 23:32 (8 readers, t=0) | 968 s | not logged (model never ready in the run) | >2400 | all 4 games no model |
+| sub_011 03:05 re-run (8 readers, t=0) | 824 s | 2373 s | 2556 | |
+| sub_001 01:14 (3 readers, original) | 298 s | 279 s | 432 | control |
+| sub_014 01:14 (3 readers, original) | 294 s | 275 s | 424 | |
+| sub_015 02:54 (3 readers, original) | 419 s | 394 s | 551 | |
+| 6 earlier real runs (3 readers) | 321-695 s | - | 430-782 | METHODOLOGY 10.3 / 10.6 |
+
+With 3 readers the pre-read took 294-695 s and `load_weight` 275-394 s in the three runs that logged both (earlier runs: pre-read 321-695 s); with 8 early readers the pre-read itself got slower (824-968 s) and SGLang's own
+checkpoint loader (4 prefetch threads, serial) slowed 6-8x (2211-2373 s). Likely cause: the extra readers evict / contend with the loader's own reads (not measured further). **Lesson: do not raise the pre-read thread count
+or start it earlier; 3 readers after extraction is the measured-good configuration (430-782 s of 900 s).** Any future startup change must be measured end-to-end TWICE, in the real server load, not by the I/O probe.
+The eval cell now waits up to ~1 h past the limit for the model (`ready_at_s` in `startup.json`) so a slow startup does not discard the game traces; `model_ready` keeps the 900 s verdict.
+
+### 11.3 Turn-based bottleneck (blarglike): the actor should play while the coach thinks
+With the turn hold (the coach's ACT is the only input until its next reply) 78% (control, `turn-wait` 2092 of 2682 steps) of blarglike steps were skips. Both remedies were measured on the real model (original startup):
+
+| | sub_001 control | sub_014 actor-turns | sub_015 turn-think (500 tokens) |
+| :-- | --: | --: | --: |
+| `turn-wait` steps / total | 2092 / 2682 | 0 / 1441 | 1215 / 1995 |
+| stuck fraction | 0.65 | 0.30 | 0.49 |
+| coach calls | 18 | 43 | 34 |
+| best SCORE the coach read | 1 | 2 | (misread) |
+| other 3 games | normal | normal (cavebots 1172 turns, off_line ctl 870 vs 2234 steps: coach-controller variance) | normal |
+
+One run each: the stuck-fraction / turn-wait numbers are mechanically caused by the change (turn-wait is exactly 0 with the hold off), but whether more moves means a higher game score is only answerable by public-LB reads of several notebooks. Per-game coach SCORE
+readings across 10 real runs vary 2-5x between runs of the same code (asteroid max read 940-1320, cavebots 162-594, off_line 20-84), so they cannot rank candidates.
+
+### 11.4 Operating notes learned
+* The queue was 38-60 min per GPU session in this window; `kernel_eval.py run` gives up after ~6950 s counted from the push (queue + run): a slow-startup run can outlive it; fetch with `kaggle_ops.fetch(slug, dir)` once the kernel is COMPLETE.
+* `kernel_eval.py run` overwrites `results/kernel_eval/<sub>` in place: move a finished run to a new name BEFORE re-running the same notebook, and do not pass the same dir name to `--gpu-summary` twice (it overwrites the JSON key).
+* Submissions: the user's own 22:52 UTC submission stayed PENDING for > 5 h, so the 2-pending limit, not the 5/day limit, bounds the number of reads per day.

@@ -1,0 +1,61 @@
+se, 'enable_mis': False, 'weight_cache_mode': 'off', 'weight_cache_socket': None, 'weight_cache_timeout': 1800, 'forward_hooks': None, 'msprobe_dump_config': None}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+[2026-12-16 23:34:39] Multimodal data loading enabled with 16 worker threads (auto).
+[2026-12-16 23:34:39] SM120 low-M BF16 GEMM path enabled
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+[2026-12-16 23:34:39] Init torch distributed begin.
+[2026-12-16 23:34:39] Init torch distributed ends. elapsed=0.05 s, mem usage=0.09 GB
+[2026-12-16 23:34:40] Load weight begin. avail mem=94.17 GB
+[2026-12-16 23:34:40] Multimodal attention backend not set. Use triton_attn.
+[2026-12-16 23:34:40] Using triton_attn as multimodal attention backend.
+[2026-12-16 23:34:40] AutoRound GPTQ config does not specify lm_head_quantized, desc_act, dynamic, checkpoint_format, true_sequential, static_groups; using SGLang defaults {'lm_head_quantized': False, 'desc_act': False, 'dynamic': {}, 'checkpoint_format': '', 'true_sequential': False, 'static_groups': False}.
+[2026-12-16 23:34:40] FlashInfer TRTLLM MoE deferred finalize is disabled (moe_runner_backend=auto, quant_method=GPTQMarlinMoEMethod).
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+[2026-12-16 23:34:44] Multimodal data loading enabled with 16 worker threads (auto).
+[2026-12-16 23:34:45] Multimodal processor concurrency enabled with 2 isolated worker threads (auto).
+[2026-12-16 23:34:45] Loading chat template from argument: /kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1/chat_template.jinja
+[2026-12-16 23:34:45] Detected user specified Jinja chat template with content format: openai
+[2026-12-16 23:34:46] Auto-detected template features: reasoning_config=ReasoningToggleConfig(toggle_param='enable_thinking', default_enabled=True, special_case=None, effort_kwarg=None), reasoning_parser=qwen3, tool_call_parser=qwen3_coder
+[2026-12-16 23:34:49] using attn output gate!
+
+Loading safetensors checkpoint shards:   0% Completed | 0/38 [00:00<?, ?it/s][2026-12-16 23:34:51] Checkpoint prefetch: one-shard lookahead in loader order (38 shards, up to 4 range-reader threads per shard)
+
+Loading safetensors checkpoint shards:   3% Completed | 1/38 [00:29<18:15, 29.61s/it]
+Loading safetensors checkpoint shards:   5% Completed | 2/38 [01:21<25:33, 42.60s/it]
+Loading safetensors checkpoint shards:   8% Completed | 3/38 [02:15<27:58, 47.97s/it]
+Loading safetensors checkpoint shards:  11% Completed | 4/38 [03:07<28:00, 49.43s/it]
+Loading safetensors checkpoint shards:  13% Completed | 5/38 [04:08<29:25, 53.50s/it]
+Loading safetensors checkpoint shards:  16% Completed | 6/38 [05:07<29:39, 55.60s/it]
+Loading safetensors checkpoint shards:  18% Completed | 7/38 [06:16<30:59, 59.98s/it]
+Loading safetensors checkpoint shards:  21% Completed | 8/38 [07:23<31:00, 62.03s/it]
+Loading safetensors checkpoint shards:  24% Completed | 9/38 [08:26<30:08, 62.37s/it]
+Loading safetensors checkpoint shards:  26% Completed | 10/38 [09:28<29:02, 62.22s/it]
+Loading safetensors checkpoint shards:  29% Completed | 11/38 [10:29<27:48, 61.81s/it]
+Loading safetensors checkpoint shards:  32% Completed | 12/38 [15:01<54:36, 126.01s/it]
+Loading safetensors checkpoint shards:  34% Completed | 13/38 [16:54<50:45, 121.82s/it]
+Loading safetensors checkpoint shards:  37% Completed | 14/38 [16:55<34:08, 85.35s/it] 
+Loading safetensors checkpoint shards:  39% Completed | 15/38 [17:00<23:25, 61.12s/it]
+Loading safetensors checkpoint shards:  42% Completed | 16/38 [17:24<18:21, 50.07s/it]
+Loading safetensors checkpoint shards:  45% Completed | 17/38 [18:10<17:06, 48.88s/it]
+Loading safetensors checkpoint shards:  47% Completed | 18/38 [18:10<11:25, 34.28s/it]
+Loading safetensors checkpoint shards:  50% Completed | 19/38 [19:49<16:58, 53.63s/it]
+Loading safetensors checkpoint shards:  53% Completed | 20/38 [21:29<20:16, 67.56s/it]
+Loading safetensors checkpoint shards:  55% Completed | 21/38 [22:25<18:10, 64.18s/it]
+Loading safetensors checkpoint shards:  58% Completed | 22/38 [24:06<20:01, 75.10s/it]
+Loading safetensors checkpoint shards:  61% Completed | 23/38 [25:41<20:15, 81.04s/it]
+Loading safetensors checkpoint shards:  63% Completed | 24/38 [27:20<20:10, 86.44s/it]
+Loading safetensors checkpoint shards:  66% Completed | 25/38 [29:05<19:56, 92.01s/it]
+Loading safetensors checkpoint shards:  68% Completed | 26/38 [30:57<19:36, 98.02s/it]
+Loading safetensors checkpoint shards:  71% Completed | 27/38 [32:57<19:10, 104.60s/it]
+Loading safetensors checkpoint shards:  74% Completed | 28/38 [35:12<18:57, 113.71s/it]
+Loading safetensors checkpoint shards:  76% Completed | 29/38 [37:50<19:02, 126.93s/it]
+Loading safetensors checkpoint shards:  79% Completed | 30/38 [40:38<18:34, 139.26s/it]
+Loading safetensors checkpoint shards:  82% Completed | 31/38 [43:55<18:16, 156.69s/it]
+Loading safetensors checkpoint shards:  84% Completed | 32/38 [46:46<16:05, 160.93s/it]
+Loading safetensors checkpoint shards:  87% Completed | 33/38 [49:47<13:54, 166.89s/it]

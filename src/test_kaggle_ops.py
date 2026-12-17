@@ -65,6 +65,23 @@ def test_submit_queue_order_pending_limit_and_refusals():
     assert time.time() - t < 5
 
 
+def test_list_submissions_parses_both_cli_header_styles():
+    class R:
+        def __init__(self, out): self.stdout = out
+    new = "ref,fileName,date,description,status,publicScore,privateScore\n1,submission.parquet,2026-12-16 22:52:02,,SubmissionStatus.PENDING,,\n2,submission.parquet,2026-12-16 16:28:04,Submission 007,SubmissionStatus.COMPLETE,0.147,\n"
+    old = "fileName,date,description,status,publicScore,privateScore\nsubmission.parquet,2026-12-16 22:52:02,,SubmissionStatus.PENDING,,\n"
+    saved = ko._kaggle
+    try:
+        ko._kaggle = lambda *a, **k: R(new)
+        rows = ko.list_submissions()
+        assert len(rows) == 2 and rows[0]["status"].endswith("PENDING") and rows[1]["publicScore"] == "0.147" and rows[1]["description"] == "Submission 007", rows
+        assert ko.pending_count() == 1
+        ko._kaggle = lambda *a, **k: R(old)
+        assert ko.list_submissions()[0]["status"].endswith("PENDING")
+    finally:
+        ko._kaggle = saved
+
+
 if __name__ == "__main__":
     failed = 0
     for name, fn in sorted((n, f) for n, f in globals().items() if n.startswith("test_")):
