@@ -300,3 +300,15 @@ readings across 10 real runs vary 2-5x between runs of the same code (asteroid m
 * The queue was 38-60 min per GPU session in this window; `kernel_eval.py run` gives up after ~6950 s counted from the push (queue + run): a slow-startup run can outlive it; fetch with `kaggle_ops.fetch(slug, dir)` once the kernel is COMPLETE.
 * `kernel_eval.py run` overwrites `results/kernel_eval/<sub>` in place: move a finished run to a new name BEFORE re-running the same notebook, and do not pass the same dir name to `--gpu-summary` twice (it overwrites the JSON key).
 * Submissions: the user's own 22:52 UTC submission stayed PENDING for > 5 h, so the 2-pending limit, not the 5/day limit, bounds the number of reads per day.
+
+### 11.5 Public-LB reads collected (solver-free notebooks; `kaggle competitions submissions generalist-gaming-agent -v`, UTC)
+| Notebook | Variant | Reads | Mean | Submitted |
+| :-- | :-- | :-- | --: | :-- |
+| sub_001 | clean-control | 0.143 (+ a second read pending at the time of writing: ref 60021046, submitted 17:28) | 0.143 | 2026-12-17 11:24 |
+| sub_014 | actor-turns | 0.145, 0.135 | 0.140 | 2026-12-17 05:05 / 05:07 |
+| sub_015 | turn-think | 0.159 | 0.159 | 2026-12-17 11:24 |
+| sub_006 / 007 / 008 / 010 | batch 2 | 0.136 / 0.147 / 0.155 / 0.149 (one read each; 006/007 mapped from the user's "Submission NNN" messages) | | 2026-12-16 |
+| user's own v1 / v2 / v3 / 22:52 submission | notebooks not recorded | 0.201 / 0.197 / 0.129 / 0.134 | | 2026-12-15/16 |
+
+**Reading:** twelve solver-free reads of eight different notebooks span 0.129-0.201 (sd of the same-code pairs ~0.01-0.05); the control (0.143), actor-turns (0.140) and turn-think (0.159) are indistinguishable. This is expected from the arithmetic:
+blarglike is 1 of the 16 public games, so even raising its score by 0.3 moves the average by ~0.02, below the single-read noise. The evidence for 014/015 is the *mechanism* (section 11.3, measured on the real model), not the public LB; it can only show up on the private LB (16 hidden games, a few of them turn-based). Rank of risk: 015 changes the least (it keeps the coach as mover, ~42% fewer wait steps), 014 changes the most (hold off, stuck 0.30).

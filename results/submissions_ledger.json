@@ -74,8 +74,8 @@
           "errors": 1
         }
       },
-      "public_lb": null,
-      "status": "submitted; scored rerun pending (read the public LB with `python3 src/kaggle_ops.py subs`)",
+      "public_lb": 0.143,
+      "status": "scored: 1 public read(s) [0.143], mean 0.143 (single reads move +-0.04)",
       "local_eval_vlm_standin": {
         "kind": "REAL Qwen3-VL-4B-Instruct fp16 on 2x Tesla T4 (no thinking mode, trimmed history); behaviour/format only, NO score available locally, does not transfer to the 125B model",
         "games": 4,
@@ -231,9 +231,18 @@
       "kaggle_submission": {
         "kernel": "gga-sub-001",
         "version": 1,
-        "message": "sub_001 clean-control (solver-free base) - control read",
-        "submitted_at_utc": "2026-12-17 11:24:23"
-      }
+        "message": "sub_001 clean-control (read 2 of the same kernel version)",
+        "submitted_at_utc": "2026-12-17 17:28:19"
+      },
+      "public_lb_reads": [
+        {
+          "ref": "60007954",
+          "date": "2026-12-17 11:24:21",
+          "description": "sub_001 clean-control (solver-free base) - control read",
+          "public_lb": 0.143,
+          "mapping": "message names the notebook"
+        }
+      ]
     },
     {
       "file": "sub_002.ipynb",
@@ -2272,7 +2281,7 @@
           "sourceId": 1007514
         }
       ],
-      "public_lb": null,
+      "public_lb": 0.159,
       "local_eval": null,
       "kernel_eval": {
         "kind": "REAL Qwen3.8-Flash-Next W4A16 + MTP drafter on SGLang, RTX PRO 6000 Blackwell kernel session (no game scores: the public kit has no score readers)",
@@ -2393,7 +2402,7 @@
           }
         }
       },
-      "status": "submitted; scored rerun pending (read the public LB with `python3 src/kaggle_ops.py subs`)",
+      "status": "scored: 1 public read(s) [0.159], mean 0.159 (single reads move +-0.04)",
       "kaggle_kernel": {
         "slug": "khangtruong1108/gga-sub-015",
         "version": 1,
@@ -2404,7 +2413,16 @@
         "version": 1,
         "message": "sub_015 turn-think: 500-token coach reasoning in turns mode",
         "submitted_at_utc": "2026-12-17 11:24:28"
-      }
+      },
+      "public_lb_reads": [
+        {
+          "ref": "60007961",
+          "date": "2026-12-17 11:24:26",
+          "description": "sub_015 turn-think: 500-token coach reasoning in turns mode",
+          "public_lb": 0.159,
+          "mapping": "message names the notebook"
+        }
+      ]
     }
   ],
   "kaggle_reads": [
@@ -2430,6 +2448,18 @@
     }
   ],
   "public_lb_reads_all": [
+    {
+      "ref": "60007961",
+      "date": "2026-12-17 11:24:26",
+      "description": "sub_015 turn-think: 500-token coach reasoning in turns mode",
+      "public_lb": 0.159
+    },
+    {
+      "ref": "60007954",
+      "date": "2026-12-17 11:24:21",
+      "description": "sub_001 clean-control (solver-free base) - control read",
+      "public_lb": 0.143
+    },
     {
       "ref": "59994002",
       "date": "2026-12-17 05:07:47",
