@@ -154,6 +154,11 @@ def main() -> None:
         e["kaggle_submission"] = {"kernel": slug, "version": int(version), "message": message}
         e["status"] = "submitted (scored rerun pending)"
 
+    for e in by_file.values():
+        rs = e.get("public_lb_reads") or []
+        if rs:
+            e["status"] = f"scored: {len(rs)} public read(s) {[x['public_lb'] for x in rs]}, mean {e['public_lb']} (single reads move +-0.04)"
+
     ledger["kaggle_reads"] = [   # public-LB reads of the user's own kernel `khangtruong1108/submission-game` (read-only API, 2026-12-16)
         {"version": 1, "submitted": "2026-12-15 15:29:57", "public_lb": 0.201, "notebook": "not recorded (sub_001 control is the likely content)",
          "note": "the only completed read so far; it is a solver-free notebook, so it is far below the ~0.36-0.39 of solver-using public notebooks"},
