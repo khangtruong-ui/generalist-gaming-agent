@@ -2469,7 +2469,7 @@
      "sourceId": 1007514
     }
    ],
-   "public_lb": 0.17,
+   "public_lb": 0.156,
    "local_eval": null,
    "kernel_eval": {
     "kind": "REAL Qwen3.8-Flash-Next on SGLang, RTX PRO 6000 kernel session (no game scores)",
@@ -2567,7 +2567,7 @@
      }
     }
    },
-   "status": "2 reads, mean 0.17; no separation from the sub_001 control (0.143/0.176)",
+   "status": "3 reads [0.194, 0.146, 0.127], mean 0.156; indistinguishable from the sub_001 control (0.143/0.176, mean 0.16)",
    "kaggle_kernel": "khangtruong1108/gga-sub-016 v3",
    "kaggle_submission": "60043157",
    "public_lb_reads": [
@@ -2580,6 +2580,11 @@
      "public_lb": 0.146,
      "submitted": "2026-12-18 10:54",
      "ref": "60057896"
+    },
+    {
+     "public_lb": 0.127,
+     "submitted": "2026-12-18 17:06",
+     "ref": "60071739"
     }
    ]
   },
