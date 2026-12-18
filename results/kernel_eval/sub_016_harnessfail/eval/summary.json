@@ -1,0 +1,329 @@
+{
+ "startup_s": 449.1,
+ "gpu": [
+  [
+   "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "97887",
+   "580.178.04"
+  ]
+ ],
+ "vram_peak_mib": 90885.0,
+ "games": [
+  {
+   "game": "asteroid_capitalist",
+   "minutes": 10.0,
+   "wall_s": 20.9,
+   "error": "AttributeError(\"'QwenAgent' object has no attribute 'last_coach'\")",
+   "agent_errors": [],
+   "turns": 1,
+   "thought_s": {
+    "median": 0.0046,
+    "p95": 0.0046,
+    "max": 0.0046
+   },
+   "wall_latency_s": {
+    "median": 0.005,
+    "p95": 0.005,
+    "max": 0.005
+   },
+   "refused": 0,
+   "first_refusals": [],
+   "stuck_frac": 0.0,
+   "skip_wait_frac": 1.0,
+   "modes": {
+    "opening": 1
+   },
+   "tools": {
+    "skip": 1
+   },
+   "coach_replies": 0,
+   "render": {
+    "load_s": 20.3,
+    "episode_wall_s": 0.4,
+    "game_s": 0.4,
+    "speed": 0.992,
+    "wall_s": 840.0,
+    "wall_capped_s": null,
+    "input_timeouts": 0,
+    "state_s": {},
+    "observer_failures": null,
+    "reader_lost": null,
+    "hangs": 0,
+    "relaunch_reasons": [],
+    "best_by_minute": [],
+    "headless": false,
+    "browser": "148.0.7778.96",
+    "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4)",
+    "webgl": "enabled",
+    "cpus": 46,
+    "load_1m": 3.3,
+    "cpu_max": "4600000 100000"
+   },
+   "cadence": {
+    "replies": 1,
+    "refused": 0,
+    "skipped": 1,
+    "replaced": 0,
+    "dropped": 0,
+    "relaunches": 0,
+    "reloads": 0,
+    "behind": 0,
+    "lag": {
+     "1": 1
+    }
+   },
+   "coach_stats": {
+    "calls": 0,
+    "fallbacks": 0,
+    "think_chars": 0,
+    "seconds": 0.0,
+    "prompt_tokens": 0,
+    "cached_tokens": 0,
+    "trims": 0,
+    "errors": 0,
+    "think_in_content": 0
+   },
+   "score": null
+  },
+  {
+   "game": "blarglike",
+   "minutes": 10.0,
+   "wall_s": 16.7,
+   "error": "AttributeError(\"'QwenAgent' object has no attribute 'last_coach'\")",
+   "agent_errors": [],
+   "turns": 1,
+   "thought_s": {
+    "median": 0.0058,
+    "p95": 0.0058,
+    "max": 0.0058
+   },
+   "wall_latency_s": {
+    "median": 0.006,
+    "p95": 0.006,
+    "max": 0.006
+   },
+   "refused": 0,
+   "first_refusals": [],
+   "stuck_frac": 0.0,
+   "skip_wait_frac": 1.0,
+   "modes": {
+    "opening": 1
+   },
+   "tools": {
+    "skip": 1
+   },
+   "coach_replies": 0,
+   "render": {
+    "load_s": 15.8,
+    "episode_wall_s": 0.4,
+    "game_s": 0.4,
+    "speed": 0.973,
+    "wall_s": 840.0,
+    "wall_capped_s": null,
+    "input_timeouts": 0,
+    "state_s": {},
+    "observer_failures": null,
+    "reader_lost": null,
+    "hangs": 0,
+    "relaunch_reasons": [],
+    "best_by_minute": [],
+    "headless": false,
+    "browser": "148.0.7778.96",
+    "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4)",
+    "webgl": "enabled",
+    "cpus": 46,
+    "load_1m": 2.9,
+    "cpu_max": "4600000 100000"
+   },
+   "cadence": {
+    "replies": 1,
+    "refused": 0,
+    "skipped": 1,
+    "replaced": 0,
+    "dropped": 0,
+    "relaunches": 0,
+    "reloads": 0,
+    "behind": 0,
+    "lag": {
+     "1": 1
+    }
+   },
+   "coach_stats": {
+    "calls": 0,
+    "fallbacks": 0,
+    "think_chars": 0,
+    "seconds": 0.0,
+    "prompt_tokens": 0,
+    "cached_tokens": 0,
+    "trims": 0,
+    "errors": 0,
+    "think_in_content": 0
+   },
+   "score": null
+  },
+  {
+   "game": "cavebots",
+   "minutes": 10.0,
+   "wall_s": 17.2,
+   "error": "AttributeError(\"'QwenAgent' object has no attribute 'last_coach'\")",
+   "agent_errors": [],
+   "turns": 1,
+   "thought_s": {
+    "median": 0.0031,
+    "p95": 0.0031,
+    "max": 0.0031
+   },
+   "wall_latency_s": {
+    "median": 0.003,
+    "p95": 0.003,
+    "max": 0.003
+   },
+   "refused": 0,
+   "first_refusals": [],
+   "stuck_frac": 0.0,
+   "skip_wait_frac": 1.0,
+   "modes": {
+    "opening": 1
+   },
+   "tools": {
+    "skip": 1
+   },
+   "coach_replies": 0,
+   "render": {
+    "load_s": 16.6,
+    "episode_wall_s": 0.4,
+    "game_s": 0.4,
+    "speed": 1.037,
+    "wall_s": 840.0,
+    "wall_capped_s": null,
+    "input_timeouts": 0,
+    "state_s": {},
+    "observer_failures": null,
+    "reader_lost": null,
+    "hangs": 0,
+    "relaunch_reasons": [],
+    "best_by_minute": [],
+    "headless": false,
+    "browser": "148.0.7778.96",
+    "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4)",
+    "webgl": "enabled",
+    "cpus": 46,
+    "load_1m": 2.6,
+    "cpu_max": "4600000 100000"
+   },
+   "cadence": {
+    "replies": 1,
+    "refused": 0,
+    "skipped": 1,
+    "replaced": 0,
+    "dropped": 0,
+    "relaunches": 0,
+    "reloads": 0,
+    "behind": 0,
+    "lag": {
+     "1": 1
+    }
+   },
+   "coach_stats": {
+    "calls": 0,
+    "fallbacks": 0,
+    "think_chars": 0,
+    "seconds": 0.0,
+    "prompt_tokens": 0,
+    "cached_tokens": 0,
+    "trims": 0,
+    "errors": 0,
+    "think_in_content": 0
+   },
+   "score": null
+  },
+  {
+   "game": "off_line",
+   "minutes": 10.0,
+   "wall_s": 16.0,
+   "error": "AttributeError(\"'QwenAgent' object has no attribute 'last_coach'\")",
+   "agent_errors": [],
+   "turns": 1,
+   "thought_s": {
+    "median": 0.0038,
+    "p95": 0.0038,
+    "max": 0.0038
+   },
+   "wall_latency_s": {
+    "median": 0.004,
+    "p95": 0.004,
+    "max": 0.004
+   },
+   "refused": 0,
+   "first_refusals": [],
+   "stuck_frac": 0.0,
+   "skip_wait_frac": 1.0,
+   "modes": {
+    "opening": 1
+   },
+   "tools": {
+    "skip": 1
+   },
+   "coach_replies": 0,
+   "render": {
+    "load_s": 15.5,
+    "episode_wall_s": 0.4,
+    "game_s": 0.4,
+    "speed": 1.055,
+    "wall_s": 840.0,
+    "wall_capped_s": null,
+    "input_timeouts": 0,
+    "state_s": {},
+    "observer_failures": null,
+    "reader_lost": null,
+    "hangs": 0,
+    "relaunch_reasons": [],
+    "best_by_minute": [],
+    "headless": false,
+    "browser": "148.0.7778.96",
+    "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4)",
+    "webgl": "enabled",
+    "cpus": 46,
+    "load_1m": 2.3,
+    "cpu_max": "4600000 100000"
+   },
+   "cadence": {
+    "replies": 1,
+    "refused": 0,
+    "skipped": 1,
+    "replaced": 0,
+    "dropped": 0,
+    "relaunches": 0,
+    "reloads": 0,
+    "behind": 0,
+    "lag": {
+     "1": 1
+    }
+   },
+   "coach_stats": {
+    "calls": 0,
+    "fallbacks": 0,
+    "think_chars": 0,
+    "seconds": 0.0,
+    "prompt_tokens": 0,
+    "cached_tokens": 0,
+    "trims": 0,
+    "errors": 0,
+    "think_in_content": 0
+   },
+   "score": null
+  }
+ ],
+ "coach_stats": {
+  "calls": 0,
+  "fallbacks": 0,
+  "think_chars": 0,
+  "seconds": 0.0,
+  "prompt_tokens": 0,
+  "cached_tokens": 0,
+  "trims": 0,
+  "errors": 0,
+  "think_in_content": 0
+ },
+ "notebook_wall_s": 523.5
+}
