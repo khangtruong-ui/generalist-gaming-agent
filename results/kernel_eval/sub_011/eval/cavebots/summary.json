@@ -1,0 +1,94 @@
+{
+ "game": "cavebots",
+ "minutes": 10.0,
+ "wall_s": 616.8,
+ "error": null,
+ "agent_errors": [],
+ "turns": 1156,
+ "thought_s": {
+  "median": 0.3833,
+  "p95": 0.6257,
+  "max": 2.2229
+ },
+ "wall_latency_s": {
+  "median": 0.383,
+  "p95": 0.626,
+  "max": 2.223
+ },
+ "refused": 0,
+ "first_refusals": [],
+ "stuck_frac": 0.027,
+ "skip_wait_frac": 0.281,
+ "modes": {
+  "opening": 18,
+  "act": 799,
+  "repeat": 1,
+  "commit": 312,
+  "unstick": 26
+ },
+ "tools": {
+  "skip": 325,
+  "sequence": 537,
+  "click": 200,
+  "move": 87,
+  "press_key": 7
+ },
+ "coach_replies": 62,
+ "render": {
+  "load_s": 16.6,
+  "episode_wall_s": 600.0,
+  "game_s": 600.0,
+  "speed": 1.0,
+  "wall_s": 840.0,
+  "wall_capped_s": null,
+  "input_timeouts": 0,
+  "state_s": {},
+  "observer_failures": null,
+  "reader_lost": null,
+  "hangs": 0,
+  "relaunch_reasons": [],
+  "best_by_minute": [],
+  "headless": false,
+  "browser": "148.0.7778.96",
+  "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4)",
+  "webgl": "enabled",
+  "cpus": 46,
+  "load_1m": 1.7,
+  "cpu_max": "4600000 100000"
+ },
+ "cadence": {
+  "replies": 1156,
+  "refused": 0,
+  "skipped": 325,
+  "replaced": 72,
+  "dropped": 0,
+  "relaunches": 0,
+  "reloads": 0,
+  "behind": 0,
+  "lag": {
+   "1": 342,
+   "6": 13,
+   "3": 648,
+   "2": 30,
+   "4": 90,
+   "5": 22,
+   "7": 3,
+   "10": 2,
+   "12": 2,
+   "11": 2,
+   "9": 2
+  }
+ },
+ "coach_stats": {
+  "calls": 121,
+  "fallbacks": 25,
+  "think_chars": 440485,
+  "seconds": 1476.5818843841553,
+  "prompt_tokens": 3722530,
+  "cached_tokens": 2652928,
+  "trims": 18,
+  "errors": 0,
+  "think_in_content": 0
+ },
+ "score": null
+}

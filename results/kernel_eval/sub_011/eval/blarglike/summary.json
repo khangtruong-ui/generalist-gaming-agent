@@ -1,0 +1,94 @@
+{
+ "game": "blarglike",
+ "minutes": 10.0,
+ "wall_s": 616.9,
+ "error": null,
+ "agent_errors": [],
+ "turns": 2597,
+ "thought_s": {
+  "median": 0.0635,
+  "p95": 0.356,
+  "max": 2.2612
+ },
+ "wall_latency_s": {
+  "median": 0.063,
+  "p95": 0.356,
+  "max": 2.261
+ },
+ "refused": 0,
+ "first_refusals": [],
+ "stuck_frac": 0.654,
+ "skip_wait_frac": 0.92,
+ "modes": {
+  "opening": 5,
+  "act": 150,
+  "commit": 96,
+  "repeat": 6,
+  "unstick": 35,
+  "turn": 31,
+  "turn-wait": 2274
+ },
+ "tools": {
+  "skip": 2388,
+  "sequence": 137,
+  "press_key": 49,
+  "move": 1,
+  "click": 22
+ },
+ "coach_replies": 38,
+ "render": {
+  "load_s": 15.9,
+  "episode_wall_s": 600.9,
+  "game_s": 600.0,
+  "speed": 0.999,
+  "wall_s": 840.0,
+  "wall_capped_s": null,
+  "input_timeouts": 0,
+  "state_s": {},
+  "observer_failures": null,
+  "reader_lost": null,
+  "hangs": 0,
+  "relaunch_reasons": [],
+  "best_by_minute": [],
+  "headless": false,
+  "browser": "148.0.7778.96",
+  "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4)",
+  "webgl": "enabled",
+  "cpus": 46,
+  "load_1m": 4.9,
+  "cpu_max": "4600000 100000"
+ },
+ "cadence": {
+  "replies": 2597,
+  "refused": 0,
+  "skipped": 2388,
+  "replaced": 17,
+  "dropped": 0,
+  "relaunches": 0,
+  "reloads": 0,
+  "behind": 3,
+  "lag": {
+   "1": 2406,
+   "5": 5,
+   "3": 123,
+   "4": 18,
+   "2": 40,
+   "6": 1,
+   "12": 1,
+   "7": 1,
+   "11": 2
+  }
+ },
+ "coach_stats": {
+  "calls": 59,
+  "fallbacks": 23,
+  "think_chars": 339830,
+  "seconds": 994.767961025238,
+  "prompt_tokens": 1847418,
+  "cached_tokens": 1130112,
+  "trims": 10,
+  "errors": 0,
+  "think_in_content": 0
+ },
+ "score": null
+}

@@ -192,8 +192,11 @@ def _refusal_reason(ref: str, version, message: str) -> str:
 
 def list_submissions() -> List[Dict[str, str]]:
     r = _kaggle("competitions", "submissions", COMPETITION, "-v")
-    text = r.stdout[r.stdout.find("fileName"):] if "fileName" in r.stdout else ""
-    return list(csv.DictReader(io.StringIO(text)))
+    # the header is `ref,fileName,date,...` (CLI 2.x) or `fileName,date,...` (1.x): start at the header LINE, not at the word
+    lines = r.stdout.splitlines()
+    head = next((i for i, l in enumerate(lines) if l.startswith(("ref,fileName", "fileName,"))), None)
+    text = "\n".join(lines[head:]) if head is not None else ""
+    return [{k: v for k, v in row.items() if k} for row in csv.DictReader(io.StringIO(text))]
 
 
 def push_with_retry(pkg: Path, tag: str, *, poll_s: int = 60, max_s: int = 6 * 3600, log=print) -> str:

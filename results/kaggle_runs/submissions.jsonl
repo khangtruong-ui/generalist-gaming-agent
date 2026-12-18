@@ -3,3 +3,5 @@
 {"notebook": "submissions/sub_008.ipynb", "slug": "gga-sub-008", "version": "1", "commit_status": "COMPLETE", "message": "sub_008 scene-guard", "has_parquet": true}
 {"notebook": "submissions/sub_009.ipynb", "slug": "gga-sub-009", "version": "1", "commit_status": "COMPLETE", "message": "sub_009 turn-batch", "has_parquet": true}
 {"notebook": "submissions/sub_010.ipynb", "slug": "gga-sub-010", "version": "1", "commit_status": "COMPLETE", "message": "sub_010 robustness-bundle", "has_parquet": true}
+{"notebook": "submissions/sub_015.ipynb", "slug": "gga-sub-015", "version": "1", "commit_status": "COMPLETE", "message": "sub_015 turn-think: 500-token coach reasoning in turns mode", "has_parquet": true}
+{"notebook": "submissions/sub_001.ipynb", "slug": "gga-sub-001", "version": "1", "commit_status": "COMPLETE", "message": "sub_001 clean-control (solver-free base)", "has_parquet": true}

@@ -6,6 +6,7 @@ mixins directly. Needs GGA_ROOT (competition kit root) on the environment, like 
 
 from __future__ import annotations
 
+import ast
 import io
 import os
 import sys
@@ -219,6 +220,66 @@ def test_bundle_has_every_lever_and_mro_is_sane():
     for m in ("StagnationMixin", "SceneGuardMixin", "TurnBatchMixin", "RevisionAgent"):
         assert m in names, names
     assert "coach_think_for" in ns and "OFF-GAME" in ns["OFFGAME_NOTE"] and "at most 6 moves" in ns["SYSTEM_PLAN"]
+
+
+def _req_info():
+    return {"description": "d", "controls": "c", "width": 320, "height": 200, "remaining_s": 500}
+
+
+def _prime(a, ns):
+    a._new_game()
+    a.fbox = None
+    a.prev_small = ns["_small"](Image.new("RGB", (320, 200), (20, 20, 20)))
+    a.frames.append((49.0, jpeg((20, 20, 20))))
+    a.frames.append((50.0, jpeg((30, 20, 20))))
+    a.ctl = None
+
+
+def test_fast_start_patch_only_reorders_the_weight_preread():
+    base = next(c for c in load_clean_cells() if c.cell_id == "gga-launch").source
+    for key, fast in (("clean-control", False), ("fast-start", True), ("actor-turns", True), ("turn-think", True)):
+        cells = make_notebook_cells(next(v for v in ALL_VARIANTS if v.key == key), "x.ipynb")
+        src = next(c for c in cells if c.get("id") == "gga-launch").source
+        assert src.count("threading.Thread(target=precache") == 1, key
+        assert ('"threads": 8' in src) is fast and ('"threads": 3' in src) is (not fast), key
+        if fast:
+            # the weight thread starts before the wheel pre-read and before the bundle extraction (_prepare_flashnext)
+            assert src.index("threading.Thread(target=precache") < src.index("precache(str(WHEELHOUSE_DIR))") < src.index("_prepare_flashnext(str(FLASH_MODEL_DIR)")
+        ast.parse(src)
+    assert base.count("precache(") >= 2
+
+
+def test_actor_turns_releases_the_turn_hold():
+    ns, a = agent_ns("actor-turns")
+    assert ns["ACTOR_PLAYS_TURNS"] is True
+    ns0, a0 = agent_ns("clean-control")
+    assert "ACTOR_PLAYS_TURNS" not in ns0
+    for agent in (a, a0):
+        agent._new_game()
+        agent.desc = "A turn-based roguelike with moves left"
+        agent.notes = "SCREEN: map"
+        agent.last_elapsed = 12.0
+        agent.idle_live_streak, agent.turn_live_prev = 0, 0.0
+        agent._turn_advice({"MODE": "turns", "ACT": "click 400 500"})
+    assert a.turn_hold is False and a.turn_ops is None
+    assert a0.turn_hold is True and a0.turn_ops          # control: the coach's move is the only input
+
+
+def test_turn_think_caps_only_inside_the_turn_hold():
+    ns, a = agent_ns("turn-think")
+    assert ns["coach_think_now"]() == 2000 and ns["COACH_THINK_NOW"] is None
+    _prime(a, ns)
+    a.turn_hold = False
+    a._plan_request(_req_info(), 50.0, "")
+    assert ns["COACH_THINK_NOW"] is None and ns["coach_think_now"]() == 2000
+    a.turn_hold = True
+    a._plan_request(_req_info(), 60.0, "")
+    assert ns["COACH_THINK_NOW"] == 500 and ns["coach_think_now"]() == 500 and a.turn_think_calls == 1
+    a.turn_hold = False
+    a._plan_request(_req_info(), 70.0, "")
+    assert ns["COACH_THINK_NOW"] is None
+    cell = next(c for c in make_notebook_cells(next(v for v in ALL_VARIANTS if v.key == "turn-think"), "x.ipynb") if c.get("id") == "gga-backend")
+    assert cell.source.count("coach_think_now() + int(max_new)") == 1
 
 
 def test_metadata_and_preflight():

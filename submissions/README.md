@@ -74,3 +74,26 @@ Decision rules for batch 2 (read after >=3 reads each; compare with sub_001's re
 1. Adopt a single lever (006/007/008/009) if its mean beats sub_001 by >0.03 with no extra failed games.
 2. `sub_010` is kept only if it beats every single lever it contains (006, 008, 009 and sub_003).
 3. 006 and 007 pull the coach budget in opposite directions: keep at most one; the run-log lines `coach thinking so far:` (calls / fallbacks / seconds) show which behaved as described.
+
+
+---
+
+# Batch 3 (`sub_011` - `sub_013`, DISCARDED) and batch 4 (`sub_014`, `sub_015`), session of 2026-12-16/17
+
+The session ran on a tiny GCP VM (no model, no browser): plumbing is unit-tested (`src/test_variants.py`), everything else is measured by in-kernel evals on the RTX PRO 6000
+(`METHODOLOGY.md` section 11, `results/kernel_eval/report_batch_cd.md`). All notebooks are built from the same base as before (public notebook `goodpjw2008/...lb-0-388` v20 minus its four
+scripted sample-game solvers; identical pinned inputs and `gga-preflight`). Control for every comparison: **`sub_001`** (re-measured in the same window: startup 432 s).
+
+| ID | File | Variant | Change vs sub_001 | Real-model eval (4 games x 10 min) | Status |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| 11 | `sub_011.ipynb` | fast-start | weight pre-read from t=0 with 8 readers (gameplay identical) | model ready at 2379 s and 2556 s in two runs (limit 900 s): 5x SLOWER than the control's 424-551 s | **discarded, do not submit** |
+| 12 | `sub_012.ipynb` | actor-turns + fast-start | 014's change plus the bad startup change | model never ready in the run | **discarded** (superseded by 014) |
+| 13 | `sub_013.ipynb` | turn-think + fast-start | 015's change plus the bad startup change | not run (deleted from the queue) | **discarded** (superseded by 015) |
+| 14 | `sub_014.ipynb` | actor-turns | a coach reply `MODE: turns` no longer freezes the actor: the coach steers through notes, the actor plays every step | startup 424 s; blarglike `turn-wait` 2092 -> 0 of ~1400-2700 steps, stuck 0.65 -> 0.30; 0 refused, p95 step 0.2-0.65 s | **candidate**; 2 public reads 0.145 / 0.135 (control 0.143): no visible difference |
+| 15 | `sub_015.ipynb` | turn-think | coach thinking capped at 500 tokens while the turn hold is on | startup 551 s; blarglike `turn-wait` 2092 -> 1215, stuck 0.65 -> 0.49; 0 refused | lower-risk alternative of 014 (kernel `gga-sub-015`); 1 public read 0.159 |
+
+Decision rules: (1) adopt `sub_014` over `sub_001` only if the mean of >=3 public reads is >0.03 above `sub_001`'s reads (single reads move +-0.04: `sub_001`-class reads so far 0.155-0.201). The eval proves the mechanism (no more
+turn-wait skipping), not a higher score. (2) `sub_015` is an alternative remedy for the same bottleneck: keep at most one of 014 / 015. (3) Never ship the startup change of 011 (METHODOLOGY 11.2).
+
+**Reads (2026-12-17, UTC):** sub_001 0.143 / 0.176 (mean 0.16), sub_014 0.145 / 0.135 (0.140), sub_015 0.159. All within noise of each other and of the batch-2 reads (0.136-0.155); blarglike is 1 of 16 public games, so a turn-mode fix cannot move
+the public mean by more than ~0.02. The case for 014 / 015 is mechanical (turn-wait 2092 -> 0 / 1215 steps on the real model), to be paid on the private board. No candidate beats the control's reads (sub_001 mean 0.16). The mechanical turn-mode fix is a bet on the private board only: `sub_015` is the lower-risk version (n=1 read 0.159), `sub_014` the stronger; otherwise keep `sub_001`.

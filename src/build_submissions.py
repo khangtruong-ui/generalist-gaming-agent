@@ -82,6 +82,10 @@ MEASURED = {
     "b": ("Measured on a real RTX PRO 6000 kernel session (4 sample games x 10 min, real Qwen3.8-Flash-Next server): startup, "
           "latency, refusals, VRAM and traces are in `results/kernel_eval/` and `METHODOLOGY.md` section 10. Game scores cannot be "
           "read locally (the public kit has no score readers); only the public LB scores this notebook."),
+    "d": ("Batch 4 (2026-12-17): same as batch 3 but without the startup change; measured by in-kernel evals on the RTX PRO 6000 "
+          "(`results/kernel_eval/`, `METHODOLOGY.md` section 11); game scores exist only on the public LB."),
+    "c": ("Batch 3 (2026-12-17): built on a GCP VM that cannot run the model; plumbing is unit-tested locally and startup/latency/behaviour are "
+          "measured by an in-kernel eval on the RTX PRO 6000 (`results/kernel_eval/`, `METHODOLOGY.md` section 11). Game scores exist only on the public LB."),
 }
 
 
@@ -111,7 +115,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--submissions-dir", default="submissions")
-    ap.add_argument("--batch", default="a", choices=sorted(BATCHES), help="a = sub_001..005, b = the next five (never rebuild a finished batch)")
+    ap.add_argument("--batch", default="a", choices=sorted(BATCHES), help="a = sub_001..005, b = sub_006..010, c = sub_011..013, d = sub_014..015 (never rebuild a finished batch)")
     args = ap.parse_args()
 
     variants = BATCHES[args.batch]
