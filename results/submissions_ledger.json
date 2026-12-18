@@ -74,8 +74,8 @@
           "errors": 1
         }
       },
-      "public_lb": 0.143,
-      "status": "scored: 1 public read(s) [0.143], mean 0.143 (single reads move +-0.04)",
+      "public_lb": 0.159,
+      "status": "scored: 2 public read(s) [0.143, 0.176], mean 0.159 (single reads move +-0.04)",
       "local_eval_vlm_standin": {
         "kind": "REAL Qwen3-VL-4B-Instruct fp16 on 2x Tesla T4 (no thinking mode, trimmed history); behaviour/format only, NO score available locally, does not transfer to the 125B model",
         "games": 4,
@@ -240,6 +240,13 @@
           "date": "2026-12-17 11:24:21",
           "description": "sub_001 clean-control (solver-free base) - control read",
           "public_lb": 0.143,
+          "mapping": "message names the notebook"
+        },
+        {
+          "ref": "60021046",
+          "date": "2026-12-17 17:28:17",
+          "description": "sub_001 clean-control (read 2 of the same kernel version)",
+          "public_lb": 0.176,
           "mapping": "message names the notebook"
         }
       ]
@@ -2448,6 +2455,12 @@
     }
   ],
   "public_lb_reads_all": [
+    {
+      "ref": "60021046",
+      "date": "2026-12-17 17:28:17",
+      "description": "sub_001 clean-control (read 2 of the same kernel version)",
+      "public_lb": 0.176
+    },
     {
       "ref": "60007961",
       "date": "2026-12-17 11:24:26",

@@ -28,6 +28,12 @@ A 4x10-min eval costs ~50 min of session plus 40-100 min of queueing. One run is
 * `kaggle_ops.list_submissions` mis-parsed CLI 2.x output (header `ref,fileName,...`), so `pending_count()` was always 0 before 2026-12-17; fixed + tested. A scored rerun of one submission can stay PENDING >5 h.
 * `commit-submit` pushes + waits + submits one notebook; `pipeline` with `"submit": false` only creates the kernel version; `submit-queue` (needs the version) fires when <2 pending.
 
+## Reading logs (context-safe) and what the CLI can NOT see
+* Raw `cat`/`tail` of kernel logs wastes context: `serve.log` has a 10-17 KB `server_args=` line, JSON-lines logs have 2 KB lines. Use `python3 .agents/skills/kaggle-kernel-gpu-eval/scripts/klog.py FILE` (summary of startup/ready/error events), `-g 'regex' -n 20 -w 160` (matches only), `--tail 15`. Handles `.gz`. Same rule for `grep`: always `grep -o ... | cut -c1-200`.
+* `kaggle kernels output|logs <slug>` returns only the LATEST COMMIT/EVAL run (for `gga-sub-NNN`: a 4 KB placeholder log, 40 s). The log of a **scored rerun is never available** through the CLI/API; `kaggle competitions submissions <comp> --format json` shows only status + score (+ description). There is no cancel command in the CLI (`kernels` has list/files/get/init/push/output/status/logs/delete/topics).
+* A kernel page that shows **"Cancelling"** (seen 2026-12-17 for `gga-sub-001` after its scored rerun) is a web-UI-only state: the API still said COMPLETE for the kernel and the submission (score 0.176 arrived). Do not delete the kernel to clear it (that destroys the submittable version); cancel the session in the UI. A leftover session would only matter if `kaggle kernels push` answers `Maximum batch GPU session count of 2 reached` while `kaggle kernels list --mine` shows nothing queued/running: then free it in the UI.
+* Check a kernel with `kaggle kernels status <slug>` (one line) and a submission with the JSON format; fetch full outputs only for eval kernels you need (`kaggle_ops.fetch`).
+
 ## Workflow
 ```bash
 python3 src/test_kaggle_ops.py && python3 src/test_kernel_eval.py            # offline checks first (CPU box, needs GGA_ROOT kit mirror)

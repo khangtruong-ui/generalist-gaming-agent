@@ -304,11 +304,14 @@ readings across 10 real runs vary 2-5x between runs of the same code (asteroid m
 ### 11.5 Public-LB reads collected (solver-free notebooks; `kaggle competitions submissions generalist-gaming-agent -v`, UTC)
 | Notebook | Variant | Reads | Mean | Submitted |
 | :-- | :-- | :-- | --: | :-- |
-| sub_001 | clean-control | 0.143 (+ a second read pending at the time of writing: ref 60021046, submitted 17:28) | 0.143 | 2026-12-17 11:24 |
+| sub_001 | clean-control | 0.143, 0.176 | 0.16 | 2026-12-17 11:24 / 17:28 |
 | sub_014 | actor-turns | 0.145, 0.135 | 0.140 | 2026-12-17 05:05 / 05:07 |
 | sub_015 | turn-think | 0.159 | 0.159 | 2026-12-17 11:24 |
 | sub_006 / 007 / 008 / 010 | batch 2 | 0.136 / 0.147 / 0.155 / 0.149 (one read each; 006/007 mapped from the user's "Submission NNN" messages) | | 2026-12-16 |
 | user's own v1 / v2 / v3 / 22:52 submission | notebooks not recorded | 0.201 / 0.197 / 0.129 / 0.134 | | 2026-12-15/16 |
 
-**Reading:** twelve solver-free reads of eight different notebooks span 0.129-0.201 (sd of the same-code pairs ~0.01-0.05); the control (0.143), actor-turns (0.140) and turn-think (0.159) are indistinguishable. This is expected from the arithmetic:
+**Reading:** twelve solver-free reads of eight different notebooks span 0.129-0.201 (sd of the same-code pairs ~0.01-0.05); the control (0.143 / 0.176, mean 0.16), actor-turns (0.140) and turn-think (0.159) are indistinguishable (the two control reads alone differ by 0.033). This is expected from the arithmetic:
 blarglike is 1 of the 16 public games, so even raising its score by 0.3 moves the average by ~0.02, below the single-read noise. The evidence for 014/015 is the *mechanism* (section 11.3, measured on the real model), not the public LB; it can only show up on the private LB (16 hidden games, a few of them turn-based). Rank of risk: 015 changes the least (it keeps the coach as mover, ~42% fewer wait steps), 014 changes the most (hold off, stuck 0.30).
+
+### 11.6 Follow-up (2026-12-18): stuck "Cancelling" session and log reading
+The user saw `gga-sub-001` stuck at "Cancelling" in the Kaggle UI after yesterday's scored rerun. Through the API everything was final: kernel status COMPLETE for `gga-sub-001/014/015` and all eval kernels, submission 60021046 COMPLETE with 0.176. The CLI exposes no scored-rerun log and no cancel command, so the state can only be cleared in the UI (details and the leftover-session test in the `kaggle-kernel-gpu-eval` skill). New helper `klog.py` keeps log reading small (the raw serve log has a 17 KB line).

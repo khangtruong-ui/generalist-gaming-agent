@@ -31,3 +31,4 @@ Quirks: no `pip`/`venv` out of the box (script apt-installs `python3-venv python
 * Start long jobs with `nohup python -u ... > ~/logs/x.log 2>&1 &`; never `pkill -f` a pattern that matches your own shell (find the pid with `pgrep -f` first).
 * While GPU sessions queue, only 2 slots exist (queued count): put the commit run of a notebook you intend to SUBMIT ahead of further evals, delete queued evals you no longer need (`kaggle kernels delete ref -y`).
 * The 2-pending-submission limit (a rerun took 5+ h) bounds reads per day more than the 5/day cap: pick which notebook gets each read in advance (>=1 control read per day).
+* Read logs with `.agents/skills/kaggle-kernel-gpu-eval/scripts/klog.py` (never raw `cat`/`tail` of serve.log: 10-17 KB lines).
