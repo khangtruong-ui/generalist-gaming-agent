@@ -343,7 +343,7 @@ Expectation, stated up front: both will read within +-0.04 of 0.15; only a >0.03
 Real-model 4 x 10 min (`results/kernel_eval/sub_016`, `sub_017`; first attempts `*_harnessfail` ended after 1 turn because the eval cell expected `Agent.last_coach`; fixed): 4/4 games ok, 0 refused actions, step latency p50/p95 0.04-0.34 / 0.07-0.65 s (same as sub_001), peak VRAM 93.3-93.4 GB, GPU util 64-67%, startup: first pair 449 / 488 s, second pair "slow mode" (weights 636-648 s) with the model answering at 799 / 802 s, i.e. after the 780 s serve cut-off but inside the 900 s limit. Coach calls 159 / 131 with 51 / 48 token-cap fallbacks (32-37%, higher than sub_001's earlier 14-29%).
 | Notebook | Variant | Reads | Submitted |
 | :-- | :-- | :-- | :-- |
-| sub_016 | b2-clean | 0.194 | 2026-12-18 04:44 |
-| sub_017 | b2-genre-tactics | 0.184 | 2026-12-18 06:12 |
+| sub_016 | b2-clean | 0.194, 0.146 (mean 0.170; read 3 pending) | 2026-12-18 04:44 / 10:54 |
+| sub_017 | b2-genre-tactics | 0.184, 0.130 (mean 0.157) | 2026-12-18 06:12 / 12:24 |
 | (control sub_001) | old line | 0.143, 0.176 (mean 0.16) | 2026-12-17 |
-Both B2 reads sit above the sub_001 mean but inside the single-read noise (+-0.04) and the 0.129-0.201 range of the earlier solver-free reads; read 2/3 are queued (`submit-queue`).
+**Reading:** the first reads (0.194, 0.184) sat above the sub_001 mean; the second reads (0.146, 0.130) fell back: the same-code pairs differ by 0.048 and 0.054, larger than any between-notebook gap (sub_016 0.170, sub_017 0.157, sub_001 0.160). Exactly the plateau the public 51-run study describes: B2, the genre prompt and the old line are not separable with 2 reads each, and the daily cap (5 submissions) stopped a third sub_017 read. The B2 line is kept as a valid alternative control; it does not improve the solver-free public score, and no claim of gain is made.

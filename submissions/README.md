@@ -113,3 +113,5 @@ authors themselves cannot tell apart). Deviation from the public code for startu
 | 17 | `sub_017.ipynb` | b2-genre-tactics | +12 genre archetypes in the coach prompt (prompt only) | as above; prompt insertion exec-tested | kernel `gga-sub-017` queued (commit run) |
 
 Decision rules: compare `sub_016` with `sub_001` (0.143 / 0.176); adopt the B2 line only if the mean of >=3 reads is not below sub_001's. Adopt `sub_017` over `sub_016` only if its >=3-read mean is >0.03 higher.
+
+**Reads (2026-12-18, UTC):** sub_016 0.194 / 0.146 (read 3 pending), sub_017 0.184 / 0.130; control sub_001 0.143 / 0.176. Mean gaps (+0.01, -0.003) are far below the 0.03 decision threshold and below the same-code read spread (~0.05): **no variant of this batch is adopted over the control**; sub_016 is an equally valid control built on the better-documented code. Real-model eval: 4/4 games ok, 0 refused, startup 449-800 s (see METHODOLOGY 12.4).

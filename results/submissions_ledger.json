@@ -2469,7 +2469,7 @@
      "sourceId": 1007514
     }
    ],
-   "public_lb": null,
+   "public_lb": 0.17,
    "local_eval": null,
    "kernel_eval": {
     "kind": "REAL Qwen3.8-Flash-Next on SGLang, RTX PRO 6000 kernel session (no game scores)",
@@ -2567,10 +2567,21 @@
      }
     }
    },
-   "status": "submitted 2026-12-18 04:44 UTC (ref 60043157), pending",
+   "status": "2 reads, mean 0.17; no separation from the sub_001 control (0.143/0.176)",
    "kaggle_kernel": "khangtruong1108/gga-sub-016 v3",
    "kaggle_submission": "60043157",
-   "public_lb_reads": []
+   "public_lb_reads": [
+    {
+     "public_lb": 0.194,
+     "submitted": "2026-12-18 04:44",
+     "ref": "60043157"
+    },
+    {
+     "public_lb": 0.146,
+     "submitted": "2026-12-18 10:54",
+     "ref": "60057896"
+    }
+   ]
   },
   {
    "file": "sub_017.ipynb",
@@ -2612,7 +2623,7 @@
      "sourceId": 1007514
     }
    ],
-   "public_lb": null,
+   "public_lb": 0.157,
    "local_eval": null,
    "kernel_eval": {
     "kind": "REAL Qwen3.8-Flash-Next on SGLang, RTX PRO 6000 kernel session (no game scores)",
@@ -2711,10 +2722,21 @@
      }
     }
    },
-   "status": "submitted 2026-12-18 06:12 UTC (ref 60046181), pending",
+   "status": "2 reads, mean 0.157; no separation from the sub_001 control (0.143/0.176)",
    "kaggle_kernel": "khangtruong1108/gga-sub-017 v2",
    "kaggle_submission": "60046181",
-   "public_lb_reads": []
+   "public_lb_reads": [
+    {
+     "public_lb": 0.184,
+     "submitted": "2026-12-18 06:12",
+     "ref": "60046181"
+    },
+    {
+     "public_lb": 0.13,
+     "submitted": "2026-12-18 12:24",
+     "ref": "60061246"
+    }
+   ]
   }
  ],
  "kaggle_reads": [

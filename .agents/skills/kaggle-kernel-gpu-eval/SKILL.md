@@ -28,6 +28,12 @@ A 4x10-min eval costs ~50 min of session plus 40-100 min of queueing. One run is
 * `kaggle_ops.list_submissions` mis-parsed CLI 2.x output (header `ref,fileName,...`), so `pending_count()` was always 0 before 2026-12-17; fixed + tested. A scored rerun of one submission can stay PENDING >5 h.
 * `commit-submit` pushes + waits + submits one notebook; `pipeline` with `"submit": false` only creates the kernel version; `submit-queue` (needs the version) fires when <2 pending.
 
+## Pitfalls found 2026-12-18
+* `kernel_sources` slug renames/cancelled runs: see AGENTS.md "Upstream input trap"; `kaggle kernels files <slug> --page-size 200` shows every file with a ~850-byte placeholder size for other authors' kernels, so it proves presence only, never content.
+* `src/kernel_eval_cell.py` must tolerate the agent class of the notebook under test (`Agent.player` for the solver-router base, `.gemma` and `.notes` for B2's start-step Agent); a mismatch shows as every game ending after 1 turn with `AttributeError` in `eval/summary.json` while startup looks fine: read `games[].error` first.
+* A builder for a new base notebook must emit a `gga-demo` cell (the eval harness swaps it) and keep `gga-config` / `gga-serve` ids.
+* The submit queue fires reads as slots free; 5 submissions per UTC day, so a 4-item queue started mid-day stops at the cap and resumes after 00:00 UTC.
+
 ## Reading logs (context-safe) and what the CLI can NOT see
 * Raw `cat`/`tail` of kernel logs wastes context: `serve.log` has a 10-17 KB `server_args=` line, JSON-lines logs have 2 KB lines. Use `python3 .agents/skills/kaggle-kernel-gpu-eval/scripts/klog.py FILE` (summary of startup/ready/error events), `-g 'regex' -n 20 -w 160` (matches only), `--tail 15`. Handles `.gz`. Same rule for `grep`: always `grep -o ... | cut -c1-200`.
 * `kaggle kernels output|logs <slug>` returns only the LATEST COMMIT/EVAL run (for `gga-sub-NNN`: a 4 KB placeholder log, 40 s). The log of a **scored rerun is never available** through the CLI/API; `kaggle competitions submissions <comp> --format json` shows only status + score (+ description). There is no cancel command in the CLI (`kernels` has list/files/get/init/push/output/status/logs/delete/topics).
