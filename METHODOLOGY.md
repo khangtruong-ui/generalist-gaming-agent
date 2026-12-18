@@ -338,3 +338,12 @@ Expectation, stated up front: both will read within +-0.04 of 0.15; only a >0.03
 * Both commit runs of batch e (v1) failed in `gga-preflight`: `sgl-intel-prebuilt.tar*` missing. Cause: `ozertuu/gga-sglang-cache-builder` was renamed `ozertuu/gga-0-397-sglang-cache-builder` (old slug 404s; the push silently drops the input), and the renamed kernel's latest run was CANCELled, so a v2 push with the new slug failed the same way (kernel has no output while its run is cancelled/queued). The strict pre-flight did its job: ~1 h of queue per failed try, no wasted scored rerun.
 * **Startup without the prebuilt cache** (real model, RTX PRO 6000, `results/kernel_eval/nocache_probe_b2_01/`): serving began at 780 s (`SERVE_AT_S`), model ready only at **1075 s**; SGLang `load_weight` 817 s, `target_verify` graph capture 141 s. With the cache the earlier runs were ready at 424-780 s. So the cache is worth ~5 min and a no-cache notebook would play its first game(s) on scripted probes: do not submit without it. (A third-party 7 GB dataset `yyy1024/gga-sglang-prebuilt` exists; not attached: unvetted code input.)
 * The same eval's games all errored `'Agent' object has no attribute 'player'`: `src/kernel_eval_cell.py` assumed the solver-router `Agent.player`; fixed (`getattr(pilot, 'player') or pilot.gemma`). No B2 gameplay has been measured yet.
+
+### 12.4 Batch e real-model eval and public reads (solver-free; UTC)
+Real-model 4 x 10 min (`results/kernel_eval/sub_016`, `sub_017`; first attempts `*_harnessfail` ended after 1 turn because the eval cell expected `Agent.last_coach`; fixed): 4/4 games ok, 0 refused actions, step latency p50/p95 0.04-0.34 / 0.07-0.65 s (same as sub_001), peak VRAM 93.3-93.4 GB, GPU util 64-67%, startup: first pair 449 / 488 s, second pair "slow mode" (weights 636-648 s) with the model answering at 799 / 802 s, i.e. after the 780 s serve cut-off but inside the 900 s limit. Coach calls 159 / 131 with 51 / 48 token-cap fallbacks (32-37%, higher than sub_001's earlier 14-29%).
+| Notebook | Variant | Reads | Submitted |
+| :-- | :-- | :-- | :-- |
+| sub_016 | b2-clean | 0.194 | 2026-12-18 04:44 |
+| sub_017 | b2-genre-tactics | 0.184 | 2026-12-18 06:12 |
+| (control sub_001) | old line | 0.143, 0.176 (mean 0.16) | 2026-12-17 |
+Both B2 reads sit above the sub_001 mean but inside the single-read noise (+-0.04) and the 0.129-0.201 range of the earlier solver-free reads; read 2/3 are queued (`submit-queue`).
