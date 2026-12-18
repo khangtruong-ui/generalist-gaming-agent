@@ -315,3 +315,26 @@ blarglike is 1 of the 16 public games, so even raising its score by 0.3 moves th
 
 ### 11.6 Follow-up (2026-12-18): stuck "Cancelling" session and log reading
 The user saw `gga-sub-001` stuck at "Cancelling" in the Kaggle UI after yesterday's scored rerun. Through the API everything was final: kernel status COMPLETE for `gga-sub-001/014/015` and all eval kernels, submission 60021046 COMPLETE with 0.176. The CLI exposes no scored-rerun log and no cancel command, so the state can only be cleared in the UI (details and the leftover-session test in the `kaggle-kernel-gpu-eval` skill). New helper `klog.py` keeps log reading small (the raw serve log has a 17 KB line).
+
+
+## 12. Public-notebook audit and batch "e" (session of 2026-12-18)
+
+### 12.1 What the public field shows (read-only audit, `kaggle kernels pull` of 7 notebooks)
+* Every high-scoring public notebook (ozertuu 0.429, kindasomethin 0.415, goodpjw2008 0.414, flexonafft, lopure, areebbb, evgendvorkin, piloli forks) is **one code line**: kindasomethin's stateful coach + fast actor + coach-written controllers on Qwen3.8-Flash-Next, plus the four scripted sample-game solvers. No public notebook uses a different approach; Daniel Franzen (0.588) publishes none.
+* The authors' own repeat measurements show the plateau is noise-limited: goodpjw2008 (`gga-17-versions-no-clear-gain-lb-0-414`) submitted 17 versions 51 times, mean 0.359, sd 0.018, permutation p = 0.74 between versions; its 0.414 title is the best of 51 runs (copy of that code: ~0.37 expected). evgendvorkin's reproductions of the "0.429" notebook read 0.354-0.385; of the 0.415 one 0.352 / 0.363; of the 0.388 one 0.334.
+* **Why our public reads are ~0.14-0.16 and theirs ~0.36:** the sample-game solvers are worth ~+0.2 on the public board and 0 on the private one. Outside the 4 sample games both sides are at ~0.14 average, i.e. no public notebook is measurably better than ours at the part that counts.
+* evgendvorkin's library also ships "specialist solvers" for ~10 other public jam games (Glitched 15, Terraform, Bridge the Gap, ...). Writing game-specific solvers for guessed hidden games is the same hardcoding as the sample-game solvers (AGENTS.md rule 1): not done.
+
+### 12.2 Batch e: rebase on B2 (`src/build_b2.py`, `results/base/goodpjw2008_gga_17_versions_b2.ipynb`)
+B2 is the best-evidenced public code (17 reads, mean 0.367; the base used so far, B14, has mean 0.354 over 9 reads: a 0.013 gap, itself inside the noise). Trace-grounded diffs vs B14: coach REFLECT field after game-overs, controller auto-resume after a hit flash, start-step cap, a stalled-frame second image for the actor, `ACT_SECONDS=0.25`, 16:10/16:9 actor warm-up, no `RevisionAgent` layer.
+**Startup trap found in B2:** its launch cell pre-reads the weights with `threads: 8` (B14: 3). Section 11.2 measured more readers as much slower startup on this hardware, so the build resets it to 3 and `SERVE_AT_S` 13.5 -> 13.0 min. These are the only behavioural-neutral deviations (plus `expanduser` and latency logging).
+| ID | Variant | Change vs sub_016 | Hypothesis |
+| :-- | :-- | :-- | :-- |
+| sub_016 | b2-clean | none | new control for the B2 line; compare with sub_001 (0.143 / 0.176) |
+| sub_017 | b2-genre-tactics | +12 genre archetypes in the coach prompt (text of batch-1 sub_002, which was never submitted) | hidden games span 10 genres; the coach otherwise derives genre rules in its first reply |
+Expectation, stated up front: both will read within +-0.04 of 0.15; only a >0.03 mean gap over >=3 reads counts.
+
+### 12.3 Upstream cache outage and the no-cache startup measurement (2026-12-18)
+* Both commit runs of batch e (v1) failed in `gga-preflight`: `sgl-intel-prebuilt.tar*` missing. Cause: `ozertuu/gga-sglang-cache-builder` was renamed `ozertuu/gga-0-397-sglang-cache-builder` (old slug 404s; the push silently drops the input), and the renamed kernel's latest run was CANCELled, so a v2 push with the new slug failed the same way (kernel has no output while its run is cancelled/queued). The strict pre-flight did its job: ~1 h of queue per failed try, no wasted scored rerun.
+* **Startup without the prebuilt cache** (real model, RTX PRO 6000, `results/kernel_eval/nocache_probe_b2_01/`): serving began at 780 s (`SERVE_AT_S`), model ready only at **1075 s**; SGLang `load_weight` 817 s, `target_verify` graph capture 141 s. With the cache the earlier runs were ready at 424-780 s. So the cache is worth ~5 min and a no-cache notebook would play its first game(s) on scripted probes: do not submit without it. (A third-party 7 GB dataset `yyy1024/gga-sglang-prebuilt` exists; not attached: unvetted code input.)
+* The same eval's games all errored `'Agent' object has no attribute 'player'`: `src/kernel_eval_cell.py` assumed the solver-router `Agent.player`; fixed (`getattr(pilot, 'player') or pilot.gemma`). No B2 gameplay has been measured yet.

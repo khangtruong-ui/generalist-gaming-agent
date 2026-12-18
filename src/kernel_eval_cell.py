@@ -82,7 +82,7 @@ def play_one(game_id, minutes):
     gdir = EVAL_DIR / game_id
     (gdir / 'shots').mkdir(parents=True, exist_ok=True)
     game, pilot = Game(game_id), Agent()
-    agent = pilot.player
+    agent = getattr(pilot, 'player', None) or getattr(pilot, 'gemma', None)   # solver-router base: .player; start-step Agent (B2): .gemma
     rows, replies, errors_seen = [], [], []
     shot_next, wall0 = 0.0, _time.time()
     err = None

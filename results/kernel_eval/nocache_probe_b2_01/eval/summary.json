@@ -1,0 +1,41 @@
+{
+ "startup_s": 780.6,
+ "gpu": [
+  [
+   "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "97887",
+   "580.178.04"
+  ]
+ ],
+ "vram_peak_mib": 90825.0,
+ "games": [
+  {
+   "game": "asteroid_capitalist",
+   "error": "AttributeError(\"'Agent' object has no attribute 'player'\")"
+  },
+  {
+   "game": "blarglike",
+   "error": "AttributeError(\"'Agent' object has no attribute 'player'\")"
+  },
+  {
+   "game": "cavebots",
+   "error": "AttributeError(\"'Agent' object has no attribute 'player'\")"
+  },
+  {
+   "game": "off_line",
+   "error": "AttributeError(\"'Agent' object has no attribute 'player'\")"
+  }
+ ],
+ "coach_stats": {
+  "calls": 0,
+  "fallbacks": 0,
+  "think_chars": 0,
+  "seconds": 0.0,
+  "prompt_tokens": 0,
+  "cached_tokens": 0,
+  "trims": 0,
+  "errors": 0,
+  "think_in_content": 0
+ },
+ "notebook_wall_s": 1078.5
+}

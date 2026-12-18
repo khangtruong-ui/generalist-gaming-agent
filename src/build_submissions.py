@@ -30,7 +30,7 @@ DATA_SOURCES = [
     {"sourceType": "competition", "sourceId": 165501},
     {"sourceType": "datasetVersion", "sourceId": 20134793, "datasetId": 12273106},   # dfranzen/pennyroyal-v253
     {"sourceType": "datasetVersion", "sourceId": 20607874, "datasetId": 12523104},   # carsonrodrigues/py312-portable
-    {"sourceType": "kernelVersion", "sourceId": 374134198},                          # ozertuu/gga-sglang-cache-builder
+    {"sourceType": "kernelVersion", "sourceId": 374134198},                          # ozertuu/gga-0-397-sglang-cache-builder (renamed; the numeric id is the old version, the slug decides what a pushed kernel gets)
     {"sourceType": "modelInstanceVersion", "sourceId": 1007009},                     # dfranzen/albucino-qwen3-8-flash-next-drafter
     {"sourceType": "modelInstanceVersion", "sourceId": 1007514},                     # dfranzen/intel-qwen3.8-flash-next-w4a16-autoround
 ]
@@ -41,7 +41,7 @@ REQUIRED_GLOBS = [
     "kit/wheels",                                              # Playwright wheels + Chromium
     "requirements.lock",                                       # dfranzen/pennyroyal-v253
     "py312-portable",                                          # carsonrodrigues/py312-portable (dir)
-    "sgl-intel-prebuilt.tar*",                                 # ozertuu/gga-sglang-cache-builder output (startup budget)
+    "sgl-intel-prebuilt.tar*",                                 # ozertuu/gga-0-397-sglang-cache-builder output (startup budget)
     "*flash-next-w4a16*/**/model.safetensors.index.json",      # main weights
     "*flash-next-drafter*/**/model.safetensors.index.json",    # MTP drafter
 ]

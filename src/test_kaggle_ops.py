@@ -21,7 +21,7 @@ def test_package_kernel_has_the_three_gpu_settings_and_all_sources():
     assert m["id"] == "someone/gga-sub-006" and m["machine_shape"] == "NvidiaRtxPro6000" and m["docker_image"] == ko.GPU_DOCKER_IMAGE
     assert m["competition_sources"] == ["generalist-gaming-agent"] and m["enable_gpu"] is True and m["enable_internet"] is False
     assert sorted(m["dataset_sources"]) == ["carsonrodrigues/py312-portable", "dfranzen/pennyroyal-v253"]
-    assert m["kernel_sources"] == ["ozertuu/gga-sglang-cache-builder"] and len(m["model_sources"]) == 2
+    assert m["kernel_sources"] == ["ozertuu/gga-0-397-sglang-cache-builder"] and len(m["model_sources"]) == 2
     assert all(s.endswith("/Transformers/default/1") for s in m["model_sources"])
     assert (pkg / "gga-sub-006.ipynb").exists()
 

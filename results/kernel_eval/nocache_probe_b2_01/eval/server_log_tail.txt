@@ -1,0 +1,42 @@
+B
+[2026-12-18 03:13:35] Mamba sparse-prefill v2: one cold-start branch plus final checkpoint
+[2026-12-18 03:13:35] Mamba LRU: refresh checkpoint before final device unlock
+[2026-12-18 03:13:35] Init Unified Radix Cache. Components: (<ComponentType.FULL: 0>, <ComponentType.MAMBA: 2>). Tree Core: UnifiedTreeCore
+[2026-12-18 03:13:35] Tree cache initialized: source=default impl=UnifiedRadixCache hybrid_swa=False hybrid_ssm=True hicache_attached=False streaming_wrapped=False
+[2026-12-18 03:13:35] Engine startup timings (s): load_weight=817.14, kv_cache_allocation=2.21, scheduler_e2e=987.20, cuda_graph={prefill=0.00, decode=0.00, target_verify=141.31, draft_prefill=0.00, draft_decode=9.19, draft_extend=0.97}, tokenizer_e2e=992.34
+[2026-12-18 03:13:35] INFO:     Started server process [699]
+[2026-12-18 03:13:35] INFO:     Waiting for application startup.
+[2026-12-18 03:13:35] Using default chat sampling params from model generation config: {'temperature': 1.0, 'top_k': 20, 'top_p': 0.95}
+[2026-12-18 03:13:35] Running warmup structured_output
+/tmp/sgl-intel/venv/lib/python3.12/site-packages/triton/language/core.py:2284: UserWarning: tl.make_block_ptr is deprecated. Use TensorDescriptor or tl.make_tensor_descriptor instead.
+  warn("tl.make_block_ptr is deprecated. Use TensorDescriptor or tl.make_tensor_descriptor instead.")
+[2026-12-18 03:13:44] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.19, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 7.21
+[2026-12-18 03:13:44] ReqTimeStats(rid=01b67aedd6b54b1e92c6dba2d7b2e98e, input_len=10, cached_input_len=0, output_len=33, attempts=0, type=unified): queue_duration=1.31ms, initial_prefill_elapsed=8221.38ms, post_prefill_elapsed=178.64ms, forward_duration=8400.02ms, entry_time=1797563615.906
+[2026-12-18 03:13:44] Structured-output warmup completed for the built-in JSON schema.
+[2026-12-18 03:13:44] Warmup ended
+[2026-12-18 03:13:44] INFO:     Application startup complete.
+[2026-12-18 03:13:44] INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+[2026-12-18 03:13:45] INFO:     127.0.0.1:57798 - "GET /model_info HTTP/1.1" 200 OK
+[2026-12-18 03:13:47] Triton kernel '_fwd_kernel' took 1.04 s to compile after serving started. Serving-time compilation can stall the engine; pre-compile it during engine init.
+/tmp/sgl-intel/venv/lib/python3.12/site-packages/flashinfer/api_logging.py:2333: RuntimeWarning: CP delta rule heuristic matched but CP dispatch is unavailable: CP delta rule does not support state checkpointing yet; falling back to non-CP delta rule.
+  return _inner(*args, **kwargs)
+[2026-12-18 03:13:47] INFO:     127.0.0.1:57822 - "GET /health HTTP/1.1" 503 Service Unavailable
+[2026-12-18 03:13:51] Prefill batch, #new-seq: 1, #new-token: 128, #cached-token: 0, full token usage: 0.00, mamba usage: 0.25, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 17.22
+[2026-12-18 03:13:51] ReqTimeStats(rid=4111b40f88214818b4d0ed66b99f0cce, input_len=122, cached_input_len=0, output_len=8, attempts=0, type=unified): queue_duration=0.44ms, initial_prefill_elapsed=6111.87ms, post_prefill_elapsed=46.97ms, forward_duration=6158.84ms, entry_time=1797563625.449
+[2026-12-18 03:13:51] INFO:     127.0.0.1:57812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-12-18 03:13:51] Freezing GC in Tokenizer Manager process. gen0: 485->0, gen1: 2397->0, gen2: 988664->0
+[2026-12-18 03:13:51] INFO:     127.0.0.1:56712 - "POST /freeze_gc HTTP/1.1" 200 OK
+[2026-12-18 03:13:51] The server is fired up and ready to roll!
+[2026-12-18 03:13:51] Freezing GC in Scheduler process. gen0: 1048->0, gen1: 5254->0, gen2: 1211479->0
+[2026-12-18 03:13:51] Freezing GC in Detokenizer Manager process. gen0: 451->0, gen1: 1121->0, gen2: 805752->0
+[2026-12-18 03:13:52] ReqTimeStats(rid=HEALTH_CHECK_9091151bd74a4cf99d8658599ee225b4, input_len=1, cached_input_len=0, output_len=1, attempts=0, type=unified): queue_duration=0.44ms, initial_prefill_elapsed=245.76ms, post_prefill_elapsed=0.22ms, forward_duration=245.98ms, entry_time=1797563631.993
+[2026-12-18 03:13:52] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 94.42
+[2026-12-18 03:13:52] INFO:     127.0.0.1:56718 - "GET /health HTTP/1.1" 200 OK
+/tmp/sgl-intel/venv/lib/python3.12/site-packages/flashinfer/api_logging.py:2333: RuntimeWarning: CP delta rule heuristic matched but CP dispatch is unavailable: CP delta rule does not support state checkpointing yet; falling back to non-CP delta rule.
+  return _inner(*args, **kwargs)
+[2026-12-18 03:13:54] Prefill batch, #new-seq: 1, #new-token: 704, #cached-token: 0, full token usage: 0.00, mamba usage: 0.25, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 389.66
+[2026-12-18 03:13:54] ReqTimeStats(rid=ebfc96c6299443ebbab748a2320a0da9, input_len=667, cached_input_len=0, output_len=5, attempts=0, type=unified): queue_duration=0.43ms, initial_prefill_elapsed=936.31ms, post_prefill_elapsed=15.98ms, forward_duration=952.29ms, entry_time=1797563633.109
+[2026-12-18 03:13:54] INFO:     127.0.0.1:56732 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-12-18 03:13:54] Prefill batch, #new-seq: 1, #new-token: 640, #cached-token: 0, full token usage: 0.00, mamba usage: 0.25, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 3559.47
+[2026-12-18 03:13:54] ReqTimeStats(rid=238a376df20f40049fe8b54674da3913, input_len=603, cached_input_len=0, output_len=5, attempts=0, type=unified): queue_duration=0.38ms, initial_prefill_elapsed=123.45ms, post_prefill_elapsed=15.86ms, forward_duration=139.31ms, entry_time=1797563634.102
+[2026-12-18 03:13:54] INFO:     127.0.0.1:56742 - "POST /v1/chat/completions HTTP/1.1" 200 OK

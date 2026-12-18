@@ -97,3 +97,19 @@ turn-wait skipping), not a higher score. (2) `sub_015` is an alternative remedy 
 
 **Reads (2026-12-17, UTC):** sub_001 0.143 / 0.176 (mean 0.16), sub_014 0.145 / 0.135 (0.140), sub_015 0.159. All within noise of each other and of the batch-2 reads (0.136-0.155); blarglike is 1 of 16 public games, so a turn-mode fix cannot move
 the public mean by more than ~0.02. The case for 014 / 015 is mechanical (turn-wait 2092 -> 0 / 1215 steps on the real model), to be paid on the private board. No candidate beats the control's reads (sub_001 mean 0.16). The mechanical turn-mode fix is a bet on the private board only: `sub_015` is the lower-risk version (n=1 read 0.159), `sub_014` the stronger; otherwise keep `sub_001`.
+
+
+---
+
+# Batch 5 / "e" (`sub_016`, `sub_017`), session of 2026-12-18: rebase on the best-evidenced public code (B2)
+
+Built by `python3 src/build_b2.py` from public notebook `goodpjw2008/gga-17-versions-no-clear-gain-lb-0-414` (code "B2": 17 public reads, mean 0.367) **minus its four scripted
+sample-game solvers**; same pinned inputs and `gga-preflight` as before. Audit and reasoning: `METHODOLOGY.md` section 12 (the public field is one code line whose variants the
+authors themselves cannot tell apart). Deviation from the public code for startup safety: weight pre-read threads 8 -> 3, `SERVE_AT_S` 13.0 min.
+
+| ID | File | Variant | Change | Local checks | Kaggle state |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| 16 | `sub_016.ipynb` | b2-clean | none (new control for the B2 line) | validator passed; cells parse; builder pins every patch with an exact-match guard | kernel `gga-sub-016` queued (commit run) |
+| 17 | `sub_017.ipynb` | b2-genre-tactics | +12 genre archetypes in the coach prompt (prompt only) | as above; prompt insertion exec-tested | kernel `gga-sub-017` queued (commit run) |
+
+Decision rules: compare `sub_016` with `sub_001` (0.143 / 0.176); adopt the B2 line only if the mean of >=3 reads is not below sub_001's. Adopt `sub_017` over `sub_016` only if its >=3-read mean is >0.03 higher.
