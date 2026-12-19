@@ -1,0 +1,10 @@
+{
+ "title": "GGA extra games",
+ "id": "khangtruong1108/gga-extra-games",
+ "licenses": [
+  {
+   "name": "CC0-1.0"
+  }
+ ],
+ "subtitle": "Small browser games with page-side score readers for local GGA benchmarking"
+}

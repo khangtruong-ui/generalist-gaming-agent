@@ -1,0 +1,231 @@
+[
+ {
+  "game": "cookie_tycoon",
+  "steps": 224,
+  "wall_s": 64.8,
+  "score": 0.0,
+  "raw": null,
+  "error": null,
+  "speed": 0.999,
+  "state_s": {
+   "menu": 43.1
+  },
+  "observer_failures": null,
+  "agent": "idle"
+ },
+ {
+  "game": "cookie_tycoon",
+  "steps": 224,
+  "wall_s": 61.8,
+  "score": 0.0,
+  "raw": null,
+  "error": null,
+  "speed": 1.0,
+  "state_s": {
+   "menu": 43.2
+  },
+  "observer_failures": null,
+  "agent": "random"
+ },
+ {
+  "game": "dodge_rain",
+  "steps": 224,
+  "wall_s": 61.9,
+  "score": 0.0,
+  "raw": null,
+  "error": null,
+  "speed": 1.0,
+  "state_s": {
+   "menu": 43.2
+  },
+  "observer_failures": null,
+  "agent": "idle"
+ },
+ {
+  "game": "dodge_rain",
+  "steps": 224,
+  "wall_s": 61.8,
+  "score": 0.0425,
+  "raw": 17,
+  "error": null,
+  "speed": 1.0,
+  "state_s": {
+   "playing": 42.2,
+   "terminal": 1.0
+  },
+  "observer_failures": null,
+  "agent": "random"
+ },
+ {
+  "game": "grid_crawler",
+  "steps": 224,
+  "wall_s": 61.8,
+  "score": 0.0,
+  "raw": null,
+  "error": null,
+  "speed": 1.0,
+  "state_s": {
+   "menu": 43.2
+  },
+  "observer_failures": null,
+  "agent": "idle"
+ },
+ {
+  "game": "grid_crawler",
+  "steps": 224,
+  "wall_s": 61.8,
+  "score": 0.016666666666666666,
+  "raw": 1,
+  "error": null,
+  "speed": 0.999,
+  "state_s": {
+   "playing": 40.2,
+   "terminal": 3.0
+  },
+  "observer_failures": null,
+  "agent": "random"
+ },
+ {
+  "game": "lane_hopper",
+  "steps": 224,
+  "wall_s": 61.8,
+  "score": 0.0,
+  "raw": null,
+  "error": null,
+  "speed": 0.999,
+  "state_s": {
+   "menu": 43.1
+  },
+  "observer_failures": null,
+  "agent": "idle"
+ },
+ {
+  "game": "lane_hopper",
+  "steps": 224,
+  "wall_s": 61.8,
+  "score": 0.02666666666666667,
+  "raw": 4,
+  "error": null,
+  "speed": 1.0,
+  "state_s": {
+   "playing": 25.1,
+   "terminal": 18.1
+  },
+  "observer_failures": null,
+  "agent": "random"
+ },
+ {
+  "game": "paddle_breaker",
+  "steps": 224,
+  "wall_s": 61.8,
+  "score": 0.0,
+  "raw": null,
+  "error": null,
+  "speed": 1.0,
+  "state_s": {
+   "menu": 43.2
+  },
+  "observer_failures": null,
+  "agent": "idle"
+ },
+ {
+  "game": "paddle_breaker",
+  "steps": 224,
+  "wall_s": 61.9,
+  "score": 0.26666666666666666,
+  "raw": 80,
+  "error": null,
+  "speed": 1.0,
+  "state_s": {
+   "playing": 42.2,
+   "terminal": 1.0
+  },
+  "observer_failures": null,
+  "agent": "random"
+ },
+ {
+  "game": "pair_match",
+  "steps": 224,
+  "wall_s": 61.8,
+  "score": 0.0,
+  "raw": null,
+  "error": null,
+  "speed": 1.0,
+  "state_s": {
+   "menu": 43.2
+  },
+  "observer_failures": null,
+  "agent": "idle"
+ },
+ {
+  "game": "pair_match",
+  "steps": 224,
+  "wall_s": 61.9,
+  "score": 0.0,
+  "raw": 0,
+  "error": null,
+  "speed": 0.999,
+  "state_s": {
+   "playing": 43.2
+  },
+  "observer_failures": null,
+  "agent": "random"
+ },
+ {
+  "game": "snake_grid",
+  "steps": 224,
+  "wall_s": 61.8,
+  "score": 0.0,
+  "raw": null,
+  "error": null,
+  "speed": 0.999,
+  "state_s": {
+   "menu": 43.1
+  },
+  "observer_failures": null,
+  "agent": "idle"
+ },
+ {
+  "game": "snake_grid",
+  "steps": 224,
+  "wall_s": 61.8,
+  "score": 0.0,
+  "raw": 0,
+  "error": null,
+  "speed": 1.0,
+  "state_s": {
+   "playing": 21.2,
+   "terminal": 22.0
+  },
+  "observer_failures": null,
+  "agent": "random"
+ },
+ {
+  "game": "tile_merge",
+  "steps": 224,
+  "wall_s": 61.8,
+  "score": 0.0,
+  "raw": null,
+  "error": null,
+  "speed": 1.0,
+  "state_s": {
+   "menu": 43.2
+  },
+  "observer_failures": null,
+  "agent": "idle"
+ },
+ {
+  "game": "tile_merge",
+  "steps": 224,
+  "wall_s": 61.9,
+  "score": 0.502,
+  "raw": 1004,
+  "error": null,
+  "speed": 1.0,
+  "state_s": {
+   "playing": 43.2
+  },
+  "observer_failures": null,
+  "agent": "random"
+ }
+]

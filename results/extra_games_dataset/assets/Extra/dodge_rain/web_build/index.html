@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Dodge Rain</title>
+<style>html,body{margin:0;height:100%;background:#12141c;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}canvas{background:#000;display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script>
+// Shared runtime of the GGA extra games (inlined into every index.html by build.py).
+// Fixed 60 Hz update from the page clock (the harness's lockstep clock in evaluation), seeded RNG, keyboard + pointer
+// state, and the score reader the harness polls: globalThis.__ggaGroundTruthRead() -> {state, value}.
+var GGA = (function () {
+  'use strict';
+  var G = {};
+  G.rng = function (seed) {
+    var s = seed >>> 0;
+    return function () { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+  };
+  G.keys = {};
+  G.pressed = [];          // key names pressed since the last update (each press once, even if released before it)
+  G.mouse = { x: 0, y: 0, down: false };
+  G.clicks = [];           // canvas-space points clicked since the last update
+  var canvas = null;
+  function name(e) { return e.code || e.key; }
+  function canvasPoint(e) {
+    var r = canvas.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * canvas.width / r.width, y: (e.clientY - r.top) * canvas.height / r.height };
+  }
+  window.addEventListener('keydown', function (e) {
+    var n = name(e);
+    if (!G.keys[n]) { G.pressed.push(n); }
+    G.keys[n] = true;
+    if (e.key) { G.keys[e.key.toLowerCase()] = true; }
+    if (e.preventDefault && /Arrow|Space/.test(n)) { e.preventDefault(); }
+  });
+  window.addEventListener('keyup', function (e) {
+    G.keys[name(e)] = false;
+    if (e.key) { G.keys[e.key.toLowerCase()] = false; }
+  });
+  window.addEventListener('mousemove', function (e) { if (canvas) { var p = canvasPoint(e); G.mouse.x = p.x; G.mouse.y = p.y; } });
+  window.addEventListener('mousedown', function (e) {
+    if (canvas) { var p = canvasPoint(e); G.mouse.x = p.x; G.mouse.y = p.y; G.mouse.down = true; G.clicks.push(p); }
+  });
+  window.addEventListener('mouseup', function () { G.mouse.down = false; });
+  G.wasPressed = function (n) { return G.pressed.indexOf(n) >= 0; };
+  G.anyPressed = function () { return G.pressed.length > 0; };
+  G.left = function () { return G.keys.ArrowLeft || G.keys.KeyA; };
+  G.right = function () { return G.keys.ArrowRight || G.keys.KeyD; };
+  G.up = function () { return G.keys.ArrowUp || G.keys.KeyW; };
+  G.down = function () { return G.keys.ArrowDown || G.keys.KeyS; };
+  G.inRect = function (p, x, y, w, h) { return p.x >= x && p.x <= x + w && p.y >= y && p.y <= y + h; };
+  G.text = function (ctx, s, x, y, size, color, align) {
+    ctx.font = (size || 16) + 'px monospace'; ctx.fillStyle = color || '#fff'; ctx.textAlign = align || 'left';
+    ctx.textBaseline = 'middle'; ctx.fillText(s, x, y);
+  };
+  G.button = function (ctx, label, x, y, w, h, enabled) {
+    ctx.fillStyle = enabled === false ? '#444' : '#2a7'; ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = '#fff'; ctx.strokeRect(x, y, w, h);
+    G.text(ctx, label, x + w / 2, y + h / 2, 18, '#fff', 'center');
+  };
+  // game: {w, h, update(dt), draw(ctx), state() -> menu|playing|terminal, value() -> number}
+  G.run = function (game) {
+    canvas = document.getElementById('c');
+    canvas.width = game.w; canvas.height = game.h;
+    var ctx = canvas.getContext('2d');
+    var last = null, acc = 0, STEP = 1000 / 60;
+    function frame(ts) {
+      try {
+        if (last === null) { last = ts; }
+        acc += Math.min(100, ts - last); last = ts;
+        while (acc >= STEP) {
+          game.update(1 / 60);
+          G.pressed.length = 0; G.clicks.length = 0;
+          acc -= STEP;
+        }
+        game.draw(ctx);
+      } finally {
+        requestAnimationFrame(frame);       // a bug in one frame must never freeze the page
+      }
+    }
+    globalThis.__ggaGroundTruthRead = function () { return { state: game.state(), value: game.value() }; };
+    requestAnimationFrame(frame);
+  };
+  return G;
+})();
+
+// Dodge Rain: move the blue block, dodge red blocks, catch gold coins. Space starts and restarts.
+(function () {
+  var W = 800, H = 600, PS = 30;
+  var st, rnd, p, things, t, lives, coins, hurt, spawnT, mode = 'menu', attempt = 0;
+  function reset() {
+    rnd = GGA.rng(7); things = []; t = 0; lives = 3; coins = 0; hurt = 0; spawnT = 0;
+    p = { x: W / 2 - PS / 2, y: H - PS - 20 };
+  }
+  var game = {
+    w: W, h: H,
+    update: function (dt) {
+      if (mode === 'menu' || mode === 'over') {
+        if (GGA.wasPressed('Space')) { reset(); mode = 'play'; attempt++; }
+        return;
+      }
+      t += dt;
+      var sp = 320;
+      if (GGA.left()) { p.x -= sp * dt; } if (GGA.right()) { p.x += sp * dt; }
+      if (GGA.up()) { p.y -= sp * dt; } if (GGA.down()) { p.y += sp * dt; }
+      p.x = Math.max(0, Math.min(W - PS, p.x)); p.y = Math.max(H * 0.55, Math.min(H - PS, p.y));
+      spawnT -= dt;
+      if (spawnT <= 0) {
+        spawnT = Math.max(0.18, 0.7 - t * 0.006);
+        var coin = rnd() < 0.28, s = coin ? 20 : 24 + rnd() * 30;
+        things.push({ x: rnd() * (W - s), y: -s, s: s, v: (coin ? 170 : 190) + rnd() * 90 + t * 1.5, coin: coin });
+      }
+      if (hurt > 0) { hurt -= dt; }
+      for (var i = things.length - 1; i >= 0; i--) {
+        var o = things[i]; o.y += o.v * dt;
+        if (o.y > H) { things.splice(i, 1); continue; }
+        if (o.x < p.x + PS && o.x + o.s > p.x && o.y < p.y + PS && o.y + o.s > p.y) {
+          if (o.coin) { coins++; things.splice(i, 1); }
+          else if (hurt <= 0) { lives--; hurt = 1.5; things.splice(i, 1); if (lives <= 0) { mode = 'over'; } }
+        }
+      }
+    },
+    draw: function (c) {
+      c.fillStyle = '#10131f'; c.fillRect(0, 0, W, H);
+      for (var i = 0; i < things.length; i++) { var o = things[i]; c.fillStyle = o.coin ? '#ffd23f' : '#e03c3c'; c.fillRect(o.x, o.y, o.s, o.s); }
+      if (mode !== 'menu') { c.fillStyle = hurt > 0 && Math.floor(hurt * 10) % 2 ? '#9cf' : '#3a8dff'; c.fillRect(p.x, p.y, PS, PS); }
+      GGA.text(c, 'Score ' + game.value() + '   Lives ' + lives + '   Coins ' + coins, 12, 16, 18);
+      if (mode === 'menu') { GGA.text(c, 'DODGE RAIN', W / 2, 220, 48, '#fff', 'center'); GGA.text(c, 'Arrows / WASD move. Catch gold, dodge red.', W / 2, 290, 20, '#ccc', 'center'); GGA.text(c, 'Press Space to start', W / 2, 340, 24, '#7f7', 'center'); }
+      if (mode === 'over') { GGA.text(c, 'GAME OVER  score ' + game.value(), W / 2, 260, 40, '#f77', 'center'); GGA.text(c, 'Press Space to play again', W / 2, 320, 24, '#7f7', 'center'); }
+    },
+    state: function () { return mode === 'menu' ? 'menu' : mode === 'over' ? 'terminal' : 'playing'; },
+    value: function () { return mode === 'menu' ? 0 : coins * 10 + Math.floor(t); }
+  };
+  reset();
+  GGA.run(game);
+})();
+
+</script></body></html>

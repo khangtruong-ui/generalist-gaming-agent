@@ -1,0 +1,81 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+cookie_tycoon: normalization uses a provisional/guessed reference (8000). This is not a calibrated human baseline; configure it after measuring the human run. author estimate: ~6 clicks/s early, then upgrades
+
+cookie_tycoon: normalization uses a provisional/guessed reference (8000). This is not a calibrated human baseline; configure it after measuring the human run. author estimate: ~6 clicks/s early, then upgrades
+cookie_tycoon: normalization uses a provisional/guessed reference (8000). This is not a calibrated human baseline; configure it after measuring the human run. author estimate: ~6 clicks/s early, then upgrades
+
+cookie_tycoon: normalization uses a provisional/guessed reference (8000). This is not a calibrated human baseline; configure it after measuring the human run. author estimate: ~6 clicks/s early, then upgrades
+[smoke] {"game": "cookie_tycoon", "steps": 224, "wall_s": 64.8, "score": 0.0, "raw": null, "error": null, "speed": 0.999, "state_s": {"menu": 43.1}, "observer_failures": null, "agent": "idle"}
+dodge_rain: normalization uses a provisional/guessed reference (400). This is not a calibrated human baseline; configure it after measuring the human run. author estimate: ~25 coins and ~150 s alive
+
+dodge_rain: normalization uses a provisional/guessed reference (400). This is not a calibrated human baseline; configure it after measuring the human run. author estimate: ~25 coins and ~150 s alive
+[smoke] {"game": "cookie_tycoon", "steps": 224, "wall_s": 61.8, "score": 0.0, "raw": null, "error": null, "speed": 1.0, "state_s": {"menu": 43.2}, "observer_failures": null, "agent": "random"}
+dodge_rain: normalization uses a provisional/guessed reference (400). This is not a calibrated human baseline; configure it after measuring the human run. author estimate: ~25 coins and ~150 s alive
+
+dodge_rain: normalization uses a provisional/guessed reference (400). This is not a calibrated human baseline; configure it after measuring the human run. author estimate: ~25 coins and ~150 s alive
+[smoke] {"game": "dodge_rain", "steps": 224, "wall_s": 61.9, "score": 0.0, "raw": null, "error": null, "speed": 1.0, "state_s": {"menu": 43.2}, "observer_failures": null, "agent": "idle"}
+grid_crawler: normalization uses a provisional/guessed reference (60). This is not a calibrated human baseline; configure it after measuring the human run. author estimate: floor 6 with ~9 nutrients
+
+grid_crawler: normalization uses a provisional/guessed reference (60). This is not a calibrated human baseline; configure it after measuring the human run. author estimate: floor 6 with ~9 nutrients
+[smoke] {"game": "dodge_rain", "steps": 224, "wall_s": 61.8, "score": 0.0425, "raw": 17, "error": null, "speed": 1.0, "state_s": {"playing": 42.2, "terminal": 1.0}, "observer_failures": null, "agent": "random"}
+grid_crawler: normalization uses a provisional/guessed reference (60). This is not a calibrated human baseline; configure it after measuring the human run. author estimate: floor 6 with ~9 nutrients
+
+grid_crawler: normalization uses a provisional/guessed reference (60). This is not a calibrated human baseline; configure it after measuring the human run. author estimate: floor 6 with ~9 nutrients
+[smoke] {"game": "grid_crawler", "steps": 224, "wall_s": 61.8, "score": 0.0, "raw": null, "error": null, "speed": 1.0, "state_s": {"menu": 43.2}, "observer_failures": null, "agent": "idle"}
+lane_hopper: normalization uses a provisional/guessed reference (150). This is not a calibrated human baseline; configure it after measuring the human run. author estimate: ~10 crossings in one attempt
+
+lane_hopper: normalization uses a provisional/guessed reference (150). This is not a calibrated human baseline; configure it after measuring the human run. author estimate: ~10 crossings in one attempt
+[smoke] {"game": "grid_crawler", "steps": 224, "wall_s": 61.8, "score": 0.016666666666666666, "raw": 1, "error": null, "speed": 0.999, "state_s": {"playing": 40.2, "terminal": 3.0}, "observer_failures": null, "agent": "random"}
+lane_hopper: normalization uses a provisional/guessed reference (150). This is not a calibrated human baseline; configure it after measuring the human run. author estimate: ~10 crossings in one attempt
+
+lane_hopper: normalization uses a provisional/guessed reference (150). This is not a calibrated human baseline; configure it after measuring the human run. author estimate: ~10 crossings in one attempt
+[smoke] {"game": "lane_hopper", "steps": 224, "wall_s": 61.8, "score": 0.0, "raw": null, "error": null, "speed": 0.999, "state_s": {"menu": 43.1}, "observer_failures": null, "agent": "idle"}
+paddle_breaker: normalization uses a provisional/guessed reference (300). This is not a calibrated human baseline; configure it after measuring the human run. author estimate: 30 of 50 bricks
+
+paddle_breaker: normalization uses a provisional/guessed reference (300). This is not a calibrated human baseline; configure it after measuring the human run. author estimate: 30 of 50 bricks
+[smoke] {"game": "lane_hopper", "steps": 224, "wall_s": 61.8, "score": 0.02666666666666667, "raw": 4, "error": null, "speed": 1.0, "state_s": {"playing": 25.1, "terminal": 18.1}, "observer_failures": null, "agent": "random"}
+paddle_breaker: normalization uses a provisional/guessed reference (300). This is not a calibrated human baseline; configure it after measuring the human run. author estimate: 30 of 50 bricks
+
+paddle_breaker: normalization uses a provisional/guessed reference (300). This is not a calibrated human baseline; configure it after measuring the human run. author estimate: 30 of 50 bricks
+[smoke] {"game": "paddle_breaker", "steps": 224, "wall_s": 61.8, "score": 0.0, "raw": null, "error": null, "speed": 1.0, "state_s": {"menu": 43.2}, "observer_failures": null, "agent": "idle"}
+pair_match: normalization uses a provisional/guessed reference (4000). This is not a calibrated human baseline; configure it after measuring the human run. author estimate: ~5 boards in 10 minutes
+
+pair_match: normalization uses a provisional/guessed reference (4000). This is not a calibrated human baseline; configure it after measuring the human run. author estimate: ~5 boards in 10 minutes
+[smoke] {"game": "paddle_breaker", "steps": 224, "wall_s": 61.9, "score": 0.26666666666666666, "raw": 80, "error": null, "speed": 1.0, "state_s": {"playing": 42.2, "terminal": 1.0}, "observer_failures": null, "agent": "random"}
+pair_match: normalization uses a provisional/guessed reference (4000). This is not a calibrated human baseline; configure it after measuring the human run. author estimate: ~5 boards in 10 minutes
+
+pair_match: normalization uses a provisional/guessed reference (4000). This is not a calibrated human baseline; configure it after measuring the human run. author estimate: ~5 boards in 10 minutes
+[smoke] {"game": "pair_match", "steps": 224, "wall_s": 61.8, "score": 0.0, "raw": null, "error": null, "speed": 1.0, "state_s": {"menu": 43.2}, "observer_failures": null, "agent": "idle"}
+snake_grid: normalization uses a provisional/guessed reference (25). This is not a calibrated human baseline; configure it after measuring the human run. author estimate of a good human attempt
+
+snake_grid: normalization uses a provisional/guessed reference (25). This is not a calibrated human baseline; configure it after measuring the human run. author estimate of a good human attempt
+[smoke] {"game": "pair_match", "steps": 224, "wall_s": 61.9, "score": 0.0, "raw": 0, "error": null, "speed": 0.999, "state_s": {"playing": 43.2}, "observer_failures": null, "agent": "random"}
+snake_grid: normalization uses a provisional/guessed reference (25). This is not a calibrated human baseline; configure it after measuring the human run. author estimate of a good human attempt
+
+snake_grid: normalization uses a provisional/guessed reference (25). This is not a calibrated human baseline; configure it after measuring the human run. author estimate of a good human attempt
+[smoke] {"game": "snake_grid", "steps": 224, "wall_s": 61.8, "score": 0.0, "raw": null, "error": null, "speed": 0.999, "state_s": {"menu": 43.1}, "observer_failures": null, "agent": "idle"}
+tile_merge: normalization uses a provisional/guessed reference (2000). This is not a calibrated human baseline; configure it after measuring the human run. author estimate of a casual human best run
+
+tile_merge: normalization uses a provisional/guessed reference (2000). This is not a calibrated human baseline; configure it after measuring the human run. author estimate of a casual human best run
+[smoke] {"game": "snake_grid", "steps": 224, "wall_s": 61.8, "score": 0.0, "raw": 0, "error": null, "speed": 1.0, "state_s": {"playing": 21.2, "terminal": 22.0}, "observer_failures": null, "agent": "random"}
+tile_merge: normalization uses a provisional/guessed reference (2000). This is not a calibrated human baseline; configure it after measuring the human run. author estimate of a casual human best run
+
+tile_merge: normalization uses a provisional/guessed reference (2000). This is not a calibrated human baseline; configure it after measuring the human run. author estimate of a casual human best run
+[smoke] {"game": "tile_merge", "steps": 224, "wall_s": 61.8, "score": 0.0, "raw": null, "error": null, "speed": 1.0, "state_s": {"menu": 43.2}, "observer_failures": null, "agent": "idle"}
+[smoke] {"game": "tile_merge", "steps": 224, "wall_s": 61.9, "score": 0.502, "raw": 1004, "error": null, "speed": 1.0, "state_s": {"playing": 43.2}, "observer_failures": null, "agent": "random"}
+[smoke] DONE
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 19866 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 319235 bytes to __results__.html

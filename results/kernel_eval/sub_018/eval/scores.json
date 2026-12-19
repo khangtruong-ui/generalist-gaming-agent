@@ -1,0 +1,40 @@
+{
+ "games": {
+  "cookie_tycoon": {
+   "score": 1.0,
+   "raw_best": 133115
+  },
+  "dodge_rain": {
+   "score": 0.27,
+   "raw_best": 108
+  },
+  "grid_crawler": {
+   "score": 0.1,
+   "raw_best": 6
+  },
+  "lane_hopper": {
+   "score": 0.1,
+   "raw_best": 15
+  },
+  "paddle_breaker": {
+   "score": 1.0,
+   "raw_best": 450
+  },
+  "pair_match": {
+   "score": 0.0125,
+   "raw_best": 50
+  },
+  "snake_grid": {
+   "score": 0.08,
+   "raw_best": 2
+  },
+  "tile_merge": {
+   "score": 0.193,
+   "raw_best": 2316
+  }
+ },
+ "mean_score": 0.3444,
+ "n_scored": 8,
+ "n_played": 12,
+ "note": "mean over the games that have a reader (the extra games); the 4 sample games are unscored locally"
+}

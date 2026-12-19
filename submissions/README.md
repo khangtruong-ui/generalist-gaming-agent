@@ -115,3 +115,25 @@ authors themselves cannot tell apart). Deviation from the public code for startu
 Decision rules: compare `sub_016` with `sub_001` (0.143 / 0.176); adopt the B2 line only if the mean of >=3 reads is not below sub_001's. Adopt `sub_017` over `sub_016` only if its >=3-read mean is >0.03 higher.
 
 **Reads (2026-12-18, UTC):** sub_016 0.194 / 0.146 / 0.127 (mean 0.156), sub_017 0.184 / 0.130; control sub_001 0.143 / 0.176. Mean gaps (-0.004, -0.003) are far below the 0.03 decision threshold and below the same-code read spread (~0.05): **no variant of this batch is adopted over the control**; sub_016 is an equally valid control built on the better-documented code. Real-model eval: 4/4 games ok, 0 refused, startup 449-800 s (see METHODOLOGY 12.4).
+
+
+---
+
+# Batch 6 / "f" (`sub_018`..`sub_022`), session of 2026-12-19: modular agent, bug fixes, structural levers
+
+Built by `python3 src/package_agent.py build` from the plain modules in `src/agent/` (no `replace_once` patching any more) with the flags of `src/candidates.py`.
+Same pinned inputs and `gga-preflight` as `sub_016` (upstream cache kernel; `--cache own` switches to our own builder once it has run, `src/inputs.py`).
+Evaluation: `python3 src/kernel_eval.py run submissions/sub_0XX.ipynb --games bench` plays the 4 sample games and the 8 **scored** extra games (`results/extra_games_dataset/`,
+Kaggle dataset `khangtruong1108/gga-extra-games`); compare runs with `python3 src/score_report.py compare`. Notes: `METHODOLOGY.md` section 13.
+
+| ID | File | Candidate key | Change vs `sub_016` | Hypothesis in one line |
+| :-- | :-- | :-- | :-- | :-- |
+| 18 | `sub_018.ipynb` | b2-fixed | 4 bug fixes only | the control of this batch: truncated controllers rejected, held replies kept, turn lockup released, adaptive coach budget |
+| 19 | `sub_019.ipynb` | b2-fixed-grounding | + probe + click overlay (levers 1, 2) | an input -> effect table and a visible last click let the coach/actor stop guessing |
+| 20 | `sub_020.ipynb` | b2-fixed-controllers | + perception primitives + watchdog (levers 3, 4) | controllers that can see textured/grid scenes and get handed back when blind |
+| 21 | `sub_021.ipynb` | b2-fixed-lean-coach | + 768 px coach images + chunked prefill 2048 (lever 5) | fewer actor stalls behind coach prefills |
+| 22 | `sub_022.ipynb` | b2-fixed-all-levers | all of the above | upper bound; submit only if no single-lever arm regresses |
+
+Decision rules: see each entry in `results/submissions_ledger.json`. Nothing here has a public read yet; the real-model benchmark runs are logged in `METHODOLOGY.md` section 13.
+
+| 23 | `sub_023.ipynb` | b2-fixed-owncache | same agent as `sub_018`, **own cache** (`khangtruong1108/gga-sglang-cache-builder` v1 = kernelVersion 384806327) | startup check of our own prebuilt SGLang cache (builder: model ready at 540 s, 7.22 GB `tar.gz`, packed in 83 s) |

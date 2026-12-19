@@ -47,6 +47,7 @@ Systematically maximize zero-shot generalization and average human-normalized sc
 6. **Public LB != generalization:** most public GGA notebooks route the 4 sample games to scripted solvers (inflating the public board ~+0.2 and worth 0 on the private board) and single reads are noisy (+-0.02..0.05). Never compare a solver-free notebook with a title number; use >=3 reads per candidate and compare against a solver-free control.
 6b. **Public notebooks are one code line (audited 2026-12-18, `METHODOLOGY.md` 12):** every top public notebook is the kindasomethin/ozertuu stateful coach + fast actor + controller line; the authors' own 51-run study cannot separate 17 variants (p=0.74). Re-auditing it or swapping to another fork will not move the real score; only a structurally different lever or more reads can. Do not write game-specific solvers for guessed hidden games either (rule 1).
 7. **Check the Submission Ledger Before Designing Variants:** Always read `submissions/README.md`, `results/submissions_ledger.json`, and (when available) read-only `kaggle competitions submissions generalist-gaming-agent` before designing a new batch of candidates so variants build cumulatively on observed evidence.
+8. **Agent code lives in `src/agent/` (2026-12-19):** change it there (flag + test + `src/candidates.py` entry) and emit notebooks only with `src/package_agent.py`; never patch notebook text. Local scores come from the 8 extra games (`--games bench|extra`, skill `gga-agent-modules`); the 4 sample games stay unscored. Same-agent run-to-run noise on the 8-game mean is ~0.09, so compare arms with >= 3 runs and read mechanism metrics (fallback / cached share, turn-wait, startup).
 
 ---
 
@@ -62,7 +63,7 @@ Systematically maximize zero-shot generalization and average human-normalized sc
 ├── pyproject.toml            # Lightweight package metadata (src/)
 ├── requirements.txt          # Core lightweight tooling dependencies
 ├── .agents/skills/           # Modular operational skills & helper scripts
-├── src/                      # All agent modules, evaluators, monitors, and submission builders
+├── src/                      # agent/ (plain modules), candidates.py + package_agent.py (packager), extra_games/, tests/, evaluators, monitors
 ├── submissions/              # Candidate Kaggle notebooks: sub_001.ipynb, sub_002.ipynb, ...
 └── results/                  # Structured trial logs, eval summaries, telemetry, submissions_ledger.json
 ```
@@ -96,7 +97,7 @@ A pushed kernel gets the RTX PRO 6000 only if its metadata has competition sourc
 The session may run on a GCP VM with ~1 GB RAM, 2 vCPU, ~5 GB free disk and no GPU. **Never delete or stop it**; watch `df -h /`, limit network egress, run nothing CPU/disk-heavy (no browsers, no model servers, no full 356 MB kit).
 It only edits, builds notebooks, unit-tests (`GGA_ROOT` = 100 KB mini kit), calls the Kaggle CLI (venv `~/venv-kaggle`), and waits on kernels: real-model evals, commit runs and scored reruns are the only heavy work (one wait = `sleep 599` with `timeout: 600000`). Prune fetched eval results before committing; push once.
 
-**Upstream input trap (2026-12-18):** the kernel input `ozertuu/gga-sglang-cache-builder` was renamed `ozertuu/gga-0-397-sglang-cache-builder`; the old slug silently drops out of a push and `gga-preflight` then fails after a ~1 h queue. Before every push check `kaggle kernels status <slug>` of each `kernel_sources` entry (must be COMPLETE, not RUNNING/CANCEL). Without the prebuilt cache the model is ready at ~1075 s (> 900 s limit).
+**Upstream input trap (2026-12-18):** the kernel input `ozertuu/gga-sglang-cache-builder` was renamed `ozertuu/gga-0-397-sglang-cache-builder`; the old slug silently drops out of a push and `gga-preflight` then fails after a ~1 h queue. Before every push check `kaggle kernels status <slug>` of each `kernel_sources` entry (must be COMPLETE, not RUNNING/CANCEL). Without the prebuilt cache the model is ready at ~1075 s (> 900 s limit). Our own cache kernel `khangtruong1108/gga-sglang-cache-builder` (kernelVersion 384806327, `package_agent.py build --cache own`) was ready at 479 s in 1 eval; confirm with a 2nd run before making it the default (skill `gga-agent-modules`).
 
 ### Test Instance vs. Target Hardware
 Test instances may be far weaker than the target (e.g. 2x Tesla T4 cannot load the 125B Qwen3.8-Flash-Next). Submission notebooks **always target the RTX PRO 6000 and the large model**; never downsize them to fit a test box. On weak boxes verify plumbing with the canned-text mock (`src/mock_model_server.py`, NOT a smaller LLM) and say "unmeasured" for quality/latency/VRAM. To test parsing/format on real model text use the small VLM stand-in (`src/vlm_standin_server.py`, `METHODOLOGY.md` section 9); the public kit has no score readers, so local runs never yield game scores. Limits and the public-LB reads table: `METHODOLOGY.md` section 8.

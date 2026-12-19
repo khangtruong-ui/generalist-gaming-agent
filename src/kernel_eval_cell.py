@@ -2,8 +2,12 @@
 # Plays EVAL_GAMES for EVAL_MINUTES each with the notebook's own Agent against the REAL model server, through the
 # same gga.game.Game class the gateway uses (lockstep 20 fps, the game does not wait for the agent).
 # Writes to /kaggle/working/eval/: summary.json, per-game trace/jsonl + screenshots + coach replies, gpu.csv, server log tail.
-# There are NO score readers in the public kit (gga/readers is empty), so no game score is available here: this measures
-# startup time, latency (thought_s, wall_latency_s), refused actions, stuck fraction, behaviour modes and VRAM.
+# SCORES: the public kit has no score readers (gga/readers is empty), so the 4 sample games read score=None. The extra games
+# (dataset khangtruong1108/gga-extra-games, src/extra_games/) carry their own page-side reader; the `gga-overlay` cell registers
+# them, and `game.get_score()` / `game.best_value` then give exactly what the gateway computes for a scored game
+# (best valid reading, normalized with games.json scoring). Per game: summary `score` ([0,1]), `raw_best`, `reading`; run-level
+# `scores.json` + `mean_score_extra`. Also measured: startup time, latency (thought_s, wall_latency_s), refused actions,
+# stuck fraction, behaviour modes, coach busy fraction, VRAM.
 import csv as _csv, hashlib as _hashlib, json as _json, os as _os, statistics as _stats, subprocess as _sp, threading as _th, time as _time
 from collections import Counter as _Counter
 from pathlib import Path as _Path
@@ -81,6 +85,8 @@ _json.dump(dict(startup_s=STARTUP_S, model_ready=bool(_ready), ready_at_s=READY_
 def play_one(game_id, minutes):
     gdir = EVAL_DIR / game_id
     (gdir / 'shots').mkdir(parents=True, exist_ok=True)
+    os0 = dict(globals().get('OURS_STATS', {}))
+    cs0 = dict(COACH_STATS)                                          # COACH_STATS is cumulative over games: report per-game deltas
     game, pilot = Game(game_id), Agent()
     agent = getattr(pilot, 'player', None) or getattr(pilot, 'gemma', None)   # solver-router base: .player; start-step Agent (B2): .gemma
     rows, replies, errors_seen = [], [], []
@@ -125,6 +131,12 @@ def play_one(game_id, minutes):
             game.stop()
         except Exception as e:
             print('[eval] stop error', repr(e)[:200])
+    score_norm, raw_best, reading = None, None, None
+    try:                                 # after stop(): the frozen final score; None for games without a reader
+        score_norm, raw_best = game.get_score(), game.best_value
+        reading = {k: v for k, v in (getattr(game, 'reading', None) or {}).items() if k in ('state', 'value', 'best_value', 'reason')}
+    except Exception as e:
+        print('[eval] score read error', repr(e)[:200])
     try:
         stats = game.render_stats
     except Exception:
@@ -145,7 +157,12 @@ def play_one(game_id, minutes):
                 first_refusals=[(r['t'], r['tool'], r['error']) for r in rows if not r['ok']][:5],
                 stuck_frac=round(stuck, 3), skip_wait_frac=round(noop, 3), modes=dict(_Counter(r['mode'] for r in rows)),
                 tools=dict(_Counter(r['tool'] for r in rows)), coach_replies=len(replies), render=stats, cadence=cadence,
-                coach_stats=dict(COACH_STATS), score=None)
+                coach_stats=dict(COACH_STATS),
+                coach_game={k: round(COACH_STATS[k] - cs0.get(k, 0), 2) for k in COACH_STATS if isinstance(COACH_STATS[k], (int, float)) and k != 'think_budget'},
+                score=score_norm, raw_best=raw_best, reading=reading,
+                scored=game.reader is not None, ctl_events=len(getattr(agent, 'ctl_events', []) or []),
+                ours_stats={k: v - os0.get(k, 0) for k, v in dict(globals().get('OURS_STATS', {})).items() if isinstance(v, (int, float))},   # per game (the counter is cumulative)
+                 agent_flags=dict(globals().get('FLAGS', {})))
     with open(gdir / 'trace.jsonl', 'w') as f:
         for r in rows:
             f.write(_json.dumps(r, default=str) + '\n')
@@ -156,7 +173,12 @@ def play_one(game_id, minutes):
                    open(gdir / 'agent_events.json', 'w'), default=str)
     except Exception:
         pass
-    print(f"[eval] {game_id}: turns={summ['turns']} thought p50/p95/max={summ['thought_s']} refused={summ['refused']} "
+    _cg = summ['coach_game']
+    summ['coach_busy_frac'] = round(_cg.get('seconds', 0.0) / max(1.0, minutes * 60.0), 3)       # share of the episode a coach call was in flight
+    summ['coach_fallback_frac'] = round(_cg.get('fallbacks', 0) / max(1, _cg.get('calls', 0)), 3)
+    summ['coach_cached_frac'] = round(_cg.get('cached_tokens', 0) / max(1, _cg.get('prompt_tokens', 0)), 3)
+    print(f"[eval] {game_id}: coach busy={summ['coach_busy_frac']} fallback={summ['coach_fallback_frac']} cached={summ['coach_cached_frac']} trims={_cg.get('trims')}")
+    print(f"[eval] {game_id}: score={score_norm} raw={raw_best} turns={summ['turns']} thought p50/p95/max={summ['thought_s']} refused={summ['refused']} "
           f"stuck={summ['stuck_frac']} modes={summ['modes']} speed={(stats or {}).get('speed')}")
     return summ
 
@@ -170,6 +192,13 @@ for _g in EVAL_GAMES:
         ALL.append(dict(game=_g, error=repr(_e)[:300]))
 _gpu_stop.set()
 _time.sleep(3.5)
+_scored = [g for g in ALL if g.get('score') is not None]
+SCORES = dict(games={g['game']: dict(score=g['score'], raw_best=g.get('raw_best')) for g in _scored},
+              mean_score=round(sum(g['score'] for g in _scored) / len(_scored), 4) if _scored else None,
+              n_scored=len(_scored), n_played=len(ALL),
+              note='mean over the games that have a reader (the extra games); the 4 sample games are unscored locally')
+_json.dump(SCORES, open(EVAL_DIR / 'scores.json', 'w'), indent=1)
+print('[eval] SCORES', _json.dumps(SCORES))
 _server_log = ''
 for _p in ('/kaggle/working/serve.log', '/kaggle/working/sglang.log'):
     try:
@@ -178,7 +207,7 @@ for _p in ('/kaggle/working/serve.log', '/kaggle/working/sglang.log'):
     except Exception:
         pass
 (EVAL_DIR / 'server_log_tail.txt').write_text(_server_log)
-_json.dump(dict(startup_s=STARTUP_S, gpu=GPU_INFO, vram_peak_mib=_vram_peak(), games=ALL, coach_stats=dict(COACH_STATS),
+_json.dump(dict(startup_s=STARTUP_S, gpu=GPU_INFO, vram_peak_mib=_vram_peak(), games=ALL, coach_stats=dict(COACH_STATS), scores=SCORES,
                 notebook_wall_s=round(_time.time() - NOTEBOOK_START_TIME, 1)), open(EVAL_DIR / 'summary.json', 'w'), indent=1, default=str)
 print('[eval] DONE', _json.dumps(dict(startup_s=STARTUP_S, vram_peak_mib=_vram_peak())))
 # leave only small files in /kaggle/working for the output download (the agent modules are small too)
