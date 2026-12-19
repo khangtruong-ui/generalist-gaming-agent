@@ -82,7 +82,7 @@ def play_one(game_id, minutes):
     gdir = EVAL_DIR / game_id
     (gdir / 'shots').mkdir(parents=True, exist_ok=True)
     game, pilot = Game(game_id), Agent()
-    agent = pilot.player
+    agent = getattr(pilot, 'player', None) or getattr(pilot, 'gemma', None)   # solver-router base: .player; start-step Agent (B2): .gemma
     rows, replies, errors_seen = [], [], []
     shot_next, wall0 = 0.0, _time.time()
     err = None
@@ -111,8 +111,9 @@ def play_one(game_id, minutes):
             if role == 'act':
                 row['response'] = str(getattr(agent, 'actor_reply', ''))[:300]
             rows.append(row)
-            if agent.last_coach and (not replies or replies[-1]['text'] != agent.last_coach):
-                replies.append(dict(t=obs.elapsed_s, text=agent.last_coach, review=getattr(agent, 'review', None)))
+            _coach = getattr(agent, 'last_coach', None) or getattr(agent, 'notes', None)   # B2 keeps the coach's notes in .notes
+            if _coach and (not replies or replies[-1]['text'] != str(_coach)[:4000]):
+                replies.append(dict(t=obs.elapsed_s, text=str(_coach)[:4000], review=getattr(agent, 'review', None)))
             if obs.elapsed_s >= shot_next:
                 (gdir / 'shots' / f'{int(obs.elapsed_s):04d}.jpg').write_bytes(obs.image)
                 shot_next = obs.elapsed_s + EVAL_SHOT_EVERY_S

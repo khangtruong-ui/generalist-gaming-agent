@@ -5,3 +5,8 @@
 {"notebook": "submissions/sub_010.ipynb", "slug": "gga-sub-010", "version": "1", "commit_status": "COMPLETE", "message": "sub_010 robustness-bundle", "has_parquet": true}
 {"notebook": "submissions/sub_015.ipynb", "slug": "gga-sub-015", "version": "1", "commit_status": "COMPLETE", "message": "sub_015 turn-think: 500-token coach reasoning in turns mode", "has_parquet": true}
 {"notebook": "submissions/sub_001.ipynb", "slug": "gga-sub-001", "version": "1", "commit_status": "COMPLETE", "message": "sub_001 clean-control (solver-free base)", "has_parquet": true}
+{"notebook": "submissions/sub_017.ipynb", "slug": "gga-sub-017", "version": "1", "commit_status": "ERROR", "message": "sub_017 b2-genre-tactics: B2 + 12 genre archetypes in coach prompt"}
+{"notebook": "submissions/sub_016.ipynb", "slug": "gga-sub-016", "version": "1", "commit_status": "ERROR", "message": "sub_016 b2-clean: public B2 code minus solvers, 3-thread pre-read"}
+{"notebook": "submissions/sub_016.ipynb", "slug": "gga-sub-016", "version": "2", "commit_status": "ERROR", "message": "sub_016 b2-clean v2: new cache-builder slug"}
+{"notebook": "submissions/sub_016.ipynb", "slug": "gga-sub-016", "version": "3", "commit_status": "COMPLETE", "message": "sub_016 b2-clean v3: rebuilt cache kernel", "has_parquet": true}
+{"notebook": "submissions/sub_017.ipynb", "slug": "gga-sub-017", "version": "2", "commit_status": "COMPLETE", "message": "sub_017 b2-genre-tactics v2: rebuilt cache kernel", "has_parquet": true}

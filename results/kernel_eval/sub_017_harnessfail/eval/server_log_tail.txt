@@ -1,0 +1,45 @@
+ed=2.79 s, mem usage=0.30 GB, avail mem=6.79 GB.
+[2026-12-18 06:01:43] Capture draft extend CUDA graph begin. backend=full, num_tokens_per_req=4, bs=[1, 2], avail mem=6.79 GB
+
+  0%|          | 0/2 [00:00<?, ?it/s]
+Capturing batches (bs=2 avail_mem=6.79 GB):   0%|          | 0/2 [00:00<?, ?it/s]
+Capturing batches (bs=1 avail_mem=6.61 GB):   0%|          | 0/2 [00:00<?, ?it/s]
+Capturing batches (bs=1 avail_mem=6.61 GB): 100%|██████████| 2/2 [00:00<00:00, 88.24it/s]
+[2026-12-18 06:01:44] Capture draft extend CUDA graph end. elapsed=0.87 s, mem usage=0.18 GB, avail mem=6.61 GB.
+[2026-12-18 06:01:44] max_total_num_tokens=1051072, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=2, context_len=65536, available_gpu_mem=6.61 GB
+[2026-12-18 06:01:44] Mamba sparse-prefill v2: one cold-start branch plus final checkpoint
+[2026-12-18 06:01:44] Mamba LRU: refresh checkpoint before final device unlock
+[2026-12-18 06:01:44] Init Unified Radix Cache. Components: (<ComponentType.FULL: 0>, <ComponentType.MAMBA: 2>). Tree Core: UnifiedTreeCore
+[2026-12-18 06:01:44] Tree cache initialized: source=default impl=UnifiedRadixCache hybrid_swa=False hybrid_ssm=True hicache_attached=False streaming_wrapped=False
+[2026-12-18 06:01:44] Engine startup timings (s): load_weight=346.35, kv_cache_allocation=1.03, scheduler_e2e=366.51, cuda_graph={prefill=0.00, decode=0.00, target_verify=8.43, draft_prefill=0.00, draft_decode=2.79, draft_extend=0.87}, tokenizer_e2e=371.60
+[2026-12-18 06:01:44] INFO:     Started server process [438]
+[2026-12-18 06:01:44] INFO:     Waiting for application startup.
+[2026-12-18 06:01:44] Using default chat sampling params from model generation config: {'temperature': 1.0, 'top_k': 20, 'top_p': 0.95}
+[2026-12-18 06:01:44] Running warmup structured_output
+[2026-12-18 06:01:51] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.19, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 8.77
+[2026-12-18 06:01:51] ReqTimeStats(rid=944e7f63d75d4dee813a8d897e98e9d5, input_len=10, cached_input_len=0, output_len=32, attempts=0, type=unified): queue_duration=2.07ms, initial_prefill_elapsed=6647.48ms, post_prefill_elapsed=191.28ms, forward_duration=6838.76ms, entry_time=1797573705.011
+[2026-12-18 06:01:51] Structured-output warmup completed for the built-in JSON schema.
+[2026-12-18 06:01:51] Warmup ended
+[2026-12-18 06:01:51] INFO:     Application startup complete.
+[2026-12-18 06:01:51] INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+[2026-12-18 06:01:52] INFO:     127.0.0.1:47192 - "GET /model_info HTTP/1.1" 200 OK
+/tmp/sgl-intel/venv/lib/python3.12/site-packages/flashinfer/api_logging.py:2333: RuntimeWarning: CP delta rule heuristic matched but CP dispatch is unavailable: CP delta rule does not support state checkpointing yet; falling back to non-CP delta rule.
+  return _inner(*args, **kwargs)
+[2026-12-18 06:01:54] INFO:     127.0.0.1:47206 - "GET /health HTTP/1.1" 503 Service Unavailable
+[2026-12-18 06:01:56] Prefill batch, #new-seq: 1, #new-token: 128, #cached-token: 0, full token usage: 0.00, mamba usage: 0.25, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 26.72
+[2026-12-18 06:01:56] ReqTimeStats(rid=7d6e0c8a4fea4031a63ae713e2f9991b, input_len=122, cached_input_len=0, output_len=8, attempts=0, type=unified): queue_duration=0.46ms, initial_prefill_elapsed=3495.09ms, post_prefill_elapsed=31.65ms, forward_duration=3526.73ms, entry_time=1797573712.956
+[2026-12-18 06:01:56] INFO:     127.0.0.1:47200 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-12-18 06:01:56] Freezing GC in Tokenizer Manager process. gen0: 472->0, gen1: 2364->0, gen2: 987456->0
+[2026-12-18 06:01:56] INFO:     127.0.0.1:34304 - "POST /freeze_gc HTTP/1.1" 200 OK
+[2026-12-18 06:01:56] The server is fired up and ready to roll!
+[2026-12-18 06:01:56] Freezing GC in Scheduler process. gen0: 3042->0, gen1: 2887->0, gen2: 1121629->0
+[2026-12-18 06:01:56] Freezing GC in Detokenizer Manager process. gen0: 451->0, gen1: 1121->0, gen2: 805752->0
+[2026-12-18 06:01:58] ReqTimeStats(rid=HEALTH_CHECK_3ad805f8925d4762b192dde3332c1105, input_len=1, cached_input_len=0, output_len=1, attempts=0, type=unified): queue_duration=0.42ms, initial_prefill_elapsed=84.37ms, post_prefill_elapsed=0.21ms, forward_duration=84.58ms, entry_time=1797573718.660
+[2026-12-18 06:01:58] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 27.91
+[2026-12-18 06:01:59] INFO:     127.0.0.1:34312 - "GET /health HTTP/1.1" 200 OK
+[2026-12-18 06:01:59] Prefill batch, #new-seq: 1, #new-token: 704, #cached-token: 0, full token usage: 0.00, mamba usage: 0.25, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 592.61
+[2026-12-18 06:01:59] ReqTimeStats(rid=c4ccd5eb238a4afaaade8b728e6ad6f4, input_len=667, cached_input_len=0, output_len=5, attempts=0, type=unified): queue_duration=0.41ms, initial_prefill_elapsed=193.91ms, post_prefill_elapsed=15.94ms, forward_duration=209.85ms, entry_time=1797573719.738
+[2026-12-18 06:01:59] INFO:     127.0.0.1:34322 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-12-18 06:02:00] Prefill batch, #new-seq: 1, #new-token: 640, #cached-token: 0, full token usage: 0.00, mamba usage: 0.25, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 3577.56
+[2026-12-18 06:02:00] ReqTimeStats(rid=00498617f5844cee98b12bffc650d544, input_len=603, cached_input_len=0, output_len=5, attempts=0, type=unified): queue_duration=0.31ms, initial_prefill_elapsed=123.60ms, post_prefill_elapsed=15.59ms, forward_duration=139.19ms, entry_time=1797573719.987
+[2026-12-18 06:02:00] INFO:     127.0.0.1:34328 - "POST /v1/chat/completions HTTP/1.1" 200 OK

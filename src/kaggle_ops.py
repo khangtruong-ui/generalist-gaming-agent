@@ -53,7 +53,7 @@ MACHINE_SHAPE = "NvidiaRtxPro6000"
 SOURCE_SLUGS: Dict[int, Dict[str, str]] = {
     20134793: {"key": "dataset_sources", "slug": "dfranzen/pennyroyal-v253"},
     20607874: {"key": "dataset_sources", "slug": "carsonrodrigues/py312-portable"},
-    374134198: {"key": "kernel_sources", "slug": "ozertuu/gga-sglang-cache-builder"},
+    374134198: {"key": "kernel_sources", "slug": "ozertuu/gga-0-397-sglang-cache-builder"},  # renamed from gga-sglang-cache-builder (old slug 404s since 2026-12-18)
     1007009: {"key": "model_sources", "slug": "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1"},
     1007514: {"key": "model_sources", "slug": "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"},
 }
