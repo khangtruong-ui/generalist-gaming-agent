@@ -1,0 +1,139 @@
+{
+ "game": "asteroid_capitalist",
+ "minutes": 5.0,
+ "wall_s": 320.5,
+ "error": null,
+ "agent_errors": [],
+ "turns": 1311,
+ "thought_s": {
+  "median": 0.0426,
+  "p95": 0.3254,
+  "max": 6.8852
+ },
+ "wall_latency_s": {
+  "median": 0.043,
+  "p95": 0.325,
+  "max": 6.885
+ },
+ "refused": 0,
+ "first_refusals": [
+  [
+   299.6,
+   "click",
+   "episode is stopped"
+  ]
+ ],
+ "stuck_frac": 0.0,
+ "skip_wait_frac": 0.167,
+ "modes": {
+  "opening": 10,
+  "probe-wait": 22,
+  "probe": 10,
+  "act": 74,
+  "commit": 18,
+  "ctl": 1177
+ },
+ "tools": {
+  "skip": 219,
+  "sequence": 1062,
+  "click": 28,
+  "move": 2
+ },
+ "coach_replies": 40,
+ "render": {
+  "load_s": 20.0,
+  "episode_wall_s": 300.0,
+  "game_s": 300.0,
+  "speed": 1.0,
+  "wall_s": 540.0,
+  "wall_capped_s": null,
+  "input_timeouts": 0,
+  "state_s": {},
+  "observer_failures": null,
+  "reader_lost": null,
+  "hangs": 0,
+  "relaunch_reasons": [],
+  "best_by_minute": [],
+  "headless": false,
+  "browser": "148.0.7778.96",
+  "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4)",
+  "webgl": "enabled",
+  "cpus": 46,
+  "load_1m": 2.7,
+  "cpu_max": "4600000 100000"
+ },
+ "cadence": {
+  "replies": 1310,
+  "refused": 0,
+  "skipped": 219,
+  "replaced": 1030,
+  "dropped": 0,
+  "relaunches": 0,
+  "reloads": 0,
+  "behind": 0,
+  "lag": {
+   "1": 1237,
+   "35": 1,
+   "3": 60,
+   "5": 1,
+   "2": 8,
+   "16": 1,
+   "4": 2
+  }
+ },
+ "coach_stats": {
+  "calls": 40,
+  "fallbacks": 0,
+  "think_chars": 37395,
+  "seconds": 191.64471459388733,
+  "prompt_tokens": 1125302,
+  "cached_tokens": 925952,
+  "trims": 4,
+  "errors": 0,
+  "think_in_content": 0,
+  "budget_cuts": 0,
+  "think_budget": 2000,
+  "length_capped": 0,
+  "busy_s": 191.64471459388733
+ },
+ "coach_game": {
+  "calls": 40,
+  "fallbacks": 0,
+  "think_chars": 37395,
+  "seconds": 191.64,
+  "prompt_tokens": 1125302,
+  "cached_tokens": 925952,
+  "trims": 4,
+  "errors": 0,
+  "think_in_content": 0,
+  "budget_cuts": 0,
+  "length_capped": 0,
+  "busy_s": 191.64
+ },
+ "score": null,
+ "raw_best": null,
+ "reading": {},
+ "scored": false,
+ "ctl_events": 14,
+ "ours_stats": {
+  "reflect": 4,
+  "ctl_resume": 0,
+  "ctl_scene_stop": 0,
+  "fields_rescued": 0,
+  "probe_rows": 10,
+  "stall_frame": 3
+ },
+ "agent_flags": {
+  "fix_truncated_controller": true,
+  "fix_held_controller": true,
+  "fix_turn_lockup": true,
+  "fix_coach_budget": true,
+  "probe": true,
+  "overlay": true,
+  "perception_prims": true,
+  "ctl_watchdog": true,
+  "chunk": 2048,
+  "coach_img_side": 768,
+  "genre_tactics": false
+ }
+}

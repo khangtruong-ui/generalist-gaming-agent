@@ -347,3 +347,69 @@ Real-model 4 x 10 min (`results/kernel_eval/sub_016`, `sub_017`; first attempts 
 | sub_017 | b2-genre-tactics | 0.184, 0.130 (mean 0.157) | 2026-12-18 06:12 / 12:24 |
 | (control sub_001) | old line | 0.143, 0.176 (mean 0.16) | 2026-12-17 |
 **Reading:** the first reads (0.194, 0.184) sat above the sub_001 mean; the second reads (0.146, 0.130) fell back: the same-code pairs differ by 0.048 and 0.054, larger than any between-notebook gap (sub_016 mean of 3 = 0.156, sub_017 0.157, sub_001 0.160; the third sub_016 read was 0.127, a 0.067 spread within one notebook). Exactly the plateau the public 51-run study describes: B2, the genre prompt and the old line are not separable with 2 reads each, and the daily cap (5 submissions) stopped a third sub_017 read. The B2 line is kept as a valid alternative control; it does not improve the solver-free public score, and no claim of gain is made.
+
+## 13. Codebase session of 2026-12-19: scored benchmark, modular agent, four bug fixes, five lever flags
+
+Scope the user set: improve the *codebase* (evaluator, bugs, refactor, own cache), then build the structural levers on top of the evaluator. No claim of a score gain is made here;
+the levers are flags with unit tests and a benchmark to measure them, and the fixes are mechanism fixes.
+
+### 13.1 Evaluator that reads scores (kept)
+* The public kit has an empty `READERS` registry, so the 4 sample games cannot be scored locally and agent code must not special-case them (AGENTS.md rule 1).
+  Instead the benchmark gets **8 extra games** (`src/extra_games/*.js`, shared runtime `common.js`) whose pages expose `globalThis.__ggaGroundTruthRead()` (`{state, value}`, the contract of
+  `gga/readers`). `src/extra_games/overlay.py` builds a GGA root = kit `gga/` package + merged `games.json` rows (`split: "unassigned"`) + a `gga/readers/__init__.py` registering empty-hook
+  `Reader`s + a `pause` stub (`gga/browser.py` imports `gga.readers.pause`, absent from the public kit) + the kit assets. `game.get_score()` then returns the real normalised [0,1] score.
+* Delivered as private Kaggle dataset `khangtruong1108/gga-extra-games` (versioned; only in-kernel evals attach it, submissions never do). `kernel_eval.py --games extra|bench|a,b` inserts a
+  `gga-overlay` cell after `gga-config`; `kernel_eval_cell.py` writes `score`, `raw_best`, `scored` per game and `eval/scores.json`; `src/score_report.py compare` pairs runs per game
+  (t-interval + run-to-run spread verdict).
+* **Smoke run on a CPU kernel (45 s per game, Idle vs RandomInput)**: idle scores exactly 0 on all 8 (every game needs an input to start; floor = 0), random input scores >0 on 5 (dodge_rain 17,
+  grid_crawler 1, lane_hopper 4, paddle_breaker 80, tile_merge 1004), 0 errors, speed 1.0, scoring path through the real kit OK. A random agent reached 0.50 on tile_merge, so its provisional reference was
+  raised 2000 -> 12000 (dataset version 2). All references remain **provisional author estimates**: scores compare agents against each other, not against humans.
+* Test layers (`src/tests/`, run with `GGA_ROOT=~/gga-kit-min/gga ~/venv-dev/bin/python -m pytest src/tests -q`): V8 headless harness for the games (determinism, a gap-waiting bot clearing lane_hopper,
+  stairs reachability for 60 grid_crawler floors, ES5 syntax), overlay on a fake mini kit, eval cell against a fake `Game`, score report maths.
+
+### 13.2 Bug reports reproduced from the sub_016 trace, and fixes (all flag-gated `fix_*`, default on)
+| bug | evidence | fix |
+| :-- | :-- | :-- |
+| truncated `def control(s)` accepted as a dead no-op | a controller cut at max_tokens compiled (syntax OK up to the cut) and returned `None` forever | `ctl_extract` flags trailing dropped indented lines; `ctl_shape_error` demands a non-empty return and every path ending in return/raise; the coach is told why |
+| coach 95% of an episode in fallbacks and trims | asteroid 20/21 and blarglike 25/26 calls hit the thinking cap, 5 trims in 21 calls, 49% cached prompt tokens | adaptive thinking budget (x0.6 on a cap, x1.15+40 back, floor 600) + brevity hint; trim keeps `CONVO_KEEP_PAIRS-1` pairs and drops old `reasoning_content`/`<think>`, so the prefix stays cacheable |
+| reply across a scene change silently dropped, fresh controller killed by the change that predates it | `coach_reply_can_act=False` skipped `_ctl_advice`; first controller step saw `delta > BIG_CHANGE` | held replies are validated and stored (`ctl_held`), the coach is told and answers `CODE: keep`; `fresh = c.n == 0` survives the change; `ctl_note` is shown even when an older controller exists |
+| `MODE: turns` lockup on a non-clickable screen | blarglike: 2646 of 2792 steps in `turn-wait` | dead moves (screen change < `TURN_EFFECT_EPS` after a send) counted, after `TURN_MAX_DEAD` the hold is banned until the next scene change and the coach gets `mode_note` |
+Unit tests for each (24 in `test_agent.py`), including flag-off parity. **Not measured on the real model yet**: the claim that busy time falls rests on `coach_busy_frac`, `coach_fallback_frac`,
+`coach_cached_frac` of the new eval summary (per-game deltas of the cumulative `COACH_STATS`). Caveat noted before measuring: a smaller thinking budget makes length-caps *more* likely per call; the fix only
+pays if the shorter calls plus the brevity hint beat the double calls.
+
+### 13.3 Modular agent + one packager (kept)
+`src/agent/*.py` are the B2 cells (config, flags, launch, backend, controller, prompts, commands, levers, perception, core, start, serve, o1/*), one file = one notebook cell, order in `manifest.py`.
+`src/package_agent.py build` writes `submissions/sub_XXX.ipynb` from `src/candidates.py` (a candidate = flags), pinned inputs in `src/inputs.py`; `loader.load_agent` runs the same modules in tests.
+`kernel_eval.py` still swaps cells by id. Guard test: no sample-game name in `src/agent/`. Diff of sub_018 against sub_016 = exactly the intended 553 changed lines in the agent modules, 1 line in launch (`CHUNK`).
+
+### 13.4 Own SGLang cache (in progress)
+`python3 src/package_agent.py cache-builder --push` -> kernel `khangtruong1108/gga-sglang-cache-builder` (config FULL_COMMIT=True + launch + backend + warm-up of actor/coach shapes + `tar -I zstd` of
+`/tmp/sgl-intel/{venv,cache}`; no third-party kernel input). After it is COMPLETE: `python3 src/package_agent.py register-cache <kernelVersion id>`, then `build --cache own`. Until then notebooks pin the upstream
+kernel. **Result (2026-12-19):** the builder (v1, kernelVersion 384806327) was ready at 540 s, packed `sgl-intel-prebuilt.tar.gz` (7.22 GB; no zstd in the image, so gzip) in 83 s, `cache_manifest.json` records it. `sub_023` (same agent as `sub_018`, own cache) was ready at **479 s** (upstream cache: 439 s for sub_018, 469 s for sub_022): within the bimodal 424-551 s band, 1 run only. The decision rule asks for <= 750 s in 2 runs, so the own cache is *usable* but not yet *confirmed*: do one more run (any candidate with `--cache own`) before dropping upstream as the default. Registering: the kernel *version id* is not in the CLI; it is the number in the output file URL (`.../kf/<id>/...`, `ListKernelSessionOutput`) -> `package_agent.py register-cache <id>`.
+
+### 13.5 Structural levers (flags, default off; unit tests in `test_levers.py`)
+1 `probe`: scripted input -> effect table for the first ~10 s, fed to the first two coach calls. 2 `overlay`: red crosshair on the last clicks and white ring on the pointer for actor and coach frames.
+3 `perception_prims`: `s.objects()`, `s.grid()`, `s.grid_changed()`, `s.patch()/match()/match_score()` (FFT normalised cross-correlation, ~4 ms; the first sliding-window SAD took 3-5 s and was replaced), `s.changed()`.
+4 `ctl_watchdog`: a controller whose queries find nothing for 25 steps, or whose commands change nothing on screen for 40, is stopped, the coach is told, and `force_plan` triggers an immediate request.
+5 `coach_img_side` (1024 -> 768) and `chunk` (SGLang chunked prefill 8192 -> 2048; changes startup, must be re-measured twice before any submission).
+
+### 13.6 Trials (kept and discarded)
+Real Qwen3.8-Flash-Next on RTX PRO 6000 kernels, 12 games x 5 min each (4 samples unscored + 8 extra scored), upstream cache, one run per arm. Raw: `results/kernel_eval/sub_0XX/`.
+
+| arm | startup / model ready | peak VRAM | games ok | extra-game mean score | coach: calls / game, fallback share, cached prompt share | decision |
+| :-- | :-- | :-- | :-- | :-- | :-- | :-- |
+| sub_016 (old B2, saved trace) | 449-800 s | ~93 GB | 4/4 | n/a (unscored) | ~21-26 / 600 s game, 95%, 49% | reference for the bugs |
+| sub_018 b2-fixed | 439 s | 93.4 GB | 12/12 | 0.344 | 23-55, 0-14% (except pair_match 7%), 77-88% | **kept**: control of this batch |
+| sub_023 b2-fixed, own cache (2nd control read) | 479 s | 93.3 GB | 12/12 | 0.174 on the current references (sub_018: 0.262) | 20-67, 0-18%, 64-88% | **kept**: noise estimate and own-cache startup |
+| sub_022 all levers | 469 s | 91.5 GB | 12/12 | 0.357 (diff +0.012, CI [-0.07, +0.10], 'no evidence') | 13-46, 0-17% (pair_match 85%), 77-88% (pair_match 20%) | **kept as flags, not adopted**: no measurable effect; needs more reads |
+
+Per-game scores (raw): sub_018 / sub_022: cookie_tycoon 133115 / 137843 (both 1.0: **reference too low**), dodge_rain 108 / 75, grid_crawler 6 / 2, lane_hopper 15 / 10, paddle_breaker 450 / 500 (both ~1.0), pair_match 50 / 10, snake_grid 2 / 8, tile_merge 2316 / 2912.
+
+**Noise between two runs of the SAME agent (sub_018 vs sub_023, current references): mean score 0.262 vs 0.174, per-game differences up to 0.74 (paddle_breaker 0.90 vs 0.27) and -0.35 (pair_match 0.01 vs 0.37), CI of the mean difference [-0.17, +0.34].** A 0.03 difference between arms (sub_022 vs sub_018) is therefore far inside the noise; this benchmark needs >= 3 runs per arm and still only resolves differences of ~0.1. Stable, informative features are the mechanism metrics (fallback, cached share, turn-wait, startup), not the scores of single runs.
+
+What the real runs show (and do not):
+* **Bug fixes work as mechanisms.** Fallback share ~95% -> 0-14%, cached prompt tokens 49% -> 77-88%, blarglike `turn-wait` 2646 of 2792 steps -> 92 of 972, rejected controllers are reported (`ctl_rejected` 1-3). The coach still has a call in flight ~0.4-0.95 of the episode (busy share 0.83 on the sample games vs ~0.93 before): the claim "coach busy time falls a lot" is **not** supported; the fixes make the calls useful, not rare.
+* **Levers.** The probe ran in all 12 games (25-40 steps, 3-10 probe actions). Chunk 2048 + 768 px images did not hurt startup (469 s vs 439 s, one run each) and did not change actor p95 visibly (0.25-0.7 s on the slow-actor games both arms). Watchdog fired once in total (the counter is cumulative over the 12 games). No score difference is detectable with one run per arm and 8 games; a single-lever arm comparison was not run (sub_019/020/021 unrun: GPU queue 15-100 min each).
+* **Benchmark findings (kept as to-do):** `cookie_tycoon` and `paddle_breaker` saturate at 1.0 (references 8000 / 300 are far below what a controller clicking at 20 Hz reaches, 133k / 450-500): raise to 300000 / 500. `pair_match` spends ~94% of its steps in `turn-wait` in both control runs (1385 / 1410 of ~1470) yet scored 0.013 once and 0.365 once, and under sub_022 a degraded coach (13 calls, 85% fallback). `turn-wait` there is the coach playing one card flip per ~10 s reply, so it is slow rather than locked: a faster move loop (several moves per reply, or the actor playing between replies) is the lever, not a ban.
+* `OURS_STATS` was cumulative across the games of one eval in these runs (the per-game `coach_game` deltas were right; the last table column was not per game). `kernel_eval_cell.py` now stores per-game deltas, effective for evals pushed from now on.

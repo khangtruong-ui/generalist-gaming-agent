@@ -77,8 +77,14 @@ def slugify(title: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
 
 
+def _own_sources() -> Dict[int, Dict[str, str]]:
+    """Our own pinned inputs (results/own_inputs.json: {"<sourceId>": {"key": ..., "slug": ...}}), e.g. the cache-builder kernel."""
+    p = REPO / "results" / "own_inputs.json"
+    return {int(k): v for k, v in json.loads(p.read_text()).items()} if p.exists() else {}
+
+
 def package_kernel(nb_path: str | Path, slug: str, title: str, out_dir: str | Path, *, gpu: bool = True,
-                   notebook_override: Optional[dict] = None) -> Path:
+                   notebook_override: Optional[dict] = None, extra_sources: Optional[Dict[str, List[str]]] = None) -> Path:
     """Write <out_dir>/{notebook, kernel-metadata.json} ready for `kaggle kernels push -p out_dir`.
 
     The slug must equal slugify(title) or Kaggle renames it. Sources come from the notebook's own metadata.kaggle, so a
@@ -95,10 +101,13 @@ def package_kernel(nb_path: str | Path, slug: str, title: str, out_dir: str | Pa
         sid, typ = int(src["sourceId"]), src["sourceType"]
         if typ == "competition":
             meta_out["competition_sources"].append(COMPETITION)
-        elif sid in SOURCE_SLUGS:
-            meta_out[SOURCE_SLUGS[sid]["key"]].append(SOURCE_SLUGS[sid]["slug"])
+        elif sid in SOURCE_SLUGS or sid in _own_sources():
+            ref = SOURCE_SLUGS.get(sid) or _own_sources()[sid]
+            meta_out[ref["key"]].append(ref["slug"])
         else:
             raise KeyError(f"unknown dataSource {src}: add it to SOURCE_SLUGS in src/kaggle_ops.py")
+    for key, slugs in (extra_sources or {}).items():      # inputs of a run that are not part of the notebook (eval-only datasets)
+        meta_out[key] += [x for x in slugs if x not in meta_out[key]]
     if gpu:   # all three are needed for the RTX PRO 6000 (see module docstring)
         if not meta_out["competition_sources"]:
             meta_out["competition_sources"].append(COMPETITION)
@@ -318,7 +327,8 @@ def run_job(job: Dict[str, Any], log=print) -> Dict[str, Any]:
     """
     work = Path(job.get("work_dir") or REPO / "results" / "kaggle_runs" / job["slug"] / "pkg")
     nb = job.get("notebook_obj")
-    package_kernel(job.get("notebook", ""), job["slug"], job["title"], work, gpu=job.get("gpu", True), notebook_override=nb)
+    package_kernel(job.get("notebook", ""), job["slug"], job["title"], work, gpu=job.get("gpu", True), notebook_override=nb,
+                   extra_sources=job.get("extra_sources"))
     t0 = time.time()
     version = push_with_retry(work, job["name"], log=log)
     log(f"[{job['name']}] pushed {job['slug']} v{version}")

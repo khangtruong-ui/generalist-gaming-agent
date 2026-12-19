@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Cookie Tycoon</title>
+<style>html,body{margin:0;height:100%;background:#12141c;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}canvas{background:#000;display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script>
+// Shared runtime of the GGA extra games (inlined into every index.html by build.py).
+// Fixed 60 Hz update from the page clock (the harness's lockstep clock in evaluation), seeded RNG, keyboard + pointer
+// state, and the score reader the harness polls: globalThis.__ggaGroundTruthRead() -> {state, value}.
+var GGA = (function () {
+  'use strict';
+  var G = {};
+  G.rng = function (seed) {
+    var s = seed >>> 0;
+    return function () { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+  };
+  G.keys = {};
+  G.pressed = [];          // key names pressed since the last update (each press once, even if released before it)
+  G.mouse = { x: 0, y: 0, down: false };
+  G.clicks = [];           // canvas-space points clicked since the last update
+  var canvas = null;
+  function name(e) { return e.code || e.key; }
+  function canvasPoint(e) {
+    var r = canvas.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * canvas.width / r.width, y: (e.clientY - r.top) * canvas.height / r.height };
+  }
+  window.addEventListener('keydown', function (e) {
+    var n = name(e);
+    if (!G.keys[n]) { G.pressed.push(n); }
+    G.keys[n] = true;
+    if (e.key) { G.keys[e.key.toLowerCase()] = true; }
+    if (e.preventDefault && /Arrow|Space/.test(n)) { e.preventDefault(); }
+  });
+  window.addEventListener('keyup', function (e) {
+    G.keys[name(e)] = false;
+    if (e.key) { G.keys[e.key.toLowerCase()] = false; }
+  });
+  window.addEventListener('mousemove', function (e) { if (canvas) { var p = canvasPoint(e); G.mouse.x = p.x; G.mouse.y = p.y; } });
+  window.addEventListener('mousedown', function (e) {
+    if (canvas) { var p = canvasPoint(e); G.mouse.x = p.x; G.mouse.y = p.y; G.mouse.down = true; G.clicks.push(p); }
+  });
+  window.addEventListener('mouseup', function () { G.mouse.down = false; });
+  G.wasPressed = function (n) { return G.pressed.indexOf(n) >= 0; };
+  G.anyPressed = function () { return G.pressed.length > 0; };
+  G.left = function () { return G.keys.ArrowLeft || G.keys.KeyA; };
+  G.right = function () { return G.keys.ArrowRight || G.keys.KeyD; };
+  G.up = function () { return G.keys.ArrowUp || G.keys.KeyW; };
+  G.down = function () { return G.keys.ArrowDown || G.keys.KeyS; };
+  G.inRect = function (p, x, y, w, h) { return p.x >= x && p.x <= x + w && p.y >= y && p.y <= y + h; };
+  G.text = function (ctx, s, x, y, size, color, align) {
+    ctx.font = (size || 16) + 'px monospace'; ctx.fillStyle = color || '#fff'; ctx.textAlign = align || 'left';
+    ctx.textBaseline = 'middle'; ctx.fillText(s, x, y);
+  };
+  G.button = function (ctx, label, x, y, w, h, enabled) {
+    ctx.fillStyle = enabled === false ? '#444' : '#2a7'; ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = '#fff'; ctx.strokeRect(x, y, w, h);
+    G.text(ctx, label, x + w / 2, y + h / 2, 18, '#fff', 'center');
+  };
+  // game: {w, h, update(dt), draw(ctx), state() -> menu|playing|terminal, value() -> number}
+  G.run = function (game) {
+    canvas = document.getElementById('c');
+    canvas.width = game.w; canvas.height = game.h;
+    var ctx = canvas.getContext('2d');
+    var last = null, acc = 0, STEP = 1000 / 60;
+    function frame(ts) {
+      try {
+        if (last === null) { last = ts; }
+        acc += Math.min(100, ts - last); last = ts;
+        while (acc >= STEP) {
+          game.update(1 / 60);
+          G.pressed.length = 0; G.clicks.length = 0;
+          acc -= STEP;
+        }
+        game.draw(ctx);
+      } finally {
+        requestAnimationFrame(frame);       // a bug in one frame must never freeze the page
+      }
+    }
+    globalThis.__ggaGroundTruthRead = function () { return { state: game.state(), value: game.value() }; };
+    requestAnimationFrame(frame);
+  };
+  return G;
+})();
+
+// Cookie Tycoon: click the big cookie, buy upgrades in the shop (mouse only). Click PLAY to start.
+(function () {
+  var W = 800, H = 560;
+  var mode = 'menu', total, cookies, per_click, items, acc;
+  function reset() {
+    total = 0; cookies = 0; per_click = 1; acc = 0;
+    items = [
+      { name: 'Cursor (+1/s)', cost: 15, rate: 1, n: 0 },
+      { name: 'Oven (+6/s)', cost: 100, rate: 6, n: 0 },
+      { name: 'Factory (+40/s)', cost: 800, rate: 40, n: 0 },
+      { name: 'Strong finger (+1/click)', cost: 60, click: 1, n: 0 }
+    ];
+  }
+  function perSec() { var s = 0; for (var i = 0; i < items.length; i++) { s += (items[i].rate || 0) * items[i].n; } return s; }
+  var game = {
+    w: W, h: H,
+    update: function (dt) {
+      if (mode === 'menu') { for (var i = 0; i < GGA.clicks.length; i++) { if (GGA.inRect(GGA.clicks[i], 300, 330, 200, 60)) { reset(); mode = 'play'; } } return; }
+      var add = perSec() * dt; cookies += add; total += add;
+      for (var k = 0; k < GGA.clicks.length; k++) {
+        var p = GGA.clicks[k], dx = p.x - 250, dy = p.y - 280;
+        if (dx * dx + dy * dy <= 120 * 120) { cookies += per_click; total += per_click; continue; }
+        for (var j = 0; j < items.length; j++) {
+          var it = items[j];
+          if (GGA.inRect(p, 520, 80 + j * 90, 250, 76) && cookies >= it.cost) {
+            cookies -= it.cost; it.n++; it.cost = Math.ceil(it.cost * 1.18); if (it.click) { per_click += it.click; }
+          }
+        }
+      }
+    },
+    draw: function (c) {
+      c.fillStyle = '#2a1d14'; c.fillRect(0, 0, W, H);
+      if (mode === 'menu') { GGA.text(c, 'COOKIE TYCOON', W / 2, 200, 46, '#fff', 'center'); GGA.text(c, 'Click the cookie. Buy upgrades.', W / 2, 270, 20, '#ccc', 'center'); GGA.button(c, 'PLAY', 300, 330, 200, 60); return; }
+      c.fillStyle = '#c9893b'; c.beginPath(); c.arc(250, 280, 120, 0, 7); c.fill();
+      c.fillStyle = '#6b4220'; for (var d = 0; d < 7; d++) { c.beginPath(); c.arc(250 + Math.cos(d * 2) * 70, 280 + Math.sin(d * 3) * 60, 10, 0, 7); c.fill(); }
+      GGA.text(c, 'Cookies: ' + Math.floor(cookies), 250, 80, 30, '#fff', 'center');
+      GGA.text(c, 'per second: ' + perSec() + '   per click: ' + per_click, 250, 120, 16, '#ddd', 'center');
+      for (var j = 0; j < items.length; j++) {
+        var it = items[j];
+        GGA.button(c, '', 520, 80 + j * 90, 250, 76, cookies >= it.cost);
+        GGA.text(c, it.name + ' x' + it.n, 535, 102 + j * 90, 16, '#fff'); GGA.text(c, 'cost ' + it.cost, 535, 130 + j * 90, 16, '#ffd');
+      }
+    },
+    state: function () { return mode === 'menu' ? 'menu' : 'playing'; },
+    value: function () { return mode === 'menu' ? 0 : Math.floor(total); }
+  };
+  GGA.run(game);
+})();
+
+</script></body></html>

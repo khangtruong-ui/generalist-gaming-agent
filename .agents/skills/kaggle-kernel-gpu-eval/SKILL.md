@@ -50,3 +50,5 @@ python3 src/kernel_eval.py summarize results/kernel_eval/sub_010 --gpu-summary r
 python3 src/update_ledger.py                                                # ledger from variants + eval + submission records
 ```
 Run long jobs with `nohup ... &` and `python3 -u`; poll with `kaggle kernels status`, never with a pattern `pkill -f` (it kills your own shell).
+
+Scored evals, extra games, own cache, waiter/fetch traps (2026-12-19): see skill `gga-agent-modules` and `METHODOLOGY.md` section 13.

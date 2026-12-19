@@ -1,0 +1,1824 @@
+{
+ "startup_s": 479.2,
+ "gpu": [
+  [
+   "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "97887",
+   "580.178.04"
+  ]
+ ],
+ "vram_peak_mib": 93283.0,
+ "games": [
+  {
+   "game": "asteroid_capitalist",
+   "minutes": 5.0,
+   "wall_s": 319.9,
+   "error": null,
+   "agent_errors": [],
+   "turns": 1139,
+   "thought_s": {
+    "median": 0.0454,
+    "p95": 0.4148,
+    "max": 6.1659
+   },
+   "wall_latency_s": {
+    "median": 0.045,
+    "p95": 0.415,
+    "max": 6.166
+   },
+   "refused": 0,
+   "first_refusals": [],
+   "stuck_frac": 0.0,
+   "skip_wait_frac": 0.098,
+   "modes": {
+    "opening": 10,
+    "act": 141,
+    "ctl": 978,
+    "commit": 7,
+    "unstick": 3
+   },
+   "tools": {
+    "skip": 112,
+    "sequence": 991,
+    "click": 33,
+    "move": 1,
+    "press_key": 2
+   },
+   "coach_replies": 29,
+   "render": {
+    "load_s": 19.5,
+    "episode_wall_s": 300.0,
+    "game_s": 300.0,
+    "speed": 1.0,
+    "wall_s": 540.0,
+    "wall_capped_s": null,
+    "input_timeouts": 0,
+    "state_s": {},
+    "observer_failures": null,
+    "reader_lost": null,
+    "hangs": 0,
+    "relaunch_reasons": [],
+    "best_by_minute": [],
+    "headless": false,
+    "browser": "148.0.7778.96",
+    "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4)",
+    "webgl": "enabled",
+    "cpus": 46,
+    "load_1m": 2.6,
+    "cpu_max": "4600000 100000"
+   },
+   "cadence": {
+    "replies": 1139,
+    "refused": 0,
+    "skipped": 112,
+    "replaced": 910,
+    "dropped": 0,
+    "relaunches": 0,
+    "reloads": 0,
+    "behind": 0,
+    "lag": {
+     "1": 981,
+     "32": 1,
+     "5": 1,
+     "3": 116,
+     "2": 30,
+     "12": 1,
+     "21": 1,
+     "6": 1,
+     "10": 1,
+     "4": 6
+    }
+   },
+   "coach_stats": {
+    "calls": 29,
+    "fallbacks": 0,
+    "think_chars": 44440,
+    "seconds": 244.17157649993896,
+    "prompt_tokens": 856122,
+    "cached_tokens": 630208,
+    "trims": 4,
+    "errors": 0,
+    "think_in_content": 0,
+    "budget_cuts": 0,
+    "think_budget": 2000,
+    "length_capped": 0,
+    "busy_s": 244.17157649993896
+   },
+   "coach_game": {
+    "calls": 29,
+    "fallbacks": 0,
+    "think_chars": 44440,
+    "seconds": 244.17,
+    "prompt_tokens": 856122,
+    "cached_tokens": 630208,
+    "trims": 4,
+    "errors": 0,
+    "think_in_content": 0,
+    "budget_cuts": 0,
+    "length_capped": 0,
+    "busy_s": 244.17
+   },
+   "score": null,
+   "raw_best": null,
+   "reading": {},
+   "scored": false,
+   "ctl_events": 20,
+   "ours_stats": {
+    "reflect": 1,
+    "ctl_resume": 0,
+    "ctl_scene_stop": 0,
+    "fields_rescued": 0,
+    "stall_frame": 2
+   },
+   "agent_flags": {
+    "fix_truncated_controller": true,
+    "fix_held_controller": true,
+    "fix_turn_lockup": true,
+    "fix_coach_budget": true,
+    "probe": false,
+    "overlay": false,
+    "perception_prims": false,
+    "ctl_watchdog": false,
+    "chunk": 8192,
+    "coach_img_side": 1024,
+    "genre_tactics": false
+   },
+   "coach_busy_frac": 0.814,
+   "coach_fallback_frac": 0.0,
+   "coach_cached_frac": 0.736
+  },
+  {
+   "game": "blarglike",
+   "minutes": 5.0,
+   "wall_s": 316.0,
+   "error": null,
+   "agent_errors": [],
+   "turns": 686,
+   "thought_s": {
+    "median": 0.1439,
+    "p95": 0.7073,
+    "max": 2.0117
+   },
+   "wall_latency_s": {
+    "median": 0.144,
+    "p95": 0.707,
+    "max": 2.012
+   },
+   "refused": 0,
+   "first_refusals": [],
+   "stuck_frac": 0.289,
+   "skip_wait_frac": 0.557,
+   "modes": {
+    "opening": 5,
+    "act": 308,
+    "commit": 233,
+    "unstick": 26,
+    "turn": 2,
+    "turn-wait": 108,
+    "repeat": 4
+   },
+   "tools": {
+    "skip": 382,
+    "sequence": 237,
+    "press_key": 42,
+    "click": 25
+   },
+   "coach_replies": 28,
+   "render": {
+    "load_s": 15.7,
+    "episode_wall_s": 300.1,
+    "game_s": 300.0,
+    "speed": 1.0,
+    "wall_s": 540.0,
+    "wall_capped_s": null,
+    "input_timeouts": 0,
+    "state_s": {},
+    "observer_failures": null,
+    "reader_lost": null,
+    "hangs": 0,
+    "relaunch_reasons": [],
+    "best_by_minute": [],
+    "headless": false,
+    "browser": "148.0.7778.96",
+    "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4)",
+    "webgl": "enabled",
+    "cpus": 46,
+    "load_1m": 4.1,
+    "cpu_max": "4600000 100000"
+   },
+   "cadence": {
+    "replies": 686,
+    "refused": 0,
+    "skipped": 382,
+    "replaced": 55,
+    "dropped": 0,
+    "relaunches": 0,
+    "reloads": 0,
+    "behind": 0,
+    "lag": {
+     "1": 338,
+     "5": 15,
+     "3": 208,
+     "4": 69,
+     "2": 41,
+     "6": 9,
+     "7": 3,
+     "9": 2,
+     "11": 1
+    }
+   },
+   "coach_stats": {
+    "calls": 58,
+    "fallbacks": 1,
+    "think_chars": 116344,
+    "seconds": 514.7488112449646,
+    "prompt_tokens": 1633240,
+    "cached_tokens": 1271616,
+    "trims": 7,
+    "errors": 0,
+    "think_in_content": 0,
+    "budget_cuts": 1,
+    "think_budget": 2000,
+    "length_capped": 1,
+    "busy_s": 514.7488112449646
+   },
+   "coach_game": {
+    "calls": 29,
+    "fallbacks": 1,
+    "think_chars": 71904,
+    "seconds": 270.58,
+    "prompt_tokens": 777118,
+    "cached_tokens": 641408,
+    "trims": 3,
+    "errors": 0,
+    "think_in_content": 0,
+    "budget_cuts": 1,
+    "length_capped": 1,
+    "busy_s": 270.58
+   },
+   "score": null,
+   "raw_best": null,
+   "reading": {},
+   "scored": false,
+   "ctl_events": 0,
+   "ours_stats": {
+    "reflect": 6,
+    "ctl_resume": 0,
+    "ctl_scene_stop": 0,
+    "fields_rescued": 0,
+    "stall_frame": 43,
+    "turn_ban": 1
+   },
+   "agent_flags": {
+    "fix_truncated_controller": true,
+    "fix_held_controller": true,
+    "fix_turn_lockup": true,
+    "fix_coach_budget": true,
+    "probe": false,
+    "overlay": false,
+    "perception_prims": false,
+    "ctl_watchdog": false,
+    "chunk": 8192,
+    "coach_img_side": 1024,
+    "genre_tactics": false
+   },
+   "coach_busy_frac": 0.902,
+   "coach_fallback_frac": 0.034,
+   "coach_cached_frac": 0.825
+  },
+  {
+   "game": "cavebots",
+   "minutes": 5.0,
+   "wall_s": 317.5,
+   "error": null,
+   "agent_errors": [],
+   "turns": 531,
+   "thought_s": {
+    "median": 0.4011,
+    "p95": 0.7109,
+    "max": 1.8709
+   },
+   "wall_latency_s": {
+    "median": 0.401,
+    "p95": 0.711,
+    "max": 1.871
+   },
+   "refused": 0,
+   "first_refusals": [
+    [
+     299.8,
+     "sequence",
+     "episode is stopped"
+    ]
+   ],
+   "stuck_frac": 0.047,
+   "skip_wait_frac": 0.143,
+   "modes": {
+    "opening": 19,
+    "act": 438,
+    "unstick": 10,
+    "commit": 60,
+    "repeat": 4
+   },
+   "tools": {
+    "skip": 76,
+    "sequence": 279,
+    "click": 173,
+    "press_key": 2,
+    "move": 1
+   },
+   "coach_replies": 27,
+   "render": {
+    "load_s": 16.6,
+    "episode_wall_s": 300.0,
+    "game_s": 300.0,
+    "speed": 1.0,
+    "wall_s": 540.0,
+    "wall_capped_s": null,
+    "input_timeouts": 0,
+    "state_s": {},
+    "observer_failures": null,
+    "reader_lost": null,
+    "hangs": 0,
+    "relaunch_reasons": [],
+    "best_by_minute": [],
+    "headless": false,
+    "browser": "148.0.7778.96",
+    "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4)",
+    "webgl": "enabled",
+    "cpus": 46,
+    "load_1m": 8.6,
+    "cpu_max": "4600000 100000"
+   },
+   "cadence": {
+    "replies": 530,
+    "refused": 0,
+    "skipped": 76,
+    "replaced": 25,
+    "dropped": 0,
+    "relaunches": 0,
+    "reloads": 0,
+    "behind": 0,
+    "lag": {
+     "1": 79,
+     "4": 70,
+     "3": 277,
+     "2": 79,
+     "5": 14,
+     "6": 6,
+     "9": 1,
+     "8": 1,
+     "10": 2,
+     "7": 1
+    }
+   },
+   "coach_stats": {
+    "calls": 85,
+    "fallbacks": 1,
+    "think_chars": 173367,
+    "seconds": 769.951103925705,
+    "prompt_tokens": 2384140,
+    "cached_tokens": 1879168,
+    "trims": 9,
+    "errors": 0,
+    "think_in_content": 0,
+    "budget_cuts": 1,
+    "think_budget": 2000,
+    "length_capped": 1,
+    "busy_s": 769.951103925705
+   },
+   "coach_game": {
+    "calls": 27,
+    "fallbacks": 0,
+    "think_chars": 57023,
+    "seconds": 255.2,
+    "prompt_tokens": 750900,
+    "cached_tokens": 607552,
+    "trims": 2,
+    "errors": 0,
+    "think_in_content": 0,
+    "budget_cuts": 0,
+    "length_capped": 0,
+    "busy_s": 255.2
+   },
+   "score": null,
+   "raw_best": null,
+   "reading": {},
+   "scored": false,
+   "ctl_events": 0,
+   "ours_stats": {
+    "reflect": 8,
+    "ctl_resume": 0,
+    "ctl_scene_stop": 0,
+    "fields_rescued": 0,
+    "stall_frame": 87,
+    "turn_ban": 1
+   },
+   "agent_flags": {
+    "fix_truncated_controller": true,
+    "fix_held_controller": true,
+    "fix_turn_lockup": true,
+    "fix_coach_budget": true,
+    "probe": false,
+    "overlay": false,
+    "perception_prims": false,
+    "ctl_watchdog": false,
+    "chunk": 8192,
+    "coach_img_side": 1024,
+    "genre_tactics": false
+   },
+   "coach_busy_frac": 0.851,
+   "coach_fallback_frac": 0.0,
+   "coach_cached_frac": 0.809
+  },
+  {
+   "game": "off_line",
+   "minutes": 5.0,
+   "wall_s": 315.9,
+   "error": null,
+   "agent_errors": [],
+   "turns": 1209,
+   "thought_s": {
+    "median": 0.0341,
+    "p95": 0.3037,
+    "max": 2.2108
+   },
+   "wall_latency_s": {
+    "median": 0.034,
+    "p95": 0.304,
+    "max": 2.211
+   },
+   "refused": 0,
+   "first_refusals": [],
+   "stuck_frac": 0.064,
+   "skip_wait_frac": 0.579,
+   "modes": {
+    "opening": 10,
+    "act": 236,
+    "commit": 66,
+    "repeat": 2,
+    "ctl": 885,
+    "unstick": 10
+   },
+   "tools": {
+    "skip": 700,
+    "sequence": 336,
+    "move": 1,
+    "press_key": 154,
+    "click": 18
+   },
+   "coach_replies": 28,
+   "render": {
+    "load_s": 15.5,
+    "episode_wall_s": 300.0,
+    "game_s": 300.0,
+    "speed": 1.0,
+    "wall_s": 540.0,
+    "wall_capped_s": null,
+    "input_timeouts": 0,
+    "state_s": {},
+    "observer_failures": null,
+    "reader_lost": null,
+    "hangs": 0,
+    "relaunch_reasons": [],
+    "best_by_minute": [],
+    "headless": false,
+    "browser": "148.0.7778.96",
+    "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4)",
+    "webgl": "enabled",
+    "cpus": 46,
+    "load_1m": 1.2,
+    "cpu_max": "4600000 100000"
+   },
+   "cadence": {
+    "replies": 1209,
+    "refused": 0,
+    "skipped": 700,
+    "replaced": 194,
+    "dropped": 0,
+    "relaunches": 0,
+    "reloads": 0,
+    "behind": 0,
+    "lag": {
+     "1": 961,
+     "4": 3,
+     "2": 231,
+     "3": 10,
+     "6": 2,
+     "10": 1,
+     "12": 1
+    }
+   },
+   "coach_stats": {
+    "calls": 113,
+    "fallbacks": 6,
+    "think_chars": 236133,
+    "seconds": 1022.6646394729614,
+    "prompt_tokens": 3168707,
+    "cached_tokens": 2474368,
+    "trims": 11,
+    "errors": 0,
+    "think_in_content": 0,
+    "budget_cuts": 6,
+    "think_budget": 2000,
+    "length_capped": 6,
+    "busy_s": 1022.6646394729614
+   },
+   "coach_game": {
+    "calls": 28,
+    "fallbacks": 5,
+    "think_chars": 62766,
+    "seconds": 252.71,
+    "prompt_tokens": 784567,
+    "cached_tokens": 595200,
+    "trims": 2,
+    "errors": 0,
+    "think_in_content": 0,
+    "budget_cuts": 5,
+    "length_capped": 5,
+    "busy_s": 252.71
+   },
+   "score": null,
+   "raw_best": null,
+   "reading": {},
+   "scored": false,
+   "ctl_events": 21,
+   "ours_stats": {
+    "reflect": 17,
+    "ctl_resume": 0,
+    "ctl_scene_stop": 0,
+    "fields_rescued": 0,
+    "stall_frame": 97,
+    "turn_ban": 1
+   },
+   "agent_flags": {
+    "fix_truncated_controller": true,
+    "fix_held_controller": true,
+    "fix_turn_lockup": true,
+    "fix_coach_budget": true,
+    "probe": false,
+    "overlay": false,
+    "perception_prims": false,
+    "ctl_watchdog": false,
+    "chunk": 8192,
+    "coach_img_side": 1024,
+    "genre_tactics": false
+   },
+   "coach_busy_frac": 0.842,
+   "coach_fallback_frac": 0.179,
+   "coach_cached_frac": 0.759
+  },
+  {
+   "game": "cookie_tycoon",
+   "minutes": 5.0,
+   "wall_s": 316.3,
+   "error": null,
+   "agent_errors": [],
+   "turns": 1069,
+   "thought_s": {
+    "median": 0.0279,
+    "p95": 0.4388,
+    "max": 3.1593
+   },
+   "wall_latency_s": {
+    "median": 0.028,
+    "p95": 0.438,
+    "max": 3.159
+   },
+   "refused": 0,
+   "first_refusals": [
+    [
+     299.8,
+     "sequence",
+     "episode is stopped"
+    ]
+   ],
+   "stuck_frac": 0.012,
+   "skip_wait_frac": 0.777,
+   "modes": {
+    "opening": 10,
+    "act": 233,
+    "commit": 826
+   },
+   "tools": {
+    "skip": 831,
+    "sequence": 229,
+    "click": 9
+   },
+   "coach_replies": 31,
+   "render": {
+    "load_s": 15.4,
+    "episode_wall_s": 300.0,
+    "game_s": 300.0,
+    "speed": 1.0,
+    "wall_s": 540.0,
+    "wall_capped_s": null,
+    "input_timeouts": 0,
+    "state_s": {
+     "menu": 3.0,
+     "playing": 296.0
+    },
+    "observer_failures": null,
+    "reader_lost": null,
+    "hangs": 0,
+    "relaunch_reasons": [],
+    "best_by_minute": [
+     640,
+     2749,
+     16362,
+     49704,
+     90996
+    ],
+    "headless": false,
+    "browser": "148.0.7778.96",
+    "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4)",
+    "webgl": "enabled",
+    "cpus": 46,
+    "load_1m": 1.9,
+    "cpu_max": "4600000 100000"
+   },
+   "cadence": {
+    "replies": 1068,
+    "refused": 0,
+    "skipped": 831,
+    "replaced": 214,
+    "dropped": 0,
+    "relaunches": 0,
+    "reloads": 0,
+    "behind": 0,
+    "lag": {
+     "1": 836,
+     "5": 6,
+     "2": 77,
+     "3": 140,
+     "4": 4,
+     "6": 3,
+     "7": 1,
+     "17": 1
+    }
+   },
+   "coach_stats": {
+    "calls": 144,
+    "fallbacks": 6,
+    "think_chars": 272312,
+    "seconds": 1194.9692969322205,
+    "prompt_tokens": 3968468,
+    "cached_tokens": 3136192,
+    "trims": 13,
+    "errors": 0,
+    "think_in_content": 0,
+    "budget_cuts": 6,
+    "think_budget": 2000,
+    "length_capped": 6,
+    "busy_s": 1194.9692969322205
+   },
+   "coach_game": {
+    "calls": 31,
+    "fallbacks": 0,
+    "think_chars": 36179,
+    "seconds": 172.3,
+    "prompt_tokens": 799761,
+    "cached_tokens": 661824,
+    "trims": 2,
+    "errors": 0,
+    "think_in_content": 0,
+    "budget_cuts": 0,
+    "length_capped": 0,
+    "busy_s": 172.3
+   },
+   "score": 1.0,
+   "raw_best": 90996,
+   "reading": {
+    "state": "playing",
+    "value": 90996,
+    "best_value": 90996
+   },
+   "scored": true,
+   "ctl_events": 0,
+   "ours_stats": {
+    "reflect": 17,
+    "ctl_resume": 0,
+    "ctl_scene_stop": 0,
+    "fields_rescued": 0,
+    "stall_frame": 128,
+    "turn_ban": 1
+   },
+   "agent_flags": {
+    "fix_truncated_controller": true,
+    "fix_held_controller": true,
+    "fix_turn_lockup": true,
+    "fix_coach_budget": true,
+    "probe": false,
+    "overlay": false,
+    "perception_prims": false,
+    "ctl_watchdog": false,
+    "chunk": 8192,
+    "coach_img_side": 1024,
+    "genre_tactics": false
+   },
+   "coach_busy_frac": 0.574,
+   "coach_fallback_frac": 0.0,
+   "coach_cached_frac": 0.828
+  },
+  {
+   "game": "dodge_rain",
+   "minutes": 5.0,
+   "wall_s": 315.9,
+   "error": null,
+   "agent_errors": [],
+   "turns": 1442,
+   "thought_s": {
+    "median": 0.0322,
+    "p95": 0.0689,
+    "max": 0.6343
+   },
+   "wall_latency_s": {
+    "median": 0.032,
+    "p95": 0.069,
+    "max": 0.634
+   },
+   "refused": 0,
+   "first_refusals": [],
+   "stuck_frac": 0.018,
+   "skip_wait_frac": 0.626,
+   "modes": {
+    "opening": 3,
+    "act": 36,
+    "commit": 14,
+    "ctl": 1389
+   },
+   "tools": {
+    "skip": 903,
+    "sequence": 508,
+    "press_key": 31
+   },
+   "coach_replies": 40,
+   "render": {
+    "load_s": 15.5,
+    "episode_wall_s": 300.0,
+    "game_s": 300.0,
+    "speed": 1.0,
+    "wall_s": 540.0,
+    "wall_capped_s": null,
+    "input_timeouts": 0,
+    "state_s": {
+     "playing": 291.4,
+     "terminal": 7.0
+    },
+    "observer_failures": null,
+    "reader_lost": null,
+    "hangs": 0,
+    "relaunch_reasons": [],
+    "best_by_minute": [
+     50,
+     50,
+     50,
+     50,
+     50
+    ],
+    "headless": false,
+    "browser": "148.0.7778.96",
+    "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4)",
+    "webgl": "enabled",
+    "cpus": 46,
+    "load_1m": 2.1,
+    "cpu_max": "4600000 100000"
+   },
+   "cadence": {
+    "replies": 1442,
+    "refused": 0,
+    "skipped": 903,
+    "replaced": 476,
+    "dropped": 0,
+    "relaunches": 0,
+    "reloads": 0,
+    "behind": 0,
+    "lag": {
+     "1": 1406,
+     "4": 1,
+     "2": 16,
+     "3": 19
+    }
+   },
+   "coach_stats": {
+    "calls": 185,
+    "fallbacks": 6,
+    "think_chars": 310673,
+    "seconds": 1476.2548773288727,
+    "prompt_tokens": 5107326,
+    "cached_tokens": 4069696,
+    "trims": 18,
+    "errors": 0,
+    "think_in_content": 0,
+    "budget_cuts": 6,
+    "think_budget": 2000,
+    "length_capped": 6,
+    "busy_s": 1476.2548773288727
+   },
+   "coach_game": {
+    "calls": 41,
+    "fallbacks": 0,
+    "think_chars": 38361,
+    "seconds": 281.29,
+    "prompt_tokens": 1138858,
+    "cached_tokens": 933504,
+    "trims": 5,
+    "errors": 0,
+    "think_in_content": 0,
+    "budget_cuts": 0,
+    "length_capped": 0,
+    "busy_s": 281.29
+   },
+   "score": 0.125,
+   "raw_best": 50,
+   "reading": {
+    "state": "playing",
+    "value": 5,
+    "best_value": 50
+   },
+   "scored": true,
+   "ctl_events": 14,
+   "ours_stats": {
+    "reflect": 24,
+    "ctl_resume": 0,
+    "ctl_scene_stop": 0,
+    "fields_rescued": 0,
+    "stall_frame": 129,
+    "turn_ban": 1
+   },
+   "agent_flags": {
+    "fix_truncated_controller": true,
+    "fix_held_controller": true,
+    "fix_turn_lockup": true,
+    "fix_coach_budget": true,
+    "probe": false,
+    "overlay": false,
+    "perception_prims": false,
+    "ctl_watchdog": false,
+    "chunk": 8192,
+    "coach_img_side": 1024,
+    "genre_tactics": false
+   },
+   "coach_busy_frac": 0.938,
+   "coach_fallback_frac": 0.0,
+   "coach_cached_frac": 0.82
+  },
+  {
+   "game": "grid_crawler",
+   "minutes": 5.0,
+   "wall_s": 315.9,
+   "error": null,
+   "agent_errors": [],
+   "turns": 1054,
+   "thought_s": {
+    "median": 0.0346,
+    "p95": 0.3863,
+    "max": 2.2227
+   },
+   "wall_latency_s": {
+    "median": 0.035,
+    "p95": 0.386,
+    "max": 2.223
+   },
+   "refused": 0,
+   "first_refusals": [
+    [
+     299.6,
+     "sequence",
+     "episode is stopped"
+    ]
+   ],
+   "stuck_frac": 0.227,
+   "skip_wait_frac": 0.178,
+   "modes": {
+    "opening": 3,
+    "act": 295,
+    "commit": 175,
+    "unstick": 11,
+    "ctl": 570
+   },
+   "tools": {
+    "skip": 188,
+    "sequence": 136,
+    "press_key": 717,
+    "click": 13
+   },
+   "coach_replies": 25,
+   "render": {
+    "load_s": 15.5,
+    "episode_wall_s": 300.0,
+    "game_s": 300.0,
+    "speed": 1.0,
+    "wall_s": 540.0,
+    "wall_capped_s": null,
+    "input_timeouts": 0,
+    "state_s": {
+     "playing": 274.4,
+     "terminal": 24.0
+    },
+    "observer_failures": null,
+    "reader_lost": null,
+    "hangs": 0,
+    "relaunch_reasons": [],
+    "best_by_minute": [
+     1,
+     1,
+     1,
+     2,
+     2
+    ],
+    "headless": false,
+    "browser": "148.0.7778.96",
+    "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4)",
+    "webgl": "enabled",
+    "cpus": 46,
+    "load_1m": 3.3,
+    "cpu_max": "4600000 100000"
+   },
+   "cadence": {
+    "replies": 1053,
+    "refused": 0,
+    "skipped": 188,
+    "replaced": 36,
+    "dropped": 0,
+    "relaunches": 0,
+    "reloads": 0,
+    "behind": 0,
+    "lag": {
+     "1": 748,
+     "5": 5,
+     "2": 202,
+     "4": 9,
+     "3": 87,
+     "12": 1,
+     "11": 1
+    }
+   },
+   "coach_stats": {
+    "calls": 211,
+    "fallbacks": 8,
+    "think_chars": 371446,
+    "seconds": 1756.2394878864288,
+    "prompt_tokens": 5815960,
+    "cached_tokens": 4619072,
+    "trims": 21,
+    "errors": 0,
+    "think_in_content": 0,
+    "budget_cuts": 8,
+    "think_budget": 2000,
+    "length_capped": 8,
+    "busy_s": 1756.2394878864288
+   },
+   "coach_game": {
+    "calls": 26,
+    "fallbacks": 2,
+    "think_chars": 60773,
+    "seconds": 279.98,
+    "prompt_tokens": 708634,
+    "cached_tokens": 549376,
+    "trims": 3,
+    "errors": 0,
+    "think_in_content": 0,
+    "budget_cuts": 2,
+    "length_capped": 2,
+    "busy_s": 279.98
+   },
+   "score": 0.03333333333333333,
+   "raw_best": 2,
+   "reading": {
+    "state": "playing",
+    "value": 1,
+    "best_value": 2
+   },
+   "scored": true,
+   "ctl_events": 19,
+   "ours_stats": {
+    "reflect": 34,
+    "ctl_resume": 0,
+    "ctl_scene_stop": 0,
+    "fields_rescued": 0,
+    "stall_frame": 167,
+    "turn_ban": 1
+   },
+   "agent_flags": {
+    "fix_truncated_controller": true,
+    "fix_held_controller": true,
+    "fix_turn_lockup": true,
+    "fix_coach_budget": true,
+    "probe": false,
+    "overlay": false,
+    "perception_prims": false,
+    "ctl_watchdog": false,
+    "chunk": 8192,
+    "coach_img_side": 1024,
+    "genre_tactics": false
+   },
+   "coach_busy_frac": 0.933,
+   "coach_fallback_frac": 0.077,
+   "coach_cached_frac": 0.775
+  },
+  {
+   "game": "lane_hopper",
+   "minutes": 5.0,
+   "wall_s": 315.8,
+   "error": null,
+   "agent_errors": [],
+   "turns": 866,
+   "thought_s": {
+    "median": 0.2538,
+    "p95": 0.3806,
+    "max": 3.3342
+   },
+   "wall_latency_s": {
+    "median": 0.254,
+    "p95": 0.381,
+    "max": 3.334
+   },
+   "refused": 0,
+   "first_refusals": [
+    [
+     299.8,
+     "press_key",
+     "episode is stopped"
+    ]
+   ],
+   "stuck_frac": 0.129,
+   "skip_wait_frac": 0.061,
+   "modes": {
+    "opening": 10,
+    "act": 496,
+    "commit": 48,
+    "repeat": 24,
+    "ctl": 286,
+    "unstick": 2
+   },
+   "tools": {
+    "skip": 53,
+    "sequence": 385,
+    "press_key": 325,
+    "move": 37,
+    "click": 66
+   },
+   "coach_replies": 19,
+   "render": {
+    "load_s": 15.4,
+    "episode_wall_s": 300.0,
+    "game_s": 300.0,
+    "speed": 1.0,
+    "wall_s": 540.0,
+    "wall_capped_s": null,
+    "input_timeouts": 0,
+    "state_s": {
+     "playing": 245.3,
+     "terminal": 53.1
+    },
+    "observer_failures": null,
+    "reader_lost": null,
+    "hangs": 0,
+    "relaunch_reasons": [],
+    "best_by_minute": [
+     12,
+     12,
+     12,
+     12,
+     12
+    ],
+    "headless": false,
+    "browser": "148.0.7778.96",
+    "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4)",
+    "webgl": "enabled",
+    "cpus": 46,
+    "load_1m": 2.0,
+    "cpu_max": "4600000 100000"
+   },
+   "cadence": {
+    "replies": 865,
+    "refused": 0,
+    "skipped": 53,
+    "replaced": 43,
+    "dropped": 0,
+    "relaunches": 0,
+    "reloads": 0,
+    "behind": 0,
+    "lag": {
+     "1": 344,
+     "4": 10,
+     "2": 465,
+     "3": 39,
+     "6": 2,
+     "7": 2,
+     "10": 1,
+     "14": 1,
+     "17": 1
+    }
+   },
+   "coach_stats": {
+    "calls": 231,
+    "fallbacks": 11,
+    "think_chars": 424784,
+    "seconds": 2018.1461448669434,
+    "prompt_tokens": 6352560,
+    "cached_tokens": 4962368,
+    "trims": 23,
+    "errors": 0,
+    "think_in_content": 0,
+    "budget_cuts": 11,
+    "think_budget": 2000,
+    "length_capped": 11,
+    "busy_s": 2018.1461448669434
+   },
+   "coach_game": {
+    "calls": 20,
+    "fallbacks": 3,
+    "think_chars": 53338,
+    "seconds": 261.91,
+    "prompt_tokens": 536600,
+    "cached_tokens": 343296,
+    "trims": 2,
+    "errors": 0,
+    "think_in_content": 0,
+    "budget_cuts": 3,
+    "length_capped": 3,
+    "busy_s": 261.91
+   },
+   "score": 0.08,
+   "raw_best": 12,
+   "reading": {
+    "state": "playing",
+    "value": 3,
+    "best_value": 12
+   },
+   "scored": true,
+   "ctl_events": 16,
+   "ours_stats": {
+    "reflect": 47,
+    "ctl_resume": 0,
+    "ctl_scene_stop": 0,
+    "fields_rescued": 0,
+    "stall_frame": 181,
+    "turn_ban": 1,
+    "ctl_rejected": 1
+   },
+   "agent_flags": {
+    "fix_truncated_controller": true,
+    "fix_held_controller": true,
+    "fix_turn_lockup": true,
+    "fix_coach_budget": true,
+    "probe": false,
+    "overlay": false,
+    "perception_prims": false,
+    "ctl_watchdog": false,
+    "chunk": 8192,
+    "coach_img_side": 1024,
+    "genre_tactics": false
+   },
+   "coach_busy_frac": 0.873,
+   "coach_fallback_frac": 0.15,
+   "coach_cached_frac": 0.64
+  },
+  {
+   "game": "paddle_breaker",
+   "minutes": 5.0,
+   "wall_s": 315.8,
+   "error": null,
+   "agent_errors": [],
+   "turns": 649,
+   "thought_s": {
+    "median": 0.2937,
+    "p95": 0.5423,
+    "max": 1.7855
+   },
+   "wall_latency_s": {
+    "median": 0.294,
+    "p95": 0.542,
+    "max": 1.786
+   },
+   "refused": 0,
+   "first_refusals": [
+    [
+     299.8,
+     "move",
+     "episode is stopped"
+    ]
+   ],
+   "stuck_frac": 0.025,
+   "skip_wait_frac": 0.011,
+   "modes": {
+    "opening": 3,
+    "act": 626,
+    "unstick": 15,
+    "commit": 5
+   },
+   "tools": {
+    "skip": 7,
+    "sequence": 173,
+    "click": 165,
+    "move": 300,
+    "press_key": 4
+   },
+   "coach_replies": 42,
+   "render": {
+    "load_s": 15.5,
+    "episode_wall_s": 300.0,
+    "game_s": 300.0,
+    "speed": 1.0,
+    "wall_s": 540.0,
+    "wall_capped_s": null,
+    "input_timeouts": 0,
+    "state_s": {
+     "playing": 289.4,
+     "terminal": 9.0
+    },
+    "observer_failures": null,
+    "reader_lost": null,
+    "hangs": 0,
+    "relaunch_reasons": [],
+    "best_by_minute": [
+     60,
+     60,
+     60,
+     60,
+     80
+    ],
+    "headless": false,
+    "browser": "148.0.7778.96",
+    "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4)",
+    "webgl": "enabled",
+    "cpus": 46,
+    "load_1m": 2.2,
+    "cpu_max": "4600000 100000"
+   },
+   "cadence": {
+    "replies": 648,
+    "refused": 0,
+    "skipped": 7,
+    "replaced": 0,
+    "dropped": 0,
+    "relaunches": 0,
+    "reloads": 0,
+    "behind": 0,
+    "lag": {
+     "1": 8,
+     "4": 22,
+     "2": 483,
+     "3": 125,
+     "5": 6,
+     "7": 3,
+     "10": 1
+    }
+   },
+   "coach_stats": {
+    "calls": 274,
+    "fallbacks": 11,
+    "think_chars": 448255,
+    "seconds": 2257.0497014522552,
+    "prompt_tokens": 7468441,
+    "cached_tokens": 5916480,
+    "trims": 26,
+    "errors": 0,
+    "think_in_content": 0,
+    "budget_cuts": 11,
+    "think_budget": 2000,
+    "length_capped": 11,
+    "busy_s": 2257.0497014522552
+   },
+   "coach_game": {
+    "calls": 43,
+    "fallbacks": 0,
+    "think_chars": 23471,
+    "seconds": 238.9,
+    "prompt_tokens": 1115881,
+    "cached_tokens": 954112,
+    "trims": 3,
+    "errors": 0,
+    "think_in_content": 0,
+    "budget_cuts": 0,
+    "length_capped": 0,
+    "busy_s": 238.9
+   },
+   "score": 0.26666666666666666,
+   "raw_best": 80,
+   "reading": {
+    "state": "playing",
+    "value": 10,
+    "best_value": 80
+   },
+   "scored": true,
+   "ctl_events": 0,
+   "ours_stats": {
+    "reflect": 49,
+    "ctl_resume": 0,
+    "ctl_scene_stop": 0,
+    "fields_rescued": 0,
+    "stall_frame": 233,
+    "turn_ban": 1,
+    "ctl_rejected": 1
+   },
+   "agent_flags": {
+    "fix_truncated_controller": true,
+    "fix_held_controller": true,
+    "fix_turn_lockup": true,
+    "fix_coach_budget": true,
+    "probe": false,
+    "overlay": false,
+    "perception_prims": false,
+    "ctl_watchdog": false,
+    "chunk": 8192,
+    "coach_img_side": 1024,
+    "genre_tactics": false
+   },
+   "coach_busy_frac": 0.796,
+   "coach_fallback_frac": 0.0,
+   "coach_cached_frac": 0.855
+  },
+  {
+   "game": "pair_match",
+   "minutes": 5.0,
+   "wall_s": 315.8,
+   "error": null,
+   "agent_errors": [],
+   "turns": 1491,
+   "thought_s": {
+    "median": 0.0335,
+    "p95": 0.0542,
+    "max": 0.6701
+   },
+   "wall_latency_s": {
+    "median": 0.033,
+    "p95": 0.054,
+    "max": 0.67
+   },
+   "refused": 0,
+   "first_refusals": [],
+   "stuck_frac": 0.944,
+   "skip_wait_frac": 0.949,
+   "modes": {
+    "opening": 10,
+    "act": 6,
+    "turn": 65,
+    "turn-wait": 1410
+   },
+   "tools": {
+    "skip": 1415,
+    "sequence": 6,
+    "click": 70
+   },
+   "coach_replies": 65,
+   "render": {
+    "load_s": 15.5,
+    "episode_wall_s": 300.0,
+    "game_s": 300.0,
+    "speed": 1.0,
+    "wall_s": 540.0,
+    "wall_capped_s": null,
+    "input_timeouts": 0,
+    "state_s": {
+     "menu": 3.0,
+     "playing": 295.4
+    },
+    "observer_failures": null,
+    "reader_lost": null,
+    "hangs": 0,
+    "relaunch_reasons": [],
+    "best_by_minute": [
+     170,
+     340,
+     730,
+     970,
+     1460
+    ],
+    "headless": false,
+    "browser": "148.0.7778.96",
+    "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4)",
+    "webgl": "enabled",
+    "cpus": 46,
+    "load_1m": 1.6,
+    "cpu_max": "4600000 100000"
+   },
+   "cadence": {
+    "replies": 1491,
+    "refused": 0,
+    "skipped": 1415,
+    "replaced": 0,
+    "dropped": 0,
+    "relaunches": 0,
+    "reloads": 0,
+    "behind": 0,
+    "lag": {
+     "1": 1485,
+     "4": 1,
+     "2": 5
+    }
+   },
+   "coach_stats": {
+    "calls": 341,
+    "fallbacks": 11,
+    "think_chars": 484894,
+    "seconds": 2462.372475385666,
+    "prompt_tokens": 9239565,
+    "cached_tokens": 7457344,
+    "trims": 31,
+    "errors": 0,
+    "think_in_content": 0,
+    "budget_cuts": 11,
+    "think_budget": 2000,
+    "length_capped": 11,
+    "busy_s": 2462.372475385666
+   },
+   "coach_game": {
+    "calls": 67,
+    "fallbacks": 0,
+    "think_chars": 36639,
+    "seconds": 205.32,
+    "prompt_tokens": 1771124,
+    "cached_tokens": 1540864,
+    "trims": 5,
+    "errors": 0,
+    "think_in_content": 0,
+    "budget_cuts": 0,
+    "length_capped": 0,
+    "busy_s": 205.32
+   },
+   "score": 0.365,
+   "raw_best": 1460,
+   "reading": {
+    "state": "playing",
+    "value": 1430,
+    "best_value": 1460
+   },
+   "scored": true,
+   "ctl_events": 0,
+   "ours_stats": {
+    "reflect": 50,
+    "ctl_resume": 0,
+    "ctl_scene_stop": 0,
+    "fields_rescued": 0,
+    "stall_frame": 233,
+    "turn_ban": 1,
+    "ctl_rejected": 1
+   },
+   "agent_flags": {
+    "fix_truncated_controller": true,
+    "fix_held_controller": true,
+    "fix_turn_lockup": true,
+    "fix_coach_budget": true,
+    "probe": false,
+    "overlay": false,
+    "perception_prims": false,
+    "ctl_watchdog": false,
+    "chunk": 8192,
+    "coach_img_side": 1024,
+    "genre_tactics": false
+   },
+   "coach_busy_frac": 0.684,
+   "coach_fallback_frac": 0.0,
+   "coach_cached_frac": 0.87
+  },
+  {
+   "game": "snake_grid",
+   "minutes": 5.0,
+   "wall_s": 315.9,
+   "error": null,
+   "agent_errors": [],
+   "turns": 1366,
+   "thought_s": {
+    "median": 0.029,
+    "p95": 0.2533,
+    "max": 0.7147
+   },
+   "wall_latency_s": {
+    "median": 0.029,
+    "p95": 0.253,
+    "max": 0.715
+   },
+   "refused": 0,
+   "first_refusals": [],
+   "stuck_frac": 0.078,
+   "skip_wait_frac": 0.472,
+   "modes": {
+    "opening": 3,
+    "act": 125,
+    "repeat": 1,
+    "commit": 25,
+    "ctl": 1212
+   },
+   "tools": {
+    "skip": 645,
+    "sequence": 153,
+    "press_key": 568
+   },
+   "coach_replies": 30,
+   "render": {
+    "load_s": 15.5,
+    "episode_wall_s": 300.0,
+    "game_s": 300.0,
+    "speed": 1.0,
+    "wall_s": 540.0,
+    "wall_capped_s": null,
+    "input_timeouts": 0,
+    "state_s": {
+     "playing": 258.4,
+     "terminal": 40.0
+    },
+    "observer_failures": null,
+    "reader_lost": null,
+    "hangs": 0,
+    "relaunch_reasons": [],
+    "best_by_minute": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "headless": false,
+    "browser": "148.0.7778.96",
+    "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4)",
+    "webgl": "enabled",
+    "cpus": 46,
+    "load_1m": 1.1,
+    "cpu_max": "4600000 100000"
+   },
+   "cadence": {
+    "replies": 1366,
+    "refused": 0,
+    "skipped": 645,
+    "replaced": 76,
+    "dropped": 0,
+    "relaunches": 0,
+    "reloads": 0,
+    "behind": 0,
+    "lag": {
+     "1": 1240,
+     "4": 1,
+     "2": 120,
+     "3": 5
+    }
+   },
+   "coach_stats": {
+    "calls": 371,
+    "fallbacks": 13,
+    "think_chars": 562289,
+    "seconds": 2734.609481573105,
+    "prompt_tokens": 10022341,
+    "cached_tokens": 8112384,
+    "trims": 34,
+    "errors": 0,
+    "think_in_content": 0,
+    "budget_cuts": 13,
+    "think_budget": 2000,
+    "length_capped": 13,
+    "busy_s": 2734.609481573105
+   },
+   "coach_game": {
+    "calls": 30,
+    "fallbacks": 2,
+    "think_chars": 77395,
+    "seconds": 272.24,
+    "prompt_tokens": 782776,
+    "cached_tokens": 655040,
+    "trims": 3,
+    "errors": 0,
+    "think_in_content": 0,
+    "budget_cuts": 2,
+    "length_capped": 2,
+    "busy_s": 272.24
+   },
+   "score": 0.08,
+   "raw_best": 2,
+   "reading": {
+    "state": "playing",
+    "value": 0,
+    "best_value": 2
+   },
+   "scored": true,
+   "ctl_events": 16,
+   "ours_stats": {
+    "reflect": 60,
+    "ctl_resume": 0,
+    "ctl_scene_stop": 0,
+    "fields_rescued": 0,
+    "stall_frame": 241,
+    "turn_ban": 1,
+    "ctl_rejected": 2
+   },
+   "agent_flags": {
+    "fix_truncated_controller": true,
+    "fix_held_controller": true,
+    "fix_turn_lockup": true,
+    "fix_coach_budget": true,
+    "probe": false,
+    "overlay": false,
+    "perception_prims": false,
+    "ctl_watchdog": false,
+    "chunk": 8192,
+    "coach_img_side": 1024,
+    "genre_tactics": false
+   },
+   "coach_busy_frac": 0.907,
+   "coach_fallback_frac": 0.067,
+   "coach_cached_frac": 0.837
+  },
+  {
+   "game": "tile_merge",
+   "minutes": 5.0,
+   "wall_s": 315.8,
+   "error": null,
+   "agent_errors": [],
+   "turns": 1449,
+   "thought_s": {
+    "median": 0.0332,
+    "p95": 0.0639,
+    "max": 0.6689
+   },
+   "wall_latency_s": {
+    "median": 0.033,
+    "p95": 0.064,
+    "max": 0.669
+   },
+   "refused": 0,
+   "first_refusals": [],
+   "stuck_frac": 0.226,
+   "skip_wait_frac": 0.006,
+   "modes": {
+    "opening": 3,
+    "act": 42,
+    "commit": 7,
+    "ctl": 1397
+   },
+   "tools": {
+    "skip": 9,
+    "sequence": 40,
+    "click": 3,
+    "press_key": 1397
+   },
+   "coach_replies": 48,
+   "render": {
+    "load_s": 15.5,
+    "episode_wall_s": 300.0,
+    "game_s": 300.0,
+    "speed": 1.0,
+    "wall_s": 540.0,
+    "wall_capped_s": null,
+    "input_timeouts": 0,
+    "state_s": {
+     "playing": 290.4,
+     "terminal": 8.0
+    },
+    "observer_failures": null,
+    "reader_lost": null,
+    "hangs": 0,
+    "relaunch_reasons": [],
+    "best_by_minute": [
+     644,
+     2412,
+     2912,
+     2912,
+     2912
+    ],
+    "headless": false,
+    "browser": "148.0.7778.96",
+    "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4)",
+    "webgl": "enabled",
+    "cpus": 46,
+    "load_1m": 2.3,
+    "cpu_max": "4600000 100000"
+   },
+   "cadence": {
+    "replies": 1449,
+    "refused": 0,
+    "skipped": 9,
+    "replaced": 22,
+    "dropped": 0,
+    "relaunches": 0,
+    "reloads": 0,
+    "behind": 0,
+    "lag": {
+     "1": 1407,
+     "4": 2,
+     "2": 36,
+     "3": 4
+    }
+   },
+   "coach_stats": {
+    "calls": 419,
+    "fallbacks": 13,
+    "think_chars": 577673,
+    "seconds": 2844.5742383003235,
+    "prompt_tokens": 11251154,
+    "cached_tokens": 9194560,
+    "trims": 37,
+    "errors": 0,
+    "think_in_content": 0,
+    "budget_cuts": 13,
+    "think_budget": 2000,
+    "length_capped": 13,
+    "busy_s": 2844.5742383003235
+   },
+   "coach_game": {
+    "calls": 48,
+    "fallbacks": 0,
+    "think_chars": 15384,
+    "seconds": 109.96,
+    "prompt_tokens": 1228813,
+    "cached_tokens": 1082176,
+    "trims": 3,
+    "errors": 0,
+    "think_in_content": 0,
+    "budget_cuts": 0,
+    "length_capped": 0,
+    "busy_s": 109.96
+   },
+   "score": 0.24266666666666667,
+   "raw_best": 2912,
+   "reading": {
+    "state": "playing",
+    "value": 1188,
+    "best_value": 2912
+   },
+   "scored": true,
+   "ctl_events": 2,
+   "ours_stats": {
+    "reflect": 64,
+    "ctl_resume": 0,
+    "ctl_scene_stop": 0,
+    "fields_rescued": 0,
+    "stall_frame": 243,
+    "turn_ban": 1,
+    "ctl_rejected": 2
+   },
+   "agent_flags": {
+    "fix_truncated_controller": true,
+    "fix_held_controller": true,
+    "fix_turn_lockup": true,
+    "fix_coach_budget": true,
+    "probe": false,
+    "overlay": false,
+    "perception_prims": false,
+    "ctl_watchdog": false,
+    "chunk": 8192,
+    "coach_img_side": 1024,
+    "genre_tactics": false
+   },
+   "coach_busy_frac": 0.367,
+   "coach_fallback_frac": 0.0,
+   "coach_cached_frac": 0.881
+  }
+ ],
+ "coach_stats": {
+  "calls": 419,
+  "fallbacks": 13,
+  "think_chars": 577673,
+  "seconds": 2844.5742383003235,
+  "prompt_tokens": 11251154,
+  "cached_tokens": 9194560,
+  "trims": 37,
+  "errors": 0,
+  "think_in_content": 0,
+  "budget_cuts": 13,
+  "think_budget": 2000,
+  "length_capped": 13,
+  "busy_s": 2844.5742383003235
+ },
+ "scores": {
+  "games": {
+   "cookie_tycoon": {
+    "score": 1.0,
+    "raw_best": 90996
+   },
+   "dodge_rain": {
+    "score": 0.125,
+    "raw_best": 50
+   },
+   "grid_crawler": {
+    "score": 0.03333333333333333,
+    "raw_best": 2
+   },
+   "lane_hopper": {
+    "score": 0.08,
+    "raw_best": 12
+   },
+   "paddle_breaker": {
+    "score": 0.26666666666666666,
+    "raw_best": 80
+   },
+   "pair_match": {
+    "score": 0.365,
+    "raw_best": 1460
+   },
+   "snake_grid": {
+    "score": 0.08,
+    "raw_best": 2
+   },
+   "tile_merge": {
+    "score": 0.24266666666666667,
+    "raw_best": 2912
+   }
+  },
+  "mean_score": 0.2741,
+  "n_scored": 8,
+  "n_played": 12,
+  "note": "mean over the games that have a reader (the extra games); the 4 sample games are unscored locally"
+ },
+ "notebook_wall_s": 4279.4
+}

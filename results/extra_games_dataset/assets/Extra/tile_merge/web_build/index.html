@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Tile Merge</title>
+<style>html,body{margin:0;height:100%;background:#12141c;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}canvas{background:#000;display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script>
+// Shared runtime of the GGA extra games (inlined into every index.html by build.py).
+// Fixed 60 Hz update from the page clock (the harness's lockstep clock in evaluation), seeded RNG, keyboard + pointer
+// state, and the score reader the harness polls: globalThis.__ggaGroundTruthRead() -> {state, value}.
+var GGA = (function () {
+  'use strict';
+  var G = {};
+  G.rng = function (seed) {
+    var s = seed >>> 0;
+    return function () { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+  };
+  G.keys = {};
+  G.pressed = [];          // key names pressed since the last update (each press once, even if released before it)
+  G.mouse = { x: 0, y: 0, down: false };
+  G.clicks = [];           // canvas-space points clicked since the last update
+  var canvas = null;
+  function name(e) { return e.code || e.key; }
+  function canvasPoint(e) {
+    var r = canvas.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * canvas.width / r.width, y: (e.clientY - r.top) * canvas.height / r.height };
+  }
+  window.addEventListener('keydown', function (e) {
+    var n = name(e);
+    if (!G.keys[n]) { G.pressed.push(n); }
+    G.keys[n] = true;
+    if (e.key) { G.keys[e.key.toLowerCase()] = true; }
+    if (e.preventDefault && /Arrow|Space/.test(n)) { e.preventDefault(); }
+  });
+  window.addEventListener('keyup', function (e) {
+    G.keys[name(e)] = false;
+    if (e.key) { G.keys[e.key.toLowerCase()] = false; }
+  });
+  window.addEventListener('mousemove', function (e) { if (canvas) { var p = canvasPoint(e); G.mouse.x = p.x; G.mouse.y = p.y; } });
+  window.addEventListener('mousedown', function (e) {
+    if (canvas) { var p = canvasPoint(e); G.mouse.x = p.x; G.mouse.y = p.y; G.mouse.down = true; G.clicks.push(p); }
+  });
+  window.addEventListener('mouseup', function () { G.mouse.down = false; });
+  G.wasPressed = function (n) { return G.pressed.indexOf(n) >= 0; };
+  G.anyPressed = function () { return G.pressed.length > 0; };
+  G.left = function () { return G.keys.ArrowLeft || G.keys.KeyA; };
+  G.right = function () { return G.keys.ArrowRight || G.keys.KeyD; };
+  G.up = function () { return G.keys.ArrowUp || G.keys.KeyW; };
+  G.down = function () { return G.keys.ArrowDown || G.keys.KeyS; };
+  G.inRect = function (p, x, y, w, h) { return p.x >= x && p.x <= x + w && p.y >= y && p.y <= y + h; };
+  G.text = function (ctx, s, x, y, size, color, align) {
+    ctx.font = (size || 16) + 'px monospace'; ctx.fillStyle = color || '#fff'; ctx.textAlign = align || 'left';
+    ctx.textBaseline = 'middle'; ctx.fillText(s, x, y);
+  };
+  G.button = function (ctx, label, x, y, w, h, enabled) {
+    ctx.fillStyle = enabled === false ? '#444' : '#2a7'; ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = '#fff'; ctx.strokeRect(x, y, w, h);
+    G.text(ctx, label, x + w / 2, y + h / 2, 18, '#fff', 'center');
+  };
+  // game: {w, h, update(dt), draw(ctx), state() -> menu|playing|terminal, value() -> number}
+  G.run = function (game) {
+    canvas = document.getElementById('c');
+    canvas.width = game.w; canvas.height = game.h;
+    var ctx = canvas.getContext('2d');
+    var last = null, acc = 0, STEP = 1000 / 60;
+    function frame(ts) {
+      try {
+        if (last === null) { last = ts; }
+        acc += Math.min(100, ts - last); last = ts;
+        while (acc >= STEP) {
+          game.update(1 / 60);
+          G.pressed.length = 0; G.clicks.length = 0;
+          acc -= STEP;
+        }
+        game.draw(ctx);
+      } finally {
+        requestAnimationFrame(frame);       // a bug in one frame must never freeze the page
+      }
+    }
+    globalThis.__ggaGroundTruthRead = function () { return { state: game.state(), value: game.value() }; };
+    requestAnimationFrame(frame);
+  };
+  return G;
+})();
+
+// Tile Merge: slide the 4x4 board with the arrow keys; equal tiles merge. Any key starts, R restarts after game over.
+(function () {
+  var N = 4, S = 110, W = 480, H = 560, M = 20;
+  var mode = 'menu', g, score, rnd, moved;
+  function reset() { rnd = GGA.rng(11); g = []; for (var i = 0; i < N * N; i++) { g.push(0); } score = 0; add(); add(); }
+  function add() {
+    var empty = []; for (var i = 0; i < g.length; i++) { if (!g[i]) { empty.push(i); } }
+    if (!empty.length) { return; }
+    g[empty[Math.floor(rnd() * empty.length)]] = rnd() < 0.9 ? 2 : 4;
+  }
+  function line(a) { // slide one line toward index 0
+    var v = a.filter(function (x) { return x; }), out = [];
+    for (var i = 0; i < v.length; i++) { if (v[i] === v[i + 1]) { out.push(v[i] * 2); score += v[i] * 2; i++; } else { out.push(v[i]); } }
+    while (out.length < N) { out.push(0); }
+    return out;
+  }
+  function move(d) { // 0 left, 1 right, 2 up, 3 down
+    var before = g.join(',');
+    for (var k = 0; k < N; k++) {
+      var idx = [];
+      for (var j = 0; j < N; j++) { idx.push(d < 2 ? k * N + (d === 0 ? j : N - 1 - j) : (d === 2 ? j : N - 1 - j) * N + k); }
+      var res = line(idx.map(function (i) { return g[i]; }));
+      for (j = 0; j < N; j++) { g[idx[j]] = res[j]; }
+    }
+    if (g.join(',') !== before) { add(); }
+  }
+  function canMove() {
+    for (var i = 0; i < N * N; i++) { if (!g[i]) { return true; } var x = i % N, y = Math.floor(i / N); if ((x < N - 1 && g[i] === g[i + 1]) || (y < N - 1 && g[i] === g[i + N])) { return true; } }
+    return false;
+  }
+  var game = {
+    w: W, h: H,
+    update: function () {
+      if (mode === 'menu') { if (GGA.anyPressed()) { reset(); mode = 'play'; } return; }
+      if (mode === 'over') { if (GGA.wasPressed('KeyR')) { reset(); mode = 'play'; } return; }
+      var keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyA', 'KeyD', 'KeyW', 'KeyS'];
+      for (var i = 0; i < GGA.pressed.length; i++) {
+        var d = keys.indexOf(GGA.pressed[i]);
+        if (d >= 0) { move(d % 4); if (!canMove()) { mode = 'over'; } break; }
+      }
+    },
+    draw: function (c) {
+      c.fillStyle = '#faf8ef'; c.fillRect(0, 0, W, H);
+      GGA.text(c, 'Score ' + score, M, 30, 26, '#776e65');
+      if (g) { for (var i = 0; i < N * N; i++) {
+        var x = M + (i % N) * S, y = 80 + Math.floor(i / N) * S, v = g[i];
+        c.fillStyle = v ? 'hsl(' + (40 - Math.min(10, Math.log2(v)) * 4) + ',80%,' + (85 - Math.min(10, Math.log2(v)) * 4) + '%)' : '#cdc1b4'; c.fillRect(x, y, S - 6, S - 6);
+        if (v) { GGA.text(c, String(v), x + (S - 6) / 2, y + (S - 6) / 2, v > 512 ? 28 : 36, '#4a4036', 'center'); } } }
+      if (mode === 'menu') { c.fillStyle = 'rgba(250,248,239,.9)'; c.fillRect(0, 0, W, H); GGA.text(c, 'TILE MERGE', W / 2, 220, 44, '#776e65', 'center'); GGA.text(c, 'Arrow keys slide the tiles', W / 2, 280, 20, '#776e65', 'center'); GGA.text(c, 'Press any key to begin', W / 2, 330, 22, '#c60', 'center'); }
+      if (mode === 'over') { c.fillStyle = 'rgba(250,248,239,.8)'; c.fillRect(0, 0, W, H); GGA.text(c, 'No more moves. Score ' + score, W / 2, 260, 30, '#776e65', 'center'); GGA.text(c, "Press 'R' to restart", W / 2, 320, 22, '#c60', 'center'); }
+    },
+    state: function () { return mode === 'menu' ? 'menu' : mode === 'over' ? 'terminal' : 'playing'; },
+    value: function () { return mode === 'menu' ? 0 : score; }
+  };
+  GGA.run(game);
+})();
+
+</script></body></html>

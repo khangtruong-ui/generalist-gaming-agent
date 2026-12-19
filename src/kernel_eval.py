@@ -25,19 +25,46 @@ import kaggle_ops  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 SAMPLE_GAMES = ["asteroid_capitalist", "blarglike", "cavebots", "off_line"]
+EXTRA_DIR = Path(__file__).parent / "extra_games"
+EXTRA_GAMES = sorted(json.loads((EXTRA_DIR / "manifest.json").read_text(encoding="utf-8"))["games"])
+EXTRA_DATASET = "khangtruong1108/gga-extra-games"          # built by src/extra_games/publish.py
 CELL = (Path(__file__).parent / "kernel_eval_cell.py").read_text(encoding="utf-8")
+
+OVERLAY_CELL = '''# [kernel-eval] overlay GGA root: kit + extra games with score readers (src/extra_games/overlay.py), BEFORE anything imports gga.
+{overlay_src}
+
+_extra = next(Path('/kaggle/input').rglob('games_extra.json')).parent
+_root = build_overlay(harness, _extra, '/kaggle/working/ggaroot')
+sys.path.insert(0, str(_root))
+os.environ['GGA_ROOT'] = str(_root)
+import importlib; importlib.invalidate_caches()
+assert 'gga' not in sys.modules, 'gga was imported before the overlay: move this cell up'
+print('overlay GGA root:', _root, '| extra games:', sorted(json.loads((_extra / 'games_extra.json').read_text())['games']))
+'''
+
+
+def resolve_games(spec: str) -> List[str]:
+    """'all' = the 4 sample games (legacy), 'extra' = the 8 extra games, 'bench' = both, else a comma list."""
+    return {"all": SAMPLE_GAMES, "extra": EXTRA_GAMES, "bench": SAMPLE_GAMES + EXTRA_GAMES}.get(spec) or spec.split(",")
 
 
 def build_eval_notebook(sub_path: str | Path, games: List[str], minutes: float) -> dict:
     nb = json.loads(Path(sub_path).read_text(encoding="utf-8"))
     cells, out = nb["cells"], []
     hit = {"flag": False, "serve": False, "demo": False}
+    need_overlay = any(g in EXTRA_GAMES for g in games)
     for c in cells:
         cid, src = c.get("id"), "".join(c["source"])
         if cid == "gga-config":
             assert "FULL_COMMIT = False" in src, "config cell changed: cannot enable FULL_COMMIT"
             c["source"] = src.replace("FULL_COMMIT = False", "FULL_COMMIT = True", 1)
             hit["flag"] = True
+            out.append(c)
+            if need_overlay:
+                overlay_src = (EXTRA_DIR / "overlay.py").read_text(encoding="utf-8").replace("from __future__ import annotations\n", "")
+                out.append({"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "id": "gga-overlay",
+                            "source": OVERLAY_CELL.format(overlay_src=overlay_src)})
+            continue
         elif cid == "gga-serve":
             hit["serve"] = True
             continue
@@ -80,7 +107,8 @@ def kernel_name(sub_path: str | Path, minutes: float, games: List[str]) -> tuple
 def make_job(sub_path: str | Path, games: List[str], minutes: float, out_root: Path, *, submit_msg: str | None = None) -> dict:
     slug, title = kernel_name(sub_path, minutes, games)
     return dict(name=Path(sub_path).stem, slug=slug, title=title, notebook_obj=build_eval_notebook(sub_path, games, minutes),
-                fetch_dir=str(out_root / Path(sub_path).stem), max_wait_s=int((minutes * len(games) + 45) * 60 + 1800),
+                fetch_dir=str(out_root / Path(sub_path).stem), max_wait_s=int((minutes * len(games) + 45) * 60 + 4 * 3600),   # + up to 4 h of queue (15-130 min seen)
+                extra_sources={"dataset_sources": [EXTRA_DATASET]} if any(g in EXTRA_GAMES for g in games) else None,
                 work_dir=str(REPO / "results" / "kaggle_runs" / slug / "pkg"))
 
 
@@ -109,8 +137,10 @@ def load_run(run_dir: Path) -> Dict:
 
 
 def summarize(run_dirs: List[Path]) -> str:
-    rows = ["| run | game | turns | thought p50 / p95 / max (s) | wall_latency p50 / p95 (s) | refused | stuck | skip/wait | speed | modes |",
-            "| :-- | :-- | --: | :-- | :-- | --: | --: | --: | --: | :-- |"]
+    coach = ["| run | game | coach calls | busy (share of episode) | fallback share | cached prompt share | trims | think budget end | ctl rejected / held / watchdog / turn-ban |",
+             "| :-- | :-- | --: | --: | --: | --: | --: | --: | :-- |"]
+    rows = ["| run | game | score [0,1] (raw) | turns | thought p50 / p95 / max (s) | wall_latency p50 / p95 (s) | refused | stuck | skip/wait | speed | modes |",
+            "| :-- | :-- | :-- | --: | :-- | :-- | --: | --: | --: | --: | :-- |"]
     head = ["| run | startup (s) | model ready | peak VRAM (MiB) | GPU util mean / p95 (%) | games ok | turns total | coach calls | notebook wall (min) |", "| :-- | --: | :-: | --: | --: | --: | --: | --: | --: |"]
     for rd in run_dirs:
         d = load_run(rd)
@@ -125,14 +155,19 @@ def summarize(run_dirs: List[Path]) -> str:
                     f"{(d.get('coach_stats') or {}).get('calls')} | {round((d.get('notebook_wall_s') or 0) / 60, 1)} |")
         for g in games:
             if g.get("error") and "turns" not in g:
-                rows.append(f"| {name} | {g.get('game')} | ERROR {g['error'][:60]} | | | | | | | |")
+                rows.append(f"| {name} | {g.get('game')} | ERROR {g['error'][:60]} | | | | | | | | |")
                 continue
             t, w = g.get("thought_s") or {}, g.get("wall_latency_s") or {}
             f = lambda x: "-" if x is None else f"{x:.2f}"
-            rows.append(f"| {name} | {g['game']} | {g['turns']} | {f(t.get('median'))} / {f(t.get('p95'))} / {f(t.get('max'))} | "
+            cg, os_ = g.get("coach_game") or {}, g.get("ours_stats") or {}
+            coach.append(f"| {name} | {g['game']} | {cg.get('calls')} | {g.get('coach_busy_frac')} | {g.get('coach_fallback_frac')} | {g.get('coach_cached_frac')} | "
+                         f"{cg.get('trims')} | {(g.get('coach_stats') or {}).get('think_budget')} | "
+                         f"{os_.get('ctl_rejected', 0)} / {os_.get('ctl_held', 0)} / {os_.get('ctl_watchdog', 0)} / {os_.get('turn_ban', 0)} |")
+            sc = "-" if g.get("score") is None else f"{g['score']:.3f} ({g.get('raw_best'):g})"
+            rows.append(f"| {name} | {g['game']} | {sc} | {g['turns']} | {f(t.get('median'))} / {f(t.get('p95'))} / {f(t.get('max'))} | "
                         f"{f(w.get('median'))} / {f(w.get('p95'))} | {g['refused']} | {g['stuck_frac']} | {g['skip_wait_frac']} | "
                         f"{(g.get('render') or {}).get('speed')} | {g.get('modes')} |")
-    return "\n".join(head) + "\n\n" + "\n".join(rows) + "\n"
+    return "\n".join(head) + "\n\n" + "\n".join(rows) + "\n\n" + "\n".join(coach) + "\n"
 
 
 def write_gpu_summary(run_dirs: List[Path], out: Path) -> None:
@@ -159,7 +194,7 @@ def main() -> None:
     s = sub.add_parser("summarize"); s.add_argument("dirs", nargs="+"); s.add_argument("--out"); s.add_argument("--gpu-summary", help="also merge VRAM/util into this JSON (results/gpu_telemetry_summary.json)")
     for p in (b, r):
         p.add_argument("--minutes", type=float, default=10.0)
-        p.add_argument("--games", default="all", help="'all' (4 public sample games) or comma list")
+        p.add_argument("--games", default="all", help="'all' (4 public sample games, unscored locally), 'extra' (8 extra games WITH scores), 'bench' (both) or a comma list")
     a = ap.parse_args()
     if a.cmd == "summarize":
         txt = summarize([Path(d) for d in a.dirs])
@@ -172,7 +207,7 @@ def main() -> None:
     if a.cmd == "io-probe":
         print(json.dumps(kaggle_ops.run_jobs([io_probe_job(Path(a.out))], 1), indent=1))
         return
-    games = SAMPLE_GAMES if a.games == "all" else a.games.split(",")
+    games = resolve_games(a.games)
     if a.cmd == "build":
         Path(a.o).write_text(json.dumps(build_eval_notebook(a.sub, games, a.minutes)))
         print("wrote", a.o)

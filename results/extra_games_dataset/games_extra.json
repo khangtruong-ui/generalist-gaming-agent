@@ -1,0 +1,164 @@
+{
+ "games": {
+  "dodge_rain": {
+   "title": "Dodge Rain",
+   "genre": "Action",
+   "viewport": [
+    1000,
+    700
+   ],
+   "minutes": 10,
+   "description": "Dodge falling red blocks and catch gold coins with a blue block. Score is 10 per coin plus one per second survived in a single attempt; maximize it.",
+   "controls": "Press Space to start and to play again after the game over screen. Arrow keys or WASD move the block.",
+   "scoring": {
+    "metric": "score",
+    "direction": "maximize",
+    "reference": 400,
+    "provisional": true,
+    "reference_basis": "author estimate: ~25 coins and ~150 s alive"
+   },
+   "entry": "Extra/dodge_rain/web_build/index.html",
+   "split": "unassigned"
+  },
+  "paddle_breaker": {
+   "title": "Paddle Breaker",
+   "genre": "Arcade",
+   "viewport": [
+    1000,
+    700
+   ],
+   "minutes": 10,
+   "description": "Break the bricks with a bouncing ball and a mouse-driven paddle. Score is 10 per brick.",
+   "controls": "Click to start. Move the mouse to move the paddle; click to launch each ball. Click again after the game over screen.",
+   "scoring": {
+    "metric": "bricks_x10",
+    "direction": "maximize",
+    "reference": 500,
+    "provisional": true,
+    "reference_basis": "all 50 bricks (10 each); calibrated up from 300 after agents scored 450-500 in 5 min"
+   },
+   "entry": "Extra/paddle_breaker/web_build/index.html",
+   "split": "unassigned"
+  },
+  "tile_merge": {
+   "title": "Tile Merge",
+   "genre": "Puzzle",
+   "viewport": [
+    800,
+    700
+   ],
+   "minutes": 10,
+   "description": "Slide a 4x4 board of numbered tiles; equal tiles merge. Score is the sum of all merged values.",
+   "controls": "Press any key to begin. Arrow keys slide the tiles. When no move is left press R to restart.",
+   "scoring": {
+    "metric": "score",
+    "direction": "maximize",
+    "reference": 12000,
+    "provisional": true,
+    "reference_basis": "author estimate of a 10-minute run; calibrated up from 2000 after a random-key agent scored 1004 in 45 s on the CPU smoke run"
+   },
+   "entry": "Extra/tile_merge/web_build/index.html",
+   "split": "unassigned"
+  },
+  "cookie_tycoon": {
+   "title": "Cookie Tycoon",
+   "genre": "Strategy",
+   "viewport": [
+    1000,
+    700
+   ],
+   "minutes": 10,
+   "description": "Click the cookie and buy upgrades that produce more. Score is the total number of cookies produced.",
+   "controls": "Mouse only: click PLAY, click the big cookie, click a shop item to buy it when you can afford it.",
+   "scoring": {
+    "metric": "total_cookies",
+    "direction": "maximize",
+    "reference": 300000,
+    "provisional": true,
+    "reference_basis": "calibrated up from 8000: an agent-written click controller reached 133k-138k in 5 min (sub_018/022 evals)"
+   },
+   "entry": "Extra/cookie_tycoon/web_build/index.html",
+   "split": "unassigned"
+  },
+  "lane_hopper": {
+   "title": "Lane Hopper",
+   "genre": "Arcade",
+   "viewport": [
+    800,
+    700
+   ],
+   "minutes": 10,
+   "description": "Hop across lanes of traffic to the top edge, three lives. Score is 12 per crossing plus the furthest row reached in the current crossing.",
+   "controls": "Press Enter to start and to play again. Arrow keys hop exactly one tile per press.",
+   "scoring": {
+    "metric": "score",
+    "direction": "maximize",
+    "reference": 150,
+    "provisional": true,
+    "reference_basis": "author estimate: ~10 crossings in one attempt"
+   },
+   "entry": "Extra/lane_hopper/web_build/index.html",
+   "split": "unassigned"
+  },
+  "pair_match": {
+   "title": "Pair Match",
+   "genre": "Puzzle",
+   "viewport": [
+    800,
+    760
+   ],
+   "minutes": 10,
+   "description": "Flip cards two at a time to find matching pairs; new boards keep coming. Score is 100 per pair minus 10 per miss.",
+   "controls": "Mouse only: click START, then click cards to flip them.",
+   "scoring": {
+    "metric": "score",
+    "direction": "maximize",
+    "reference": 4000,
+    "provisional": true,
+    "reference_basis": "author estimate: ~5 boards in 10 minutes"
+   },
+   "entry": "Extra/pair_match/web_build/index.html",
+   "split": "unassigned"
+  },
+  "snake_grid": {
+   "title": "Snake Grid",
+   "genre": "Arcade",
+   "viewport": [
+    700,
+    620
+   ],
+   "minutes": 10,
+   "description": "Steer a snake to eat food without hitting the walls or yourself. Score is the food eaten in the best attempt.",
+   "controls": "Press any key to start. Arrow keys steer. After a crash press R to restart.",
+   "scoring": {
+    "metric": "food",
+    "direction": "maximize",
+    "reference": 25,
+    "provisional": true,
+    "reference_basis": "author estimate of a good human attempt"
+   },
+   "entry": "Extra/snake_grid/web_build/index.html",
+   "split": "unassigned"
+  },
+  "grid_crawler": {
+   "title": "Grid Crawler",
+   "genre": "Adventure",
+   "viewport": [
+    1000,
+    700
+   ],
+   "minutes": 10,
+   "description": "Keyboard-only dungeon: collect nutrients and batteries, take the stairs down before the battery runs out. Score is the floor number times (1 + nutrients).",
+   "controls": "Press any key to begin. Arrow keys take one step per press (presses during a step are ignored); a bump into a wall costs battery too. At 0 battery press R to restart. The mouse does nothing.",
+   "scoring": {
+    "metric": "floor_x_nutrients",
+    "direction": "maximize",
+    "reference": 60,
+    "provisional": true,
+    "reference_basis": "author estimate: floor 6 with ~9 nutrients"
+   },
+   "entry": "Extra/grid_crawler/web_build/index.html",
+   "split": "unassigned"
+  }
+ }
+}
